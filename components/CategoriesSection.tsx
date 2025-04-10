@@ -4,25 +4,25 @@ import Link from 'next/link';
 
 const categories = [
   {
-    id: 2,
+    id: 1,
     name: 'Fit',
     description: 'Receitas saudáveis',
     image: '/images/fitness.jpg',
   },
   {
-    id: 3,
+    id: 2,
     name: 'Gourmet',
     description: 'Pratos sofisticados',
     image: '/images/gourmet.jpg',
   },
   {
-    id: 4,
+    id: 3,
     name: "Não sabe cozinhar",
     description: 'Receitas fáceis',
     image: '/images/cant-cook.jpg',
   },
   {
-    id: 1,
+    id: 4,
     name: 'Veggie',
     description: 'Sem produtos animais',
     image: '/images/veggie.jpg',
@@ -57,7 +57,7 @@ export default function CategoriesSection() {
                   </div>
                 ))
               : categories.map((category) => (
-                  <Link href={`/category/${category.id}`} key={category.id} className="relative group cursor-pointer">
+                  <Link href={`/categoria/${category.id}`} key={category.id} className="relative group cursor-pointer">
                     <div className="relative h-48 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105">
                       <Image
                         src={category.image}

@@ -14,6 +14,16 @@ export default function CategoryContent({ params }: { params: { slug: string } }
   const [sortBy, setSortBy] = useState('newest');
   const recipesPerPage = 20;
 
+  interface Recipe {
+    id: number;
+    title: string;
+    description: string;
+    imageUrl: string;
+    time: string;
+    difficulty: string;
+    slug: string;
+  }
+
   useEffect(() => {
     async function fetchData() {
       try {
@@ -21,8 +31,10 @@ export default function CategoryContent({ params }: { params: { slug: string } }
         const data = await response.json();
         if (data.length > 0) {
           setCategory(data[0].category);
-          // Sort by ID in descending order (newer records have higher IDs)
-          const sortedData = [...data].sort((a, b) => b.id - a.id);
+          const recipesWithSlugs = data.map((recipe: Recipe) => ({
+            ...recipe,
+          }));
+          const sortedData = [...recipesWithSlugs].sort((a, b) => b.id - a.id);
           setRecipes(sortedData);
         }
         setIsLoading(false);
@@ -150,8 +162,8 @@ export default function CategoryContent({ params }: { params: { slug: string } }
             </div>
           ))
         ) : (
-          currentRecipes.map((recipe) => (
-            <Link href={`/recipe/${recipe.id}`} key={recipe.id}>
+          currentRecipes.map((recipe: Recipe) => (
+            <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
               <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[400px] flex flex-col">
                 <div className="relative h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />

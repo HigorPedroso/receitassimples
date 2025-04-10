@@ -113,7 +113,7 @@ export default function RecipesManagement() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-[#ff4800]/10 text-[#ff4800]">
-                      {recipe.category.name}
+                      {recipe.category?.name}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

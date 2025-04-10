@@ -154,7 +154,7 @@ export default async function RecipePage({
           <div className="grid grid-cols-3 gap-6">
             {recipe.category.recipes?.slice(0, 3).map((relatedRecipe: Recipe) => (
               <Link 
-                href={`/recipe/${relatedRecipe.slug}`} 
+                href={`/receita/${relatedRecipe.slug}`} 
                 key={relatedRecipe.id}
                 className="group bg-white rounded-lg shadow-md overflow-hidden"
               >

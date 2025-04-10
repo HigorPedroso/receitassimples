@@ -2,72 +2,53 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
-const featuredRecipes = [
-  {
-    id: 1,
-    title: 'Quinoa Buddha Bowl',
-    description: 'A healthy and colorful bowl packed with nutrients',
-    cookTime: '25 min',
-    difficulty: 'Easy',
-    rating: 4.8,
-    image: '/images/quinoa.jpg'
-  },
-  {
-    id: 2,
-    title: 'Mushroom Risotto',
-    description: 'Creamy Italian risotto with wild mushrooms',
-    cookTime: '35 min',
-    difficulty: 'Medium',
-    rating: 4.9,
-    image: '/images/risotto.jpg'
-  },
-  {
-    id: 3,
-    title: 'Berry Smoothie Bowl',
-    description: 'Fresh and energizing breakfast bowl',
-    cookTime: '10 min',
-    difficulty: 'Easy',
-    rating: 4.7,
-    image: '/images/berry.jpg'
-  },
-  {
-    id: 4,
-    title: 'Chicken Stir Fry',
-    description: 'Quick and healthy Asian-inspired dish',
-    cookTime: '20 min',
-    difficulty: 'Easy',
-    rating: 4.6,
-    image: '/images/chicken-fry.jpg'
-  },
-  {
-    id: 5,
-    title: 'Chocolate Lava Cake',
-    description: 'Decadent dessert with molten center',
-    cookTime: '18 min',
-    difficulty: 'Medium',
-    rating: 4.9,
-    image: '/images/chocolate-lava.jpg'
-  },
-  {
-    id: 6,
-    title: 'Mediterranean Salad',
-    description: 'Fresh and light salad with feta cheese',
-    cookTime: '15 min',
-    difficulty: 'Easy',
-    rating: 4.5,
-    image: '/images/mediterran.jpg'
-  }
-];
+interface Recipe {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  preparationTime: number;
+  cookingTime: number;
+  difficulty: string;
+  slug: string;
+  createdAt: string;  // Add createdAt to interface
+}
 
 export default function FeaturedRecipes() {
   const [loading, setLoading] = useState(true);
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
 
   useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 1500);
+    const fetchRecipes = async () => {
+      try {
+        const response = await fetch('/api/recipes');
+        if (!response.ok) throw new Error('Failed to fetch recipes');
+        const data = await response.json();
+        // Sort by createdAt and get first 6
+        const sortedRecipes = [...data]
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+          .slice(0, 6);
+        setRecipes(sortedRecipes);
+      } catch (error) {
+        console.error('Error fetching recipes:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchRecipes();
   }, []);
+
+  const translateDifficulty = (difficulty: string) => {
+    const translations: { [key: string]: string } = {
+      'easy': 'Fácil',
+      'medium': 'Médio',
+      'hard': 'Difícil'
+    };
+    return translations[difficulty.toLowerCase()] || difficulty;
+  };
 
   return (
     <section className="relative w-full py-12">
@@ -98,25 +79,27 @@ export default function FeaturedRecipes() {
               </div>
             ))
           ) : (
-            featuredRecipes.map((recipe) => (
-              <div key={recipe.id} className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group">
-                <div className="relative h-64">
-                  <Image
-                    src={recipe.image}
-                    alt={recipe.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">{recipe.title}</h3>
-                  <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors">{recipe.description}</p>
-                  <div className="flex justify-between mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
-                    <span>{recipe.cookTime}</span>
-                    <span>{recipe.difficulty}</span>
+            recipes.map((recipe) => (
+              <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
+                <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group h-full">
+                  <div className="relative h-64">
+                    <Image
+                      src={recipe.imageUrl || '/images/default-recipe.jpg'}
+                      alt={recipe.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">{recipe.title}</h3>
+                    <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors">{recipe.description}</p>
+                    <div className="flex justify-between mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
+                      <span>{recipe.preparationTime + recipe.cookingTime} min</span>
+                      <span>{translateDifficulty(recipe.difficulty)}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))
           )}
         </div>

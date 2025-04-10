@@ -429,7 +429,9 @@ export default function CreateRecipe() {
                   <Image 
                     src={imagePreview} 
                     alt="Recipe preview" 
-                    className="max-w-xs mx-auto mb-4"
+                    width={300}
+                    height={200}
+                    className="max-w-xs mx-auto mb-4 object-contain"
                   />
                 ) : (
                   <div className="text-[#ff4800] hover:text-[#ff4800]/80">

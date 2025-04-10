@@ -18,12 +18,20 @@ const SearchPage = () => {
         const response = await fetch(`/api/recipes`);
         const data = await response.json();
         
-        const filteredData = data.filter((recipe: Recipe) => 
-          recipe.title.toLowerCase().includes(queryParam.toLowerCase()) ||
-          recipe.description.toLowerCase().includes(queryParam.toLowerCase())
+        const recipesArray = Array.isArray(data) ? data : [];
+        
+        const filteredData = recipesArray.filter((recipe: Recipe) => 
+          (recipe.title?.toLowerCase() || '').includes(queryParam.toLowerCase()) ||
+          (recipe.description?.toLowerCase() || '').includes(queryParam.toLowerCase())
         );
         
-        const sortedData = [...filteredData].sort((a, b) => b.id - a.id);
+        const recipesWithFormatting = filteredData.map(recipe => ({
+          ...recipe,
+          time: `${recipe.preparationTime + recipe.cookingTime} min`,
+          difficulty: translateDifficulty(recipe.difficulty)
+        }));
+
+        const sortedData = [...recipesWithFormatting].sort((a, b) => b.id - a.id);
         setRecipes(sortedData);
       } catch (error) {
         console.error('Error:', error);
@@ -39,6 +47,15 @@ const SearchPage = () => {
       setIsLoading(false);
     }
   }, [queryParam]);
+
+  const translateDifficulty = (difficulty: string) => {
+    const translations: { [key: string]: string } = {
+      'easy': 'Fácil',
+      'medium': 'Médio',
+      'hard': 'Difícil'
+    };
+    return translations[difficulty.toLowerCase()] || difficulty;
+  };
 
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -155,7 +172,7 @@ const SearchPage = () => {
           ))
         ) : (
           currentRecipes.map((recipe) => (
-            <Link href={`/recipe/${recipe.id}`} key={recipe.id}>
+            <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
               <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[400px] flex flex-col">
                 <div className="relative h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />

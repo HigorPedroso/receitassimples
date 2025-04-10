@@ -146,7 +146,7 @@ export default function Navigation() {
               {categories.map((category) => (
                 <a
                   key={category.id}
-                  href={`/category/${category.id}`}
+                  href={`/categoria/${category.id}`}
                   className="text-gray-700 hover:text-[#ff4800] transition-colors duration-200"
                 >
                   {category.name}

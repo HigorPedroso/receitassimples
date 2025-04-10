@@ -26,7 +26,9 @@ export default function RecipeCarousel() {
         const response = await fetch('/api/recipes');
         if (!response.ok) throw new Error('Failed to fetch recipes');
         const data = await response.json();
-        setRecipes(data);
+        // Shuffle the recipes array
+        const shuffledRecipes = [...data].sort(() => Math.random() - 0.5);
+        setRecipes(shuffledRecipes);
       } catch (error) {
         console.error('Error fetching recipes:', error);
       } finally {
@@ -52,6 +54,15 @@ export default function RecipeCarousel() {
       const nextIndex = prevIndex - 1;
       return nextIndex < 0 ? totalSlides - slidesPerView : nextIndex;
     });
+  };
+
+  const translateDifficulty = (difficulty: string) => {
+    const translations: { [key: string]: string } = {
+      'easy': 'Fácil',
+      'medium': 'Médio',
+      'hard': 'Difícil'
+    };
+    return translations[difficulty.toLowerCase()] || difficulty;
   };
 
   return (
@@ -97,8 +108,8 @@ export default function RecipeCarousel() {
               ) : (
                 recipes.map((recipe) => (
                   <div key={recipe.id} className="w-1/3 flex-shrink-0 px-4">
-                    <Link href={`/receita/${recipe.slug}`}>
-                      <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all cursor-pointer hover:text-white">
+                    <Link href={`/receita/${recipe.slug}`} className="block h-full">
+                      <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all cursor-pointer hover:text-white h-full flex flex-col">
                         <div className="relative h-48">
                           <Image
                             src={recipe.imageUrl || '/images/default-recipe.jpg'}
@@ -107,11 +118,11 @@ export default function RecipeCarousel() {
                             className="object-cover"
                           />
                         </div>
-                        <div className="p-4">
-                          <h3 className="text-lg font-semibold text-primary transition-colors">{recipe.title}</h3>
+                        <div className="p-4 flex flex-col flex-grow">
+                          <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">{recipe.title}</h3>
                           <div className="flex justify-between mt-2 text-sm text-gray-600 transition-colors">
                             <span>{recipe.preparationTime + recipe.cookingTime} min</span>
-                            <span>{recipe.difficulty}</span>
+                            <span>{translateDifficulty(recipe.difficulty)}</span>
                           </div>
                         </div>
                       </div>

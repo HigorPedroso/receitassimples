@@ -137,7 +137,7 @@ const RecipesPage = () => {
           ))
         ) : (
           currentRecipes.map((recipe) => (
-            <Link href={`/receita/${recipe.id}`} key={recipe.id}>
+            <Link href={`/receita/${recipe.slug}`} key={recipe.slug}>
               <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[400px] flex flex-col">
                 <div className="relative h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
