@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 
 import { createClient } from '@supabase/supabase-js';
@@ -37,12 +37,14 @@ export default function EditRecipe({ params }: PageProps) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [steps, setSteps] = useState<string[]>([]);
+  const params = useParams();
+  const id = params?.id as string;
 
   useEffect(() => {
     const fetchRecipe = async () => {
       try {
         const [recipeRes, categoriesRes] = await Promise.all([
-          fetch(`/api/recipes/${params.id}`),
+          fetch(`/api/recipes/${id}`),
           fetch('/api/categories')
         ]);
 
@@ -63,8 +65,10 @@ export default function EditRecipe({ params }: PageProps) {
       }
     };
 
-    fetchRecipe();
-  }, [params.id]);
+    if (id) {
+      fetchRecipe();
+    }
+  }, [id]);
 
   // Add state for selected file at the top with other states
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
