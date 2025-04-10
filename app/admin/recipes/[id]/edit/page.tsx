@@ -6,11 +6,6 @@ import Image from 'next/image';
 
 import { createClient } from '@supabase/supabase-js';
 import { Category } from '@/types/recipe';
-interface PageProps {
-  params: {
-    id: number;
-  };
-}
 
 interface Recipe {
   id: number;
