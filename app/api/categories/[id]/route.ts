@@ -1,12 +1,12 @@
 import prisma from '@/lib/prisma';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
-  _request: Request,
-  context: { params: { id: number } }
+  _request: NextRequest,
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { id } = context.params;
+    const { id } = params;
     const categoryId = parseInt(id);
     
     const category = await prisma.recipe.findMany({
