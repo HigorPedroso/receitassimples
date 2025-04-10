@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
-import { Category } from '@prisma/client';
+import { Author, Category } from '@prisma/client';
+import Image from 'next/image';
 
 export default function CreateRecipe() {
   const router = useRouter();
@@ -233,7 +234,7 @@ export default function CreateRecipe() {
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
                   <option value="">Select Author</option>
-                  {authors.map((author: any) => (
+                  {authors.map((author: Author) => (
                     <option key={author.id} value={author.id}>
                       {author.name}
                     </option>
@@ -425,7 +426,7 @@ export default function CreateRecipe() {
                 className="cursor-pointer"
               >
                 {imagePreview ? (
-                  <img 
+                  <Image 
                     src={imagePreview} 
                     alt="Recipe preview" 
                     className="max-w-xs mx-auto mb-4"
