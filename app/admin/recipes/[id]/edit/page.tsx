@@ -24,14 +24,11 @@ interface Recipe {
   categoryId: number;
 }
 
-interface PageProps {
-  params: {
-    id: string;
-  };
-  searchParams: { [key: string]: string | string[] | undefined };
-}
-
-export default function EditRecipe({ params }: PageProps) {
+export default function EditRecipe({
+  params,
+}: {
+  params: { id: string }
+}) {
   const router = useRouter();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
