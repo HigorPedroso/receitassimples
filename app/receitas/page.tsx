@@ -52,21 +52,21 @@ const RecipesPage = () => {
   const currentRecipes = sortedRecipes.slice(startIndex, startIndex + recipesPerPage);
 
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4">
-      <div className="flex justify-between items-center mb-8">
+    <div className="max-w-7xl mx-auto py-4 md:py-8 px-2 md:px-4">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6 md:mb-8">
         <div>
           <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
             <Link href="/" className="hover:text-[#ff4800]">Home</Link>
             <span>/</span>
             <span className="text-[#ff4800]">Todas as Receitas</span>
           </div>
-          <h1 className="text-4xl font-bold text-primary mb-2">Todas as Receitas</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-primary mb-2">Todas as Receitas</h1>
           <p className="text-gray-600">
             {isLoading ? 'Carregando receitas...' : `${recipes.length} receitas encontradas`}
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {isLoading ? (
             <>
               <div className="w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
@@ -78,7 +78,7 @@ const RecipesPage = () => {
             <>
               <button
                 onClick={() => setSortBy('newest')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                className={`flex-1 md:flex-none px-3 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
                   sortBy === 'newest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
@@ -113,10 +113,10 @@ const RecipesPage = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         {isLoading ? (
           [...Array(8)].map((_, i) => (
-            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse h-[400px] flex flex-col">
+            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse h-[300px] md:h-[400px] flex flex-col">
               <div className="h-48 bg-gray-200 flex items-center justify-center">
                 <Image
                   src="/images/logo.png"
@@ -138,18 +138,18 @@ const RecipesPage = () => {
         ) : (
           currentRecipes.map((recipe) => (
             <Link href={`/receita/${recipe.slug}`} key={recipe.slug}>
-              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[400px] flex flex-col">
-                <div className="relative h-48 flex-shrink-0">
+              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[300px] md:h-[400px] flex flex-col">
+                <div className="relative h-32 md:h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
                 </div>
-                <div className="p-4 flex flex-col flex-grow">
-                  <h3 className="text-lg font-semibold text-primary group-hover:text-white transition-colors">
+                <div className="p-3 md:p-4 flex flex-col flex-grow">
+                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors">
                     {recipe.title}
                   </h3>
-                  <p className="text-gray-600 group-hover:text-white/90 mb-4 line-clamp-2 flex-grow">
+                  <p className="text-xs md:text-sm text-gray-600 group-hover:text-white/90 mb-2 md:mb-4 line-clamp-2 flex-grow">
                     {recipe.description}
                   </p>
-                  <div className="text-sm text-gray-500 group-hover:text-white/90 mt-auto">
+                  <div className="text-xs md:text-sm text-gray-500 group-hover:text-white/90 mt-auto">
                     <span>{recipe.time}</span>
                   </div>
                 </div>

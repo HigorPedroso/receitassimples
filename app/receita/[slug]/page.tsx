@@ -26,8 +26,8 @@ export default async function RecipePage({
 
   return (
     <Suspense fallback={<Loading />}>
-      <div className="max-w-4xl mx-auto py-8">
-        <div className="relative h-96 mb-8 rounded-lg overflow-hidden">
+      <div className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4">
+        <div className="relative h-64 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
           <Image
             src={recipe.imageUrl}
             alt={recipe.title}
@@ -36,14 +36,14 @@ export default async function RecipePage({
           />
         </div>
 
-        <div className="flex justify-between items-start mb-8">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
           <div className="max-w-2xl">
-            <h1 className="text-4xl font-bold mb-4">{recipe.title}</h1>
-            <p className="text-gray-600">{recipe.description}</p>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-4">{recipe.title}</h1>
+            <p className="text-sm md:text-base text-gray-600">{recipe.description}</p>
           </div>
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
+          <div className="flex md:block items-center justify-between">
+            <div className="flex items-center gap-2 md:gap-3 mb-0 md:mb-2">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden">
                 {recipe.author?.imageUrl && (
                   <Image
                     src={recipe.author.imageUrl}
@@ -55,11 +55,11 @@ export default async function RecipePage({
                 )}
               </div>
               <div>
-                <p className="font-semibold">{recipe.author?.name}</p>
-                <p className="text-sm text-gray-600">{recipe.author?.role || 'Chef'}</p>
+                <p className="text-sm md:text-base font-semibold">{recipe.author?.name}</p>
+                <p className="text-xs md:text-sm text-gray-600">{recipe.author?.role || 'Chef'}</p>
               </div>
             </div>
-            <p className="text-sm text-gray-500 text-right">
+            <p className="text-xs md:text-sm text-gray-500 md:text-right">
               {new Date(recipe.createdAt).toLocaleDateString('pt-BR', {
                 day: '2-digit',
                 month: 'long',
@@ -69,7 +69,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 mb-6 md:mb-8">
           <div className="bg-white p-4 rounded-lg shadow text-center">
             <p className="text-gray-600">Preparo</p>
             <p className="text-xl font-semibold">{recipe.preparationTime}min</p>
@@ -149,16 +149,16 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold mb-6">Receitas Relacionadas</h2>
-          <div className="grid grid-cols-3 gap-6">
+        <div className="mt-8 md:mt-12">
+          <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {recipe.category.recipes?.slice(0, 3).map((relatedRecipe: Recipe) => (
               <Link 
                 href={`/receita/${relatedRecipe.slug}`} 
                 key={relatedRecipe.id}
                 className="group bg-white rounded-lg shadow-md overflow-hidden"
               >
-                <div className="relative h-48">
+                <div className="relative h-40 md:h-48">
                   <Image
                     src={relatedRecipe.imageUrl}
                     alt={relatedRecipe.title}

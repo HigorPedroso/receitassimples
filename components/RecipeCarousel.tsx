@@ -22,6 +22,17 @@ export default function RecipeCarousel() {
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
 
+  const [isMobile, setIsMobile] = useState(true);
+
+    useEffect(() => {
+      setIsMobile(window.innerWidth < 768);
+      const handleResize = () => {
+        setIsMobile(window.innerWidth < 768);
+      };
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
@@ -46,15 +57,17 @@ export default function RecipeCarousel() {
 
   const nextSlide = () => {
     setCurrentIndex((prevIndex) => {
+      const maxIndex = isMobile ? recipes.length - 1 : recipes.length - slidesPerView;
       const nextIndex = prevIndex + 1;
-      return nextIndex >= totalSlides - slidesPerView + 1 ? 0 : nextIndex;
+      return nextIndex > maxIndex ? 0 : nextIndex;
     });
   };
 
   const prevSlide = () => {
     setCurrentIndex((prevIndex) => {
+      const maxIndex = isMobile ? recipes.length - 1 : recipes.length - slidesPerView;
       const nextIndex = prevIndex - 1;
-      return nextIndex < 0 ? totalSlides - slidesPerView : nextIndex;
+      return nextIndex < 0 ? maxIndex : nextIndex;
     });
   };
 
@@ -86,13 +99,13 @@ export default function RecipeCarousel() {
 
   return (
     <>
-      <div className="relative max-w-6xl mx-auto px-2 md:px-4 py-8">
+      <div className="relative max-w-6xl mx-auto px-2 md:px-4 mt-[-20px] md:mt-8 py-4 md:py-8">
         <div className="relative group">
           <button 
             onClick={prevSlide}
-            className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg hover:bg-primary/10 p-3 rounded-full transition-all duration-200 border border-primary"
+            className="absolute -left-2 md:-left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 md:bg-white shadow-lg hover:bg-primary/10 p-2 md:p-3 rounded-full transition-all duration-200 border border-primary"
           >
-            <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 md:w-8 md:h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
@@ -104,7 +117,7 @@ export default function RecipeCarousel() {
           >
             <div 
               className="flex transition-transform duration-300 ease-in-out py-4"
-              style={{ transform: `translateX(-${currentIndex * (window.innerWidth < 768 ? 100 : 33.33)}%)` }}
+              style={{ transform: `translateX(-${currentIndex * (isMobile ? 100 : 33.33)}%)` }}
             >
               {loading ? (
                 [...Array(6)].map((_, index) => (
@@ -133,7 +146,7 @@ export default function RecipeCarousel() {
                 recipes.map((recipe) => (
                   <div key={recipe.id} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4">
                     <Link href={`/receita/${recipe.slug}`} className="block h-full">
-                      <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all cursor-pointer h-full flex flex-col [&:hover_*]:text-white">
+                      <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
                         <div className="relative h-48 md:h-56">
                           <Image
                             src={recipe.imageUrl || '/images/default-recipe.jpg'}
@@ -162,9 +175,9 @@ export default function RecipeCarousel() {
           </div>
           <button 
             onClick={nextSlide}
-            className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg hover:bg-primary/10 p-3 rounded-full transition-all duration-200 border border-primary"
+            className="absolute -right-2 md:-right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 md:bg-white shadow-lg hover:bg-primary/10 p-2 md:p-3 rounded-full transition-all duration-200 border border-primary"
           >
-            <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 md:w-8 md:h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
             </svg>
           </button>
@@ -174,8 +187,8 @@ export default function RecipeCarousel() {
             {[...Array(Math.ceil(recipes.length))].map((_, index) => (
               <button
                 key={index}
-                className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                  currentIndex === index ? 'bg-primary w-4' : 'bg-gray-300'
+                className={`h-2 rounded-full transition-all duration-200 ${
+                  currentIndex === index ? 'bg-[#ff4800] w-4' : 'bg-primary/30 w-2'
                 }`}
                 onClick={() => setCurrentIndex(index)}
               />

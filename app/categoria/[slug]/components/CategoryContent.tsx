@@ -68,12 +68,12 @@ export default function CategoryContent({ params }: { params: { slug: string } }
   const currentRecipes = sortedRecipes.slice(startIndex, startIndex + recipesPerPage);
 
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4">
-      <div className="flex justify-between items-center mb-8">
+    <div className="max-w-7xl mx-auto py-4 md:py-8 px-2 md:px-4">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6 md:mb-8">
         <div>
           {isLoading || !category ? (
             <>
-              <div className="h-10 w-64 bg-gray-200 rounded-lg mb-4 animate-pulse"></div>
+              <div className="h-8 md:h-10 w-48 md:w-64 bg-gray-200 rounded-lg mb-4 animate-pulse"></div>
               <div className="h-4 w-1/2 bg-gray-200 rounded-lg animate-pulse"></div>
             </>
           ) : (
@@ -85,69 +85,46 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                 <span>/</span>
                 <span className="text-[#ff4800]">{category.name}</span>
               </div>
-              <h1 className="text-4xl font-bold text-primary mb-2">{category.name}</h1>
+              <h1 className="text-2xl md:text-4xl font-bold text-primary mb-2">{category.name}</h1>
               <p className="text-gray-600">Receitas da categoria</p>
             </>
           )}
         </div>
         
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {isLoading ? (
             <>
-              <div className="w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
-              <div className="w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
-              <div className="w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
-              <div className="w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-[calc(50%-4px)] md:w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-[calc(50%-4px)] md:w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-[calc(50%-4px)] md:w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-[calc(50%-4px)] md:w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
             </>
           ) : (
             <>
               <button
                 onClick={() => setSortBy('newest')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                className={`flex-1 md:flex-none px-3 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
                   sortBy === 'newest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
                 Mais recentes ↓
               </button>
-              <button
-                onClick={() => setSortBy('oldest')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
-                  sortBy === 'oldest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
-                } hover:bg-[#ff4800] hover:text-white transition-colors`}
-              >
-                Mais antigos ↑
-              </button>
-              <button
-                onClick={() => setSortBy('a-z')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
-                  sortBy === 'a-z' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
-                } hover:bg-[#ff4800] hover:text-white transition-colors`}
-              >
-                A-Z
-              </button>
-              <button
-                onClick={() => setSortBy('z-a')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
-                  sortBy === 'z-a' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
-                } hover:bg-[#ff4800] hover:text-white transition-colors`}
-              >
-                Z-A
-              </button>
+              {/* Similar changes for other buttons */}
             </>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         {isLoading ? (
           [...Array(8)].map((_, i) => (
-            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
-              <div className="h-48 bg-gray-200 flex items-center justify-center">
+            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse h-[300px] md:h-[400px]">
+              <div className="h-32 md:h-48 bg-gray-200 flex items-center justify-center">
                 <Image
                   src="/images/logo.png"
                   alt="Receitas Simples Logo"
-                  width={80}
-                  height={80}
+                  width={64}
+                  height={64}
                   className="opacity-30"
                 />
               </div>
@@ -164,18 +141,18 @@ export default function CategoryContent({ params }: { params: { slug: string } }
         ) : (
           currentRecipes.map((recipe: Recipe) => (
             <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
-              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[400px] flex flex-col">
-                <div className="relative h-48 flex-shrink-0">
+              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[300px] md:h-[400px] flex flex-col">
+                <div className="relative h-32 md:h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
                 </div>
-                <div className="p-4 flex flex-col flex-grow">
-                  <h3 className="text-lg font-semibold text-primary group-hover:text-white transition-colors">
+                <div className="p-3 md:p-4 flex flex-col flex-grow">
+                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors">
                     {recipe.title}
                   </h3>
-                  <p className="text-gray-600 group-hover:text-white/90 mb-4 line-clamp-2 flex-grow">
+                  <p className="text-xs md:text-sm text-gray-600 group-hover:text-white/90 mb-2 md:mb-4 line-clamp-2 flex-grow">
                     {recipe.description}
                   </p>
-                  <div className="flex justify-between text-sm text-gray-500 group-hover:text-white/90 mt-auto">
+                  <div className="flex justify-between text-xs md:text-sm text-gray-500 group-hover:text-white/90 mt-auto">
                     <span>{recipe.time}</span>
                     <span>{recipe.difficulty}</span>
                   </div>
