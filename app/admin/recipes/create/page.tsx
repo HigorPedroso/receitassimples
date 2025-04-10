@@ -11,7 +11,7 @@ export default function CreateRecipe() {
   // Add authors state
   const [authors, setAuthors] = useState([]);
   // Combine all state declarations at the top
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useState<any>([]);
   const [ingredients, setIngredients] = useState(['']);
   const [steps, setSteps] = useState(['']);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -216,7 +216,7 @@ export default function CreateRecipe() {
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
                   <option value="">Select Category</option>
-                  {categories.map((category) => (
+                  {categories.map((category: any) => (
                     <option key={category.id} value={category.id}>
                       {category.name}
                     </option>
@@ -232,7 +232,7 @@ export default function CreateRecipe() {
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
                   <option value="">Select Author</option>
-                  {authors.map((author) => (
+                  {authors.map((author: any) => (
                     <option key={author.id} value={author.id}>
                       {author.name}
                     </option>

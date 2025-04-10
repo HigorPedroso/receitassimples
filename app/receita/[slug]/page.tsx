@@ -106,7 +106,7 @@ export default async function RecipePage({
               </span>
             </h2>
             <ul className="space-y-3">
-              {recipe.ingredients.map((ingredient, index) => (
+              {recipe.ingredients.map((ingredient: string, index: number) => (
                 <li key={index} className="flex items-center p-2 hover:bg-gray-50 rounded-md group">
                   <input
                     type="checkbox"
@@ -131,7 +131,7 @@ export default async function RecipePage({
               </span>
             </h2>
             <ol className="space-y-6">
-              {recipe.steps.map((step, index) => (
+              {recipe.steps.map((step: string, index: number) => (
                 <li key={index} className="flex group">
                   <div className="flex flex-col items-center mr-4">
                     <div className="w-8 h-8 bg-blue-100 text-gray-500 rounded-full flex items-center justify-center font-semibold">

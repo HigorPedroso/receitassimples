@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   const cookieStore = cookies();
-  const authCookie = cookieStore.get('admin-auth');
+  const authCookie = (await cookieStore).get('admin-auth');
   
   return NextResponse.json({ authenticated: !!authCookie });
 }
