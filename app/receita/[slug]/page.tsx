@@ -1,0 +1,201 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import Loading from './loading';
+import { Recipe } from '@/types/recipe';
+import { headers } from 'next/headers';
+
+async function getRecipe(slug: string) {
+  const response = await fetch(`http://localhost:3000/api/recipe/${slug}`, {
+    cache: 'no-store'
+  });
+  
+  if (!response.ok) {
+    throw new Error('Failed to fetch recipe');
+  }
+  
+  return response.json();
+}
+
+export default async function RecipePage({ 
+  params 
+}: { 
+  params: Promise<{ slug: string }> 
+}) {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
+
+  return (
+    <Suspense fallback={<Loading />}>
+      <div className="max-w-4xl mx-auto py-8">
+        <div className="relative h-96 mb-8 rounded-lg overflow-hidden">
+          <Image
+            src={recipe.imageUrl}
+            alt={recipe.title}
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        <div className="flex justify-between items-start mb-8">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl font-bold mb-4">{recipe.title}</h1>
+            <p className="text-gray-600">{recipe.description}</p>
+          </div>
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
+                {recipe.author?.imageUrl && (
+                  <Image
+                    src={recipe.author.imageUrl}
+                    alt={recipe.author.name}
+                    width={48}
+                    height={48}
+                    className="object-cover"
+                  />
+                )}
+              </div>
+              <div>
+                <p className="font-semibold">{recipe.author?.name}</p>
+                <p className="text-sm text-gray-600">{recipe.author?.role || 'Chef'}</p>
+              </div>
+            </div>
+            <p className="text-sm text-gray-500 text-right">
+              {new Date(recipe.createdAt).toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+              })}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-4 gap-4 mb-8">
+          <div className="bg-white p-4 rounded-lg shadow text-center">
+            <p className="text-gray-600">Preparo</p>
+            <p className="text-xl font-semibold">{recipe.preparationTime}min</p>
+          </div>
+          <div className="bg-white p-4 rounded-lg shadow text-center">
+            <p className="text-gray-600">Cozimento</p>
+            <p className="text-xl font-semibold">{recipe.cookingTime}min</p>
+          </div>
+          <div className="bg-white p-4 rounded-lg shadow text-center">
+            <p className="text-gray-600">Porções</p>
+            <p className="text-xl font-semibold">{recipe.servings}</p>
+          </div>
+          <div className="bg-white p-4 rounded-lg shadow text-center">
+            <p className="text-gray-600">Dificuldade</p>
+            <p className="text-xl font-semibold">
+              {recipe.difficulty === 'easy' ? 'Fácil' :
+               recipe.difficulty === 'medium' ? 'Médio' :
+               recipe.difficulty === 'hard' ? 'Difícil' : 
+               'Não especificado'}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-2xl font-bold mb-6 flex items-center">
+              <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              Ingredientes
+              <span className="text-sm font-normal ml-auto text-gray-500">
+                {recipe.servings} porções
+              </span>
+            </h2>
+            <ul className="space-y-3">
+              {recipe.ingredients.map((ingredient, index) => (
+                <li key={index} className="flex items-center p-2 hover:bg-gray-50 rounded-md group">
+                  <input
+                    type="checkbox"
+                    className="w-5 h-5 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  <span className="group-has-[input:checked]:line-through group-has-[input:checked]:text-gray-400">
+                    {ingredient}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-2xl font-bold mb-6 flex items-center">
+              <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+              </svg>
+              Modo de Preparo
+              <span className="text-sm font-normal ml-auto text-gray-500">
+                {recipe.preparationTime + recipe.cookingTime} min
+              </span>
+            </h2>
+            <ol className="space-y-6">
+              {recipe.steps.map((step, index) => (
+                <li key={index} className="flex group">
+                  <div className="flex flex-col items-center mr-4">
+                    <div className="w-8 h-8 bg-blue-100 text-gray-500 rounded-full flex items-center justify-center font-semibold">
+                      {index + 1}
+                    </div>
+                    {index < recipe.steps.length - 1 && (
+                      <div className="w-0.5 h-full bg-blue-100 my-2" />
+                    )}
+                  </div>
+                  <div className="flex-1 p-4 bg-gray-50 rounded-lg group-hover:bg-gray-100 transition-colors">
+                    {step}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold mb-6">Receitas Relacionadas</h2>
+          <div className="grid grid-cols-3 gap-6">
+            {recipe.category.recipes?.slice(0, 3).map((relatedRecipe) => (
+              <Link 
+                href={`/recipe/${relatedRecipe.slug}`} 
+                key={relatedRecipe.id}
+                className="group bg-white rounded-lg shadow-md overflow-hidden"
+              >
+                <div className="relative h-48">
+                  <Image
+                    src={relatedRecipe.imageUrl}
+                    alt={relatedRecipe.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <h3 className="text-white font-semibold line-clamp-2 text-lg mb-1">
+                      {relatedRecipe.title}
+                    </h3>
+                    <div className="flex items-center gap-3 text-white/90 text-sm">
+                      <span className="flex items-center gap-1">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {relatedRecipe.preparationTime + relatedRecipe.cookingTime}min
+                      </span>
+                      <span>•</span>
+                      <span className="flex items-center gap-1">
+                        {relatedRecipe.difficulty === 'easy' ? 'Fácil' :
+                         relatedRecipe.difficulty === 'medium' ? 'Médio' :
+                         relatedRecipe.difficulty === 'hard' ? 'Difícil' : 
+                         'Não especificado'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="absolute top-3 right-3 bg-white/90 px-2 py-1 rounded text-sm">
+                    {relatedRecipe.category?.name}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Suspense>
+  );
+}

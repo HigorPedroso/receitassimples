@@ -1,0 +1,185 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import Pagination from '@/components/Pagination';
+
+export default function CategoryContent({ params }: { params: { slug: string } }) {
+  const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [recipes, setRecipes] = useState<any[]>([]);
+  const [category, setCategory] = useState<any>(null);
+  const [sortBy, setSortBy] = useState('newest');
+  const recipesPerPage = 20;
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const response = await fetch(`/api/categories/${params.slug}`);
+        const data = await response.json();
+        if (data.length > 0) {
+          setCategory(data[0].category);
+          // Sort by ID in descending order (newer records have higher IDs)
+          const sortedData = [...data].sort((a, b) => b.id - a.id);
+          setRecipes(sortedData);
+        }
+        setIsLoading(false);
+      } catch (error) {
+        console.error('Error:', error);
+        setIsLoading(false);
+      }
+    }
+
+    fetchData();
+  }, [params.slug]);
+
+  const sortRecipes = (recipes: any[]) => {
+    switch (sortBy) {
+      case 'newest':
+        return [...recipes].sort((a, b) => b.id - a.id);
+      case 'oldest':
+        return [...recipes].sort((a, b) => a.id - b.id);
+      case 'a-z':
+        return [...recipes].sort((a, b) => a.title.localeCompare(b.title));
+      case 'z-a':
+        return [...recipes].sort((a, b) => b.title.localeCompare(a.title));
+      default:
+        return recipes;
+    }
+  };
+
+  const sortedRecipes = sortRecipes(recipes);
+  const totalPages = Math.ceil(sortedRecipes.length / recipesPerPage);
+  const startIndex = (currentPage - 1) * recipesPerPage;
+  const currentRecipes = sortedRecipes.slice(startIndex, startIndex + recipesPerPage);
+
+  return (
+    <div className="max-w-7xl mx-auto py-8 px-4">
+      <div className="flex justify-between items-center mb-8">
+        <div>
+          {isLoading || !category ? (
+            <>
+              <div className="h-10 w-64 bg-gray-200 rounded-lg mb-4 animate-pulse"></div>
+              <div className="h-4 w-1/2 bg-gray-200 rounded-lg animate-pulse"></div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                <Link href="/" className="hover:text-[#ff4800]">Home</Link>
+                <span>/</span>
+                <Link href="/categories" className="hover:text-[#ff4800]">Categorias</Link>
+                <span>/</span>
+                <span className="text-[#ff4800]">{category.name}</span>
+              </div>
+              <h1 className="text-4xl font-bold text-primary mb-2">{category.name}</h1>
+              <p className="text-gray-600">Receitas da categoria</p>
+            </>
+          )}
+        </div>
+        
+        <div className="flex gap-2">
+          {isLoading ? (
+            <>
+              <div className="w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+            </>
+          ) : (
+            <>
+              <button
+                onClick={() => setSortBy('newest')}
+                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                  sortBy === 'newest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                } hover:bg-[#ff4800] hover:text-white transition-colors`}
+              >
+                Mais recentes ↓
+              </button>
+              <button
+                onClick={() => setSortBy('oldest')}
+                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                  sortBy === 'oldest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                } hover:bg-[#ff4800] hover:text-white transition-colors`}
+              >
+                Mais antigos ↑
+              </button>
+              <button
+                onClick={() => setSortBy('a-z')}
+                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                  sortBy === 'a-z' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                } hover:bg-[#ff4800] hover:text-white transition-colors`}
+              >
+                A-Z
+              </button>
+              <button
+                onClick={() => setSortBy('z-a')}
+                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                  sortBy === 'z-a' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                } hover:bg-[#ff4800] hover:text-white transition-colors`}
+              >
+                Z-A
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {isLoading ? (
+          [...Array(8)].map((_, i) => (
+            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+              <div className="h-48 bg-gray-200 flex items-center justify-center">
+                <Image
+                  src="/images/logo.png"
+                  alt="Receitas Simples Logo"
+                  width={80}
+                  height={80}
+                  className="opacity-30"
+                />
+              </div>
+              <div className="p-4 space-y-3">
+                <div className="h-5 bg-gray-200 rounded w-3/4"></div>
+                <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                <div className="flex space-x-4 pt-2">
+                  <div className="h-4 bg-gray-200 rounded w-16"></div>
+                  <div className="h-4 bg-gray-200 rounded w-16"></div>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          currentRecipes.map((recipe) => (
+            <Link href={`/recipe/${recipe.id}`} key={recipe.id}>
+              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[400px] flex flex-col">
+                <div className="relative h-48 flex-shrink-0">
+                  <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
+                </div>
+                <div className="p-4 flex flex-col flex-grow">
+                  <h3 className="text-lg font-semibold text-primary group-hover:text-white transition-colors">
+                    {recipe.title}
+                  </h3>
+                  <p className="text-gray-600 group-hover:text-white/90 mb-4 line-clamp-2 flex-grow">
+                    {recipe.description}
+                  </p>
+                  <div className="flex justify-between text-sm text-gray-500 group-hover:text-white/90 mt-auto">
+                    <span>{recipe.time}</span>
+                    <span>{recipe.difficulty}</span>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))
+        )}
+      </div>
+
+      {!isLoading && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
+      )}
+    </div>
+  );
+}
