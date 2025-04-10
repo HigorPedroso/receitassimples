@@ -19,7 +19,9 @@ export default function RecipeCarousel() {
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
-  
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
+
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
@@ -65,26 +67,48 @@ export default function RecipeCarousel() {
     return translations[difficulty.toLowerCase()] || difficulty;
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStart - touchEnd > 75) {
+      nextSlide();
+    }
+    if (touchStart - touchEnd < -75) {
+      prevSlide();
+    }
+  };
+
   return (
     <>
-      <div className="relative max-w-6xl mx-auto px-4 py-8">
+      <div className="relative max-w-6xl mx-auto px-2 md:px-4 py-8">
         <div className="relative group">
           <button 
             onClick={prevSlide}
-            className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg hover:bg-primary/10 p-3 rounded-full transition-all duration-200 border border-primary"
+            className="hidden md:block absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg hover:bg-primary/10 p-3 rounded-full transition-all duration-200 border border-primary"
           >
             <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <div className="overflow-hidden px-2">
+          <div 
+            className="overflow-hidden px-2"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             <div 
               className="flex transition-transform duration-300 ease-in-out py-4"
-              style={{ transform: `translateX(-${currentIndex * 33.33}%)` }}
+              style={{ transform: `translateX(-${currentIndex * (window.innerWidth < 768 ? 100 : 33.33)}%)` }}
             >
               {loading ? (
                 [...Array(6)].map((_, index) => (
-                  <div key={index} className="w-1/3 flex-shrink-0 px-4">
+                  <div key={index} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4">
                     <div className="bg-white rounded-lg shadow-md overflow-hidden">
                       <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
                         <Image
@@ -107,20 +131,24 @@ export default function RecipeCarousel() {
                 ))
               ) : (
                 recipes.map((recipe) => (
-                  <div key={recipe.id} className="w-1/3 flex-shrink-0 px-4">
+                  <div key={recipe.id} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4">
                     <Link href={`/receita/${recipe.slug}`} className="block h-full">
-                      <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all cursor-pointer hover:text-white h-full flex flex-col">
-                        <div className="relative h-48">
+                      <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all cursor-pointer h-full flex flex-col [&:hover_*]:text-white">
+                        <div className="relative h-48 md:h-56">
                           <Image
                             src={recipe.imageUrl || '/images/default-recipe.jpg'}
                             alt={recipe.title}
                             fill
                             className="object-cover"
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            priority={recipes.indexOf(recipe) < 3}
                           />
                         </div>
                         <div className="p-4 flex flex-col flex-grow">
-                          <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">{recipe.title}</h3>
-                          <div className="flex justify-between mt-2 text-sm text-gray-600 transition-colors">
+                          <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">
+                            {recipe.title}
+                          </h3>
+                          <div className="flex justify-between mt-2 text-sm text-gray-600">
                             <span>{recipe.preparationTime + recipe.cookingTime} min</span>
                             <span>{translateDifficulty(recipe.difficulty)}</span>
                           </div>
@@ -134,12 +162,25 @@ export default function RecipeCarousel() {
           </div>
           <button 
             onClick={nextSlide}
-            className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg hover:bg-primary/10 p-3 rounded-full transition-all duration-200 border border-primary"
+            className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg hover:bg-primary/10 p-3 rounded-full transition-all duration-200 border border-primary"
           >
             <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
             </svg>
           </button>
+
+          {/* Mobile Indicators */}
+          <div className="flex justify-center space-x-2 mt-4 md:hidden">
+            {[...Array(Math.ceil(recipes.length))].map((_, index) => (
+              <button
+                key={index}
+                className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                  currentIndex === index ? 'bg-primary w-4' : 'bg-gray-300'
+                }`}
+                onClick={() => setCurrentIndex(index)}
+              />
+            ))}
+          </div>
         </div>
       </div>
       <CategoriesSection />

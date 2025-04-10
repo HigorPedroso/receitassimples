@@ -40,11 +40,11 @@ export default function CategoriesSection() {
 
   return (
     <div className="w-[99vw] relative overflow-hidden -ml-[49.5vw] left-[50%] right-[50%] mr-[-49.5vw]">
-      <div className="absolute inset-0 bg-[#ff4800]" />
+      <div className="absolute inset-0 bg-[#ff4800] md:w-[90vw]" />
       <div className="relative bg-[#ff4800] py-12">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-white mb-8 text-center">Categorias</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 w-[85%] md:w-full mx-auto">
             {loading 
               ? [...Array(4)].map((_, index) => (
                   <div key={index} className="relative group">
