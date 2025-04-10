@@ -52,7 +52,6 @@ export default function RecipeCarousel() {
     fetchRecipes();
   }, []);
 
-  const totalSlides = recipes.length;
   const slidesPerView = 3;
 
   const nextSlide = () => {
