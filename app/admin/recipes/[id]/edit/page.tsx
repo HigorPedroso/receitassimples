@@ -8,7 +8,7 @@ import { createClient } from '@supabase/supabase-js';
 import { Category } from '@/types/recipe';
 interface PageProps {
   params: {
-    id: string;
+    id: number;
   };
 }
 
