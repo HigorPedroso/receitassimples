@@ -3,9 +3,9 @@ import prisma from '@/lib/prisma';
 
 export async function GET(
   request: Request,
-  { params }: { params: { slug: string } }
+  context: { params: Promise<{ slug: string }> }
 ) {
-  const slug = await Promise.resolve(params.slug);
+  const { slug } = await context.params;
   
   try {
     const recipe = await prisma.$transaction(async (tx) => {
