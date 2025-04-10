@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET(
   _request: Request,
-  context: { params: { id: string } }
+  context: { params: { id: number } }
 ) {
   try {
     const { id } = context.params;
