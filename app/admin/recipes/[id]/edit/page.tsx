@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 
 import { createClient } from '@supabase/supabase-js';
@@ -29,17 +29,19 @@ interface Recipe {
   categoryId: number;
 }
 
-export default function EditRecipe({ params }: PageProps) {
+export default function EditRecipe() {
   const router = useRouter();
+  const params = useParams();
+  const id = params?.id as string;
+  
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
-  //const [imageUploading, setImageUploading] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [steps, setSteps] = useState<string[]>([]);
-  const params = useParams();
-  const id = params?.id as string;
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
+  // Update fetch logic to use id
   useEffect(() => {
     const fetchRecipe = async () => {
       try {
@@ -70,9 +72,7 @@ export default function EditRecipe({ params }: PageProps) {
     }
   }, [id]);
 
-  // Add state for selected file at the top with other states
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-
+  // Update handleSubmit to use id
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!recipe) return;
@@ -107,7 +107,7 @@ export default function EditRecipe({ params }: PageProps) {
         imageUrl = publicUrl.publicUrl;
       }
 
-      const response = await fetch(`/api/recipes/${params.id}`, {
+      const response = await fetch(`/api/recipes/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -125,8 +125,6 @@ export default function EditRecipe({ params }: PageProps) {
     } catch (error) {
       console.error('Error:', error);
       alert('Failed to update recipe');
-    } finally {
-      //setImageUploading(false);
     }
   };
 
