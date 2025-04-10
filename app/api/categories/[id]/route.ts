@@ -3,9 +3,9 @@ import { NextResponse } from 'next/server';
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
-  const id = await Promise.resolve(params.id);
+  const { id } = await context.params;
   
   try {
     const categoryId = parseInt(id);
