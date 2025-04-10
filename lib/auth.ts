@@ -33,10 +33,11 @@ export const authOptions: NextAuthOptions = {
         }
 
         return {
-          id: user.id,
+          id: String(user.id), // Convert id to string
           email: user.email,
           name: user.name,
           role: user.role,
+          avatar: user.avatar || null,
         };
       }
     })
@@ -51,8 +52,8 @@ export const authOptions: NextAuthOptions = {
     },
     session: async ({ session, token }) => {
       if (token) {
-        session.user.id = token.id;
-        session.user.role = token.role;
+        session.user.id = token.id as string;
+        session.user.role = token.role as string;
       }
       return session;
     }
