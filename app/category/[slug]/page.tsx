@@ -1,7 +1,9 @@
 'use client';
 
+import { use } from 'react';
 import CategoryContent from './components/CategoryContent';
 
-export default async function CategoryPage({ params }: { params: { slug: string } }) {
-  return <CategoryContent params={params} />;
+export default function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
+  return <CategoryContent params={{ slug }} />;
 }
