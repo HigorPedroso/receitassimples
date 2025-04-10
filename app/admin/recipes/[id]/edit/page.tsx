@@ -6,6 +6,11 @@ import Image from 'next/image';
 
 import { createClient } from '@supabase/supabase-js';
 import { Category } from '@/types/recipe';
+interface PageProps {
+  params: {
+    id: string;
+  };
+}
 
 interface Recipe {
   id: number;
@@ -24,11 +29,7 @@ interface Recipe {
   categoryId: number;
 }
 
-export default function EditRecipe({
-  params,
-}: {
-  params: { id: string }
-}) {
+export default function EditRecipe({ params }: PageProps) {
   const router = useRouter();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
