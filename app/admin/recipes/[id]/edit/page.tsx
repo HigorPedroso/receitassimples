@@ -28,9 +28,10 @@ interface PageProps {
   params: {
     id: string;
   };
+  searchParams: { [key: string]: string | string[] | undefined };
 }
 
-export default function EditRecipe({ params }: PageProps) {
+export default async function EditRecipe({ params, searchParams }: PageProps) {
   const router = useRouter();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
