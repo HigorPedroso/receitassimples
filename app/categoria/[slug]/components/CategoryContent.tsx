@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
-import { Category, Recipe } from '@/types/recipe';
+import { Category } from '@/types/recipe';
 
 export default function CategoryContent({ params }: { params: { slug: string } }) {
   const [isLoading, setIsLoading] = useState(true);
