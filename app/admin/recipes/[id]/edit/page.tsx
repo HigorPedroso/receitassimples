@@ -31,7 +31,7 @@ interface PageProps {
   searchParams: { [key: string]: string | string[] | undefined };
 }
 
-export default async function EditRecipe({ params, searchParams }: PageProps) {
+export default function EditRecipe({ params }: PageProps) {
   const router = useRouter();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
