@@ -14,6 +14,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function Navigation() {
+  // Add new state for search
+  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMenuVisible, setIsMenuVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -97,20 +99,24 @@ export default function Navigation() {
     }
   };
 
+  const toggleSearch = () => {
+    setIsSearchExpanded(!isSearchExpanded);
+  };
+
   return (
     <>
       <div className="sticky top-0 z-50">
         <nav className={`bg-white shadow-lg transition-all duration-300 ${isScrolled ? 'py-2' : 'py-4'}`}>
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex justify-between items-center h-16">
-              <div className="flex items-center text-primary cursor-pointer" onClick={toggleMenu}>
+              <div className={`flex items-center text-primary cursor-pointer ${isSearchExpanded ? 'hidden md:flex' : ''}`} onClick={toggleMenu}>
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
                 <span className="ml-2 font-medium">Menu</span>
               </div>
               
-              <Link href="/" className="absolute left-1/2 transform -translate-x-1/2">
+              <Link href="/" className={`absolute left-1/2 transform -translate-x-1/2 ${isSearchExpanded ? 'hidden md:block' : ''}`}>
                 <Image
                   src="/images/logo.png"
                   alt="Receitas Simples"
@@ -123,16 +129,46 @@ export default function Navigation() {
               </Link>
   
               <div className="flex items-center space-x-4">
-                <form onSubmit={handleSearch} className="relative">
-                  <input
-                    type="text"
-                    placeholder="Procurar receitas..."
-                    className="pl-3 pr-10 py-2 border border-primary rounded-full focus:outline-none focus:border-primary-dark w-[150px] md:w-auto"
-                  />
-                  <button type="submit" className="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
+                <form onSubmit={handleSearch} className="relative flex items-center">
+                  <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                    isSearchExpanded ? 'w-[90vw] opacity-100' : 'w-0 opacity-0 md:w-auto md:opacity-100'
+                  }`}>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        placeholder="Procurar receitas..."
+                        className={`pl-3 pr-10 py-2 border border-primary rounded-full focus:outline-none focus:border-primary-dark transition-all duration-300 ${
+                          isSearchExpanded 
+                            ? 'w-full h-16' 
+                            : 'md:w-auto hidden md:block'
+                        }`}
+                      />
+                      <button 
+                        type="submit" 
+                        className={`absolute right-3 top-1/2 transform -translate-y-1/2 text-primary ${
+                          isSearchExpanded ? 'block' : 'hidden md:block'
+                        }`}
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button 
+                    type="button" 
+                    onClick={toggleSearch}
+                    className="md:hidden h-16 flex items-center justify-center"
+                  >
+                    {isSearchExpanded ? (
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    ) : (
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                    )}
                   </button>
                 </form>
               </div>
