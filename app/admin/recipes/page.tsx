@@ -153,7 +153,7 @@ export default function RecipesManagement() {
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center">
           <div className="bg-white rounded-lg p-6 max-w-sm w-full">
             <h3 className="text-lg font-semibold mb-4">Delete Recipe</h3>
-            <p className="text-gray-600 mb-6">Are you sure you want to delete "{recipeToDelete?.title}"? This action cannot be undone.</p>
+            <p className="text-gray-600 mb-6">Are you sure you want to delete {recipeToDelete?.title}? This action cannot be undone.</p>
             <div className="flex justify-end gap-3">
               <button
                 onClick={() => {
