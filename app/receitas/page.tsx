@@ -4,11 +4,12 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
+import { Recipe } from '@/types/recipe';
 
 const RecipesPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [recipes, setRecipes] = useState<any[]>([]);
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [sortBy, setSortBy] = useState('newest');
   const recipesPerPage = 20;
 
@@ -30,12 +31,12 @@ const RecipesPage = () => {
     fetchData();
   }, []);
 
-  const sortRecipes = (recipes: any[]) => {
+  const sortRecipes = (recipes: Recipe[]) => {
     switch (sortBy) {
       case 'newest':
-        return [...recipes].sort((a, b) => b.id - a.id);
+        return [...recipes].sort((a, b) => Number(b.id) - Number(a.id));
       case 'oldest':
-        return [...recipes].sort((a, b) => a.id - b.id);
+        return [...recipes].sort((a, b) => Number(a.id) - Number(b.id));
       case 'a-z':
         return [...recipes].sort((a, b) => a.title.localeCompare(b.title));
       case 'z-a':

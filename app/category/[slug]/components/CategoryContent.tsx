@@ -4,11 +4,12 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
+import { Category } from '@/types/recipe';
 
 export default function CategoryContent({ params }: { params: { slug: string } }) {
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [recipes, setRecipes] = useState<any[]>([]);
+  const [recipes, setRecipes] = useState<Category[]>([]);
   const [category, setCategory] = useState<any>(null);
   const [sortBy, setSortBy] = useState('newest');
   const recipesPerPage = 20;

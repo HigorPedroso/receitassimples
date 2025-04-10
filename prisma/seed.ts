@@ -9,7 +9,7 @@ async function main() {
       id: 1,
       name: 'Admin',
       email: 'admin@example.com',
-      bio: 'System administrator'
+      password: 'admin'
     }
   });
 

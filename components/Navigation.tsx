@@ -2,9 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import RecipeCarousel from './RecipeCarousel';
 
-// Add this interface near the top with other imports
 interface Category {
   id: number;
   name: string;
@@ -13,6 +11,7 @@ interface Category {
 
 // Add useRouter to the existing imports
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function Navigation() {
   const [isMenuVisible, setIsMenuVisible] = useState(true);
@@ -65,9 +64,9 @@ export default function Navigation() {
         if (!response.ok) throw new Error('Failed to fetch categories');
         const data = await response.json();
         
-        const veggieCategory = data.find(cat => cat.id === 1);
-        const otherCategories = data.filter(cat => cat.id !== 1);
-        otherCategories.sort((a, b) => a.name.localeCompare(b.name));
+        const veggieCategory = data.find((cat: Category) => cat.id === 1);
+        const otherCategories = data.filter((cat: Category) => cat.id !== 1);
+        otherCategories.sort((a: Category, b: Category) => a.name.localeCompare(b.name));
         
         const sortedCategories = [...otherCategories];
         if (veggieCategory) {
@@ -107,7 +106,7 @@ export default function Navigation() {
                 <span className="ml-2 font-medium">Menu</span>
               </div>
               
-              <a href="/" className="absolute left-1/2 transform -translate-x-1/2">
+              <Link href="/" className="absolute left-1/2 transform -translate-x-1/2">
                 <Image
                   src="/images/logo.png"
                   alt="Receitas Simples"
@@ -117,7 +116,7 @@ export default function Navigation() {
                   priority
                   style={{ backgroundColor: 'transparent' }}
                 />
-              </a>
+              </Link>
   
               <div className="flex items-center space-x-4">
                 <form onSubmit={handleSearch} className="relative">

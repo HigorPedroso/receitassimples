@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
 import { createClient } from '@supabase/supabase-js';
+import { Category } from '@/types/recipe';
 
 interface Recipe {
   id: number;
@@ -27,8 +28,8 @@ export default function EditRecipe({ params }: { params: { id: string } }) {
   const router = useRouter();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
-  const [imageUploading, setImageUploading] = useState(false);
-  const [categories, setCategories] = useState([]);
+  //const [imageUploading, setImageUploading] = useState(false);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [steps, setSteps] = useState<string[]>([]);
 
@@ -116,7 +117,7 @@ export default function EditRecipe({ params }: { params: { id: string } }) {
       console.error('Error:', error);
       alert('Failed to update recipe');
     } finally {
-      setImageUploading(false);
+      //setImageUploading(false);
     }
   };
 

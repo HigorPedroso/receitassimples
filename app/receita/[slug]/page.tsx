@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import Loading from './loading';
 import { Recipe } from '@/types/recipe';
-import { headers } from 'next/headers';
 
 async function getRecipe(slug: string) {
   const response = await fetch(`http://localhost:3000/api/recipe/${slug}`, {
@@ -153,7 +152,7 @@ export default async function RecipePage({
         <div className="mt-12">
           <h2 className="text-2xl font-bold mb-6">Receitas Relacionadas</h2>
           <div className="grid grid-cols-3 gap-6">
-            {recipe.category.recipes?.slice(0, 3).map((relatedRecipe) => (
+            {recipe.category.recipes?.slice(0, 3).map((relatedRecipe: Recipe) => (
               <Link 
                 href={`/recipe/${relatedRecipe.slug}`} 
                 key={relatedRecipe.id}

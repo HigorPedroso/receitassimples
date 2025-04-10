@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import Pagination from '@/components/Pagination';
+import { Recipe } from '@/types/recipe';
 
 const SearchPage = () => {
   const searchParams = useSearchParams();
@@ -17,8 +18,7 @@ const SearchPage = () => {
         const response = await fetch(`/api/recipes`);
         const data = await response.json();
         
-        // Filter recipes based on search term
-        const filteredData = data.filter((recipe: any) => 
+        const filteredData = data.filter((recipe: Recipe) => 
           recipe.title.toLowerCase().includes(queryParam.toLowerCase()) ||
           recipe.description.toLowerCase().includes(queryParam.toLowerCase())
         );
@@ -42,16 +42,16 @@ const SearchPage = () => {
 
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [recipes, setRecipes] = useState<any[]>([]);
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [sortBy, setSortBy] = useState('newest');
   const recipesPerPage = 20;
 
-  const sortRecipes = (recipes: any[]) => {
+  const sortRecipes = (recipes: Recipe[]) => {
     switch (sortBy) {
       case 'newest':
-        return [...recipes].sort((a, b) => b.id - a.id);
+        return [...recipes].sort((a, b) => Number(b.id) - Number(a.id));
       case 'oldest':
-        return [...recipes].sort((a, b) => a.id - b.id);
+        return [...recipes].sort((a, b) => Number(a.id) - Number(b.id));
       case 'a-z':
         return [...recipes].sort((a, b) => a.title.localeCompare(b.title));
       case 'z-a':

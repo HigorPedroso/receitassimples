@@ -1,6 +1,8 @@
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
+import { ReactNode } from "react";
 
 export interface Recipe {
+  time: ReactNode;
   difficulty: string;
   cookingTime: any;
   preparationTime: any;
@@ -20,4 +22,10 @@ export interface Recipe {
   image: string;
   rating: number;
   reviews: number;
+}
+
+export interface Category {
+  id: number;
+  name: string;
+  slug: string;
 }

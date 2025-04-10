@@ -31,6 +31,7 @@ export default function ContactPage() {
         throw new Error('Failed to send message');
       }
     } catch (error) {
+      console.log(error)
       setStatus('error');
       setMessage('Erro ao enviar mensagem. Por favor, tente novamente.');
     }
