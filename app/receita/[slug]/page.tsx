@@ -5,7 +5,12 @@ import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 
 async function getRecipe(slug: string) {
-  const response = await fetch(`/api/recipe/${slug}`, {
+  const baseUrl = process.env.VERCEL_URL 
+    ? `https://${process.env.VERCEL_URL}` 
+    : 'http://localhost:3000';
+    
+  const encodedSlug = encodeURIComponent(slug);
+  const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
     cache: 'no-store'
   });
   
