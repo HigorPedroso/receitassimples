@@ -5,20 +5,28 @@ import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 
 async function getRecipe(slug: string) {
-  const baseUrl = process.env.VERCEL_URL 
-    ? `https://${process.env.VERCEL_URL}` 
-    : 'http://localhost:3000';
+  try {
+    const baseUrl = process.env.NODE_ENV === 'production'
+      ? 'https://www.receitassimplesonline.com.br'
+      : 'http://localhost:3000';
     
-  const encodedSlug = encodeURIComponent(slug);
-  const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
-    cache: 'no-store'
-  });
-  
-  if (!response.ok) {
+    const encodedSlug = encodeURIComponent(slug);
+    const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
+      cache: 'no-store',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return response.json();
+  } catch (error) {
+    console.error('Error fetching recipe:', error);
     throw new Error('Failed to fetch recipe');
   }
-  
-  return response.json();
 }
 
 export default async function RecipePage({ 
