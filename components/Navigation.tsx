@@ -88,16 +88,22 @@ export default function Navigation() {
     fetchCategories();
   }, []);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const searchInput = (e.target as HTMLFormElement).querySelector('input');
-    const searchTerm = searchInput?.value.trim();
-    
-    if (searchTerm) {
-      router.push(`/search?q=${encodeURIComponent(searchTerm)}`);
-    }
-  };
+  const [isSearching, setIsSearching] = useState(false);
 
+    const handleSearch = (e: React.FormEvent) => {
+      e.preventDefault();
+      const searchInput = (e.target as HTMLFormElement).querySelector('input');
+      const searchTerm = searchInput?.value.trim();
+      
+      if (searchTerm) {
+        setIsSearching(true);
+        setTimeout(() => {
+          router.push(`/search?q=${encodeURIComponent(searchTerm)}`);
+          setIsSearching(false);
+        }, 1500);
+      }
+    };
+  
   const toggleSearch = () => {
     setIsSearchExpanded(!isSearchExpanded);
   };
@@ -142,6 +148,11 @@ export default function Navigation() {
                             : 'md:w-auto hidden md:block'
                         }`}
                       />
+                      {isSearching && (
+                        <div className="absolute bottom-0 left-0 h-1 bg-[#ff4800]/20 w-full rounded-full overflow-hidden">
+                          <div className="h-full bg-[#ff4800] animate-search-progress"></div>
+                        </div>
+                      )}
                       <button 
                         type="submit" 
                         className={`absolute right-3 top-1/2 transform -translate-y-1/2 text-primary ${
