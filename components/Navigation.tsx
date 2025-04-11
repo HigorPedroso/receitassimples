@@ -95,7 +95,6 @@ export default function Navigation() {
     
     if (searchTerm) {
       router.push(`/search?q=${encodeURIComponent(searchTerm)}`);
-      if (searchInput) searchInput.value = '';
     }
   };
 

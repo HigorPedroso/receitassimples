@@ -100,35 +100,37 @@ const SearchPage = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 md:flex gap-2 w-full md:w-auto">
           {isLoading ? (
             <>
-              <div className="w-[calc(50%-4px)] md:w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
-              <div className="w-[calc(50%-4px)] md:w-32 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
-              <div className="w-[calc(50%-4px)] md:w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
-              <div className="w-[calc(50%-4px)] md:w-20 h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="h-10 bg-gray-200 rounded-lg animate-pulse"></div>
+              <div className="h-10 bg-gray-200 rounded-lg animate-pulse"></div>
             </>
           ) : (
             <>
               <button
                 onClick={() => setSortBy('newest')}
-                className={`flex-1 md:flex-none px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                className={`px-2 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
                   sortBy === 'newest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
-                } hover:bg-[#ff4800] hover:text-white transition-colors text-sm md:text-base`}
+                } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
-                Mais recentes ↓
+                <span className="hidden md:inline">Mais recentes</span>
+                <span className="md:hidden">Recentes ↓</span>
               </button>
               <button
                 onClick={() => setSortBy('oldest')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                className={`px-2 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
                   sortBy === 'oldest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
-                Mais antigos ↑
+                <span className="hidden md:inline">Mais antigos</span>
+                <span className="md:hidden">Antigos ↑</span>
               </button>
               <button
                 onClick={() => setSortBy('a-z')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                className={`px-2 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
                   sortBy === 'a-z' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
@@ -136,7 +138,7 @@ const SearchPage = () => {
               </button>
               <button
                 onClick={() => setSortBy('z-a')}
-                className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
+                className={`px-2 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
                   sortBy === 'z-a' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
