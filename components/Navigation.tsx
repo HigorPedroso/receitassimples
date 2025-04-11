@@ -130,7 +130,7 @@ export default function Navigation() {
               <div className="flex items-center space-x-4">
                 <form onSubmit={handleSearch} className="relative flex items-center">
                   <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    isSearchExpanded ? 'w-[90vw] opacity-100' : 'w-0 opacity-0 md:w-auto md:opacity-100'
+                    isSearchExpanded ? 'w-[85vw] opacity-100' : 'w-0 opacity-0 md:w-auto md:opacity-100'
                   }`}>
                     <div className="relative">
                       <input

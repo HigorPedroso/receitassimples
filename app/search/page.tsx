@@ -152,8 +152,8 @@ const SearchPage = () => {
       <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         {isLoading ? (
           [...Array(8)].map((_, i) => (
-            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse h-[320px] md:h-[420px] flex flex-col">
-              <div className="h-48 bg-gray-200 flex items-center justify-center">
+            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse h-[340px] md:h-[400px] flex flex-col">
+              <div className="h-32 md:h-48 bg-gray-200 flex items-center justify-center">
                 <Image
                   src="/images/logo.png"
                   alt="Receitas Simples Logo"
@@ -165,7 +165,7 @@ const SearchPage = () => {
               <div className="p-4 space-y-3 flex-grow">
                 <div className="h-5 bg-gray-200 rounded w-3/4"></div>
                 <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                <div className="flex justify-between mt-auto pt-2">
+                <div className="flex justify-between mt-auto">
                   <div className="h-4 bg-gray-200 rounded w-16"></div>
                   <div className="h-4 bg-gray-200 rounded w-16"></div>
                 </div>
@@ -175,12 +175,12 @@ const SearchPage = () => {
         ) : (
           currentRecipes.map((recipe) => (
             <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
-              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[320px] md:h-[420px] flex flex-col">
+              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer h-[340px] md:h-[400px] flex flex-col">
                 <div className="relative h-32 md:h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
                 </div>
                 <div className="p-3 md:p-4 flex flex-col flex-grow">
-                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors line-clamp-3">
+                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors md:line-clamp-2">
                     {recipe.title}
                   </h3>
                   <p className="text-xs md:text-sm text-gray-600 group-hover:text-white/90 mb-2 md:mb-4 line-clamp-2 flex-grow">
