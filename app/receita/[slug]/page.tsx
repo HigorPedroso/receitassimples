@@ -5,7 +5,7 @@ import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 
 async function getRecipe(slug: string) {
-  const response = await fetch(`http://localhost:3000/api/recipe/${slug}`, {
+  const response = await fetch(`/api/recipe/${slug}`, {
     cache: 'no-store'
   });
   
