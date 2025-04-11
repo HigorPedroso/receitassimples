@@ -118,7 +118,7 @@ export default function Navigation() {
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
-                <span className="ml-2 font-medium">Menu</span>
+                <span className="hidden md:inline ml-2 font-medium">Menu</span>
               </div>
               
               <Link href="/" className={`absolute left-1/2 transform -translate-x-1/2 ${isSearchExpanded ? 'hidden md:block' : ''}`}>
@@ -149,8 +149,8 @@ export default function Navigation() {
                         }`}
                       />
                       {isSearching && (
-                        <div className="absolute bottom-0 left-0 h-1 bg-[#ff4800]/20 w-full rounded-full overflow-hidden">
-                          <div className="h-full bg-[#ff4800] animate-search-progress"></div>
+                        <div className="absolute inset-0 bg-[#ff4800]/10 rounded-full overflow-hidden">
+                          <div className="h-full bg-[#ff4800]/20 animate-search-progress"></div>
                         </div>
                       )}
                       <button 
