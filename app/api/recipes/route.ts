@@ -3,8 +3,6 @@ import prisma from '@/lib/prisma';
 
 export async function GET() {
   try {
-    await prisma.$connect();
-
     const recipes = await prisma.recipe.findMany({
       select: {
         id: true,
@@ -43,8 +41,6 @@ export async function GET() {
       { error: 'Failed to fetch recipes' },
       { status: 500 }
     );
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
