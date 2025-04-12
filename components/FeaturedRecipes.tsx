@@ -85,7 +85,7 @@ export default function FeaturedRecipes() {
                   <div className="relative h-64">
                     <Image
                       src={recipe.imageUrl || '/images/default-recipe.jpg'}
-                      alt={recipe.title}
+                      alt={recipe.title || 'Imagem da receita'}
                       fill
                       className="object-cover"
                     />

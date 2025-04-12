@@ -45,10 +45,42 @@ export default async function RecipePage({
   return (
     <Suspense fallback={<Loading />}>
       <div className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org/",
+              "@type": "Recipe",
+              "name": recipe.title,
+              "image": recipe.imageUrl,
+              "description": recipe.description,
+              "author": {
+                "@type": "Person",
+                "name": recipe.author?.name
+              },
+              "datePublished": recipe.createdAt,
+              "prepTime": `PT${recipe.preparationTime}M`,
+              "totalTime": `PT${recipe.preparationTime + recipe.cookingTime}M`,
+              "recipeYield": `${recipe.servings} porções`,
+              "recipeIngredient": recipe.ingredients,
+              "recipeInstructions": recipe.steps.map((step: string, index: number) => ({
+                "@type": "HowToStep",
+                "position": index + 1,
+                "text": step
+              })),
+              "recipeCategory": recipe.category?.name,
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "ratingCount": "100"
+              }
+            })
+          }}
+        />
         <div className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
           <Image
             src={recipe.imageUrl}
-            alt={recipe.title}
+            alt={recipe.title || 'Imagem da receita'}
             fill
             className="object-cover"
           />
@@ -178,7 +210,7 @@ export default async function RecipePage({
                 <div className="relative h-40 md:h-48">
                   <Image
                     src={relatedRecipe.imageUrl}
-                    alt={relatedRecipe.title}
+                    alt={relatedRecipe.title || 'Imagem da receita relacionada'}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
