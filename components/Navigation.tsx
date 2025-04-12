@@ -149,8 +149,11 @@ export default function Navigation() {
                         }`}
                       />
                       {isSearching && (
-                        <div className="absolute inset-0 bg-[#ff4800]/10 rounded-full overflow-hidden">
-                          <div className="h-full bg-[#ff4800]/20 animate-search-progress"></div>
+                        <div className="absolute inset-0 bg-[#ff4800]/5 rounded-full overflow-hidden">
+                          <div className="h-full w-[200%] relative">
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#ff4800]/20 to-transparent animate-buffer-progress"></div>
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#ff4800]/20 to-transparent animate-buffer-progress-delayed"></div>
+                          </div>
                         </div>
                       )}
                       <button 

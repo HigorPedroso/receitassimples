@@ -40,7 +40,7 @@ export default async function RecipePage({
   return (
     <Suspense fallback={<Loading />}>
       <div className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4">
-        <div className="relative h-64 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
+        <div className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
           <Image
             src={recipe.imageUrl}
             alt={recipe.title}
@@ -51,12 +51,12 @@ export default async function RecipePage({
 
         <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
           <div className="max-w-2xl">
-            <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-4">{recipe.title}</h1>
+            <h1 className="text-xl md:text-4xl font-bold mb-2 md:mb-4">{recipe.title}</h1>
             <p className="text-sm md:text-base text-gray-600">{recipe.description}</p>
           </div>
           <div className="flex md:block items-center justify-between">
             <div className="flex items-center gap-2 md:gap-3 mb-0 md:mb-2">
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden">
+              <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden">
                 {recipe.author?.imageUrl && (
                   <Image
                     src={recipe.author.imageUrl}
@@ -83,21 +83,21 @@ export default async function RecipePage({
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 mb-6 md:mb-8">
-          <div className="bg-white p-4 rounded-lg shadow text-center">
-            <p className="text-gray-600">Preparo</p>
-            <p className="text-xl font-semibold">{recipe.preparationTime}min</p>
+          <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
+            <p className="text-sm md:text-base text-gray-600">Preparo</p>
+            <p className="text-lg md:text-xl font-semibold">{recipe.preparationTime}min</p>
           </div>
-          <div className="bg-white p-4 rounded-lg shadow text-center">
-            <p className="text-gray-600">Cozimento</p>
-            <p className="text-xl font-semibold">{recipe.cookingTime}min</p>
+          <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
+            <p className="text-sm md:text-base text-gray-600">Cozimento</p>
+            <p className="text-lg md:text-xl font-semibold">{recipe.cookingTime}min</p>
           </div>
-          <div className="bg-white p-4 rounded-lg shadow text-center">
-            <p className="text-gray-600">Porções</p>
-            <p className="text-xl font-semibold">{recipe.servings}</p>
+          <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
+            <p className="text-sm md:text-base text-gray-600">Porções</p>
+            <p className="text-lg md:text-xl font-semibold">{recipe.servings}</p>
           </div>
-          <div className="bg-white p-4 rounded-lg shadow text-center">
-            <p className="text-gray-600">Dificuldade</p>
-            <p className="text-xl font-semibold">
+          <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
+            <p className="text-sm md:text-base text-gray-600">Dificuldade</p>
+            <p className="text-lg md:text-xl font-semibold">
               {recipe.difficulty === 'easy' ? 'Fácil' :
                recipe.difficulty === 'medium' ? 'Médio' :
                recipe.difficulty === 'hard' ? 'Difícil' : 
