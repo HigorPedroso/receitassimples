@@ -187,7 +187,7 @@ export default function RecipeCarousel() {
               <button
                 key={index}
                 className={`h-2 rounded-full transition-all duration-200 ${
-                  currentIndex === index ? 'bg-[#ff4800] w-4' : 'bg-primary/30 w-2'
+                  currentIndex === index ? 'bg-[#ff4800] w-4' : 'bg-gray-600 w-2'
                 }`}
                 onClick={() => setCurrentIndex(index)}
               />
