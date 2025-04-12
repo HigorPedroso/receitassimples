@@ -69,7 +69,7 @@ export default async function RecipePage({
                     width={48}
                     height={48}
                     className="object-cover w-full h-full"
-                    unoptimized
+                    priority
                   />
                 )}
               </div>
