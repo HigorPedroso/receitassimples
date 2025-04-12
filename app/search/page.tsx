@@ -219,7 +219,7 @@ const SearchPage = () => {
             Nenhuma receita encontrada
           </h3>
           <p className="text-gray-500 text-center mb-6 max-w-md">
-            Não encontramos nenhuma receita com "{queryParam}". Tente buscar com palavras diferentes ou explore nossas categorias.
+            Não encontramos nenhuma receita com {queryParam}. Tente buscar com palavras diferentes ou explore nossas categorias.
           </p>
           <Link 
             href="/"
