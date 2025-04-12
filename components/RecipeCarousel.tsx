@@ -98,7 +98,7 @@ export default function RecipeCarousel() {
 
   return (
     <>
-      <div className="relative max-w-6xl mx-auto px-2 md:px-4 mt-[-20px] md:mt-8 py-4 md:py-8">
+      <div className="relative max-w-6xl mx-auto px-2 md:px-4 mt-[-20px] md:mt-0 py-4 md:py-8">
         <div className="relative group">
           <button 
             onClick={prevSlide}
