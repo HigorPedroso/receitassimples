@@ -22,7 +22,7 @@ export default function Navigation() {
   const menuRef = useRef<HTMLDivElement>(null);
   const [menuHeight, setMenuHeight] = useState<number | undefined>();
   const router = useRouter();
-  const [categories, setCategories] = useState<Category[]>([]);
+  //const [categories, setCategories] = useState<Category[]>([]);
   // Separate useEffect for scroll handling
   useEffect(() => {
     const handleScroll = () => {
@@ -53,7 +53,7 @@ export default function Navigation() {
     if (isMenuVisible) {
       updateMenuHeight();
     }
-  }, [categories, isMenuVisible]);
+  }, [ isMenuVisible]);
 
   const toggleMenu = () => {
     if (window.innerWidth < 768) {
@@ -63,6 +63,15 @@ export default function Navigation() {
     }
   };
 
+  // Remove the fetchCategories useEffect and replace with static categories
+  const [categories] = useState<Category[]>([
+    { id: 1, name: 'Fit', slug: 'fit' },
+    { id: 2, name: 'Gourmet', slug: 'gourmet' },
+    { id: 3, name: 'Não sabe cozinhar', slug: 'nao' },
+    { id: 4, name: 'Veggie', slug: 'veggie' },
+  ]);
+  
+  // Remove the old fetchCategories useEffect
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -79,7 +88,7 @@ export default function Navigation() {
           sortedCategories.push(veggieCategory);
         }
 
-        setCategories(sortedCategories);
+        //setCategories(sortedCategories);
       } catch (error) {
         console.error('Error fetching categories:', error);
       }
