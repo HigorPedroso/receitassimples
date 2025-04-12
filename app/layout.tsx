@@ -8,8 +8,12 @@ import { headers } from 'next/headers'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Receitas Simples - Easy and Delicious Recipes',
-  description: 'Discover quick and simple recipes for breakfast, lunch, dinner, and desserts.',
+  title: 'Receitas Simples - Fácil e deliciosas receitas',
+  description: 'Encontre receitas rápidas e fáceis para café da manhã, almoço, jantar e sobremesas. Praticidade e sabor para o seu dia a dia na cozinha!',
+  icons: {
+    icon: '/images/logo.png',
+    apple: '/images/logo.png',
+  },
 }
 
 export default async function RootLayout({
@@ -22,7 +26,7 @@ export default async function RootLayout({
   const isAdminRoute = pathname.startsWith('/admin');
 
   return (
-    <html lang="en">
+    <html lang="pt-br">
       <body className={`${inter.className} bg-site`}>
         {!isAdminRoute && <Navigation />}
         <main className={`${!isAdminRoute ? 'max-w-6xl mx-auto px-4 py-8' : ''}`}>
