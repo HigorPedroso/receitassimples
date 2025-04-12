@@ -62,9 +62,9 @@ export default async function RecipePage({
           <div className="flex md:block items-center justify-between">
             <div className="flex items-center gap-2 md:gap-3 mb-0 md:mb-2">
               <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden">
-                {recipe.author?.imageUrl && (
+                {recipe.author?.avatar && (
                   <Image
-                    src={recipe.author.imageUrl}
+                    src={recipe.author.avatar}
                     alt={recipe.author.name}
                     width={48}
                     height={48}
