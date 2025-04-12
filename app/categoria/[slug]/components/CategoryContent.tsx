@@ -187,7 +187,8 @@ export default function CategoryContent({ params }: { params: { slug: string } }
           <div className="col-span-full flex flex-col items-center justify-center py-12 md:py-20">
             <div className="w-24 h-24 md:w-32 md:h-32 mb-6 text-gray-300">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.5c2.25 0 4.5.75 6.75 2.25.75.75 1.5 1.5 2.25 2.25.75.75 1.5 1.5 2.25 2.25.75.75 1.5 1.5 2.25 2.25M3 4.5C5.25 4.5 7.5 5.25 9.75 6.75c.75.75 1.5 1.5 2.25 2.25.75.75 1.5 1.5 2.25 2.25.75.75 1.5 1.5 2.25 2.25M12 15c-1.5 0-3-.3-4.5-.9-1.2-.6-2.25-1.35-3.15-2.25-.9-.9-1.65-1.95-2.25-3.15-.6-1.5-.9-3-.9-4.5m0 9c0-1.5.3-3 .9-4.5.6-1.2 1.35-2.25 2.25-3.15.9-.9 1.95-1.65 3.15-2.25 1.5-.6 3-.9 4.5-.9m9 0c0 1.5-.3 3-.9 4.5-.6 1.2-1.35 2.25-2.25 3.15-.9.9-1.95 1.65-3.15 2.25-1.5.6-3 .9-4.5.9" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
             <h3 className="text-xl md:text-2xl font-semibold text-gray-700 mb-2 text-center">
