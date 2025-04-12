@@ -75,7 +75,9 @@ export default async function RecipePage({
               </div>
               <div>
                 <p className="text-sm md:text-base font-semibold">{recipe.author?.name}</p>
-                <p className="text-xs md:text-sm text-gray-600">{recipe.author?.role || 'Chef'}</p>
+                <p className="text-xs md:text-sm text-gray-600">
+                  {recipe.author?.role === 'author' ? 'Autor' : recipe.author?.role || 'Chef'}
+                </p>
               </div>
             </div>
             <p className="text-xs md:text-sm text-gray-500 md:text-right">
