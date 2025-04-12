@@ -1,3 +1,4 @@
+import { Recipe } from '@prisma/client';
 import { MetadataRoute } from 'next'
 
 async function getAllRecipes() {
@@ -49,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Recipe routes
-  const recipeRoutes = recipes.map((recipe: any) => ({
+  const recipeRoutes = recipes.map((recipe: Recipe) => ({
     url: `${baseUrl}/receita/${recipe.slug}`,
     lastModified: new Date(recipe.updatedAt || recipe.createdAt),
     changeFrequency: 'weekly',
