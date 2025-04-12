@@ -24,6 +24,15 @@ export default function CategoryContent({ params }: { params: { slug: string } }
     slug: string;
   }
 
+  const createSlug = (text: string) => {
+      return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    };
+  
   useEffect(() => {
     async function fetchData() {
       try {
@@ -31,10 +40,11 @@ export default function CategoryContent({ params }: { params: { slug: string } }
         const data = await response.json();
         if (data.length > 0) {
           setCategory(data[0].category);
-          const recipesWithSlugs = data.map((recipe: Recipe) => ({
+          const recipesWithFormatting = data.map((recipe: Recipe) => ({
             ...recipe,
+            slug: createSlug(recipe.title)
           }));
-          const sortedData = [...recipesWithSlugs].sort((a, b) => b.id - a.id);
+          const sortedData = [...recipesWithFormatting].sort((a, b) => b.id - a.id);
           setRecipes(sortedData);
         }
         setIsLoading(false);
@@ -185,14 +195,13 @@ export default function CategoryContent({ params }: { params: { slug: string } }
           ))
         ) : (
           <div className="col-span-full flex flex-col items-center justify-center py-12 md:py-20">
-            <div className="w-24 h-24 md:w-32 md:h-32 mb-6 text-gray-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 13.87C6 12.69 6.47 11.57 7.27 10.73L12 6L16.73 10.73C17.53 11.57 18 12.69 18 13.87V18.5C18 19.88 16.88 21 15.5 21H8.5C7.12 21 6 19.88 6 18.5V13.87Z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6V3" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 3H14" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 14H15" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17H15" />
-              </svg>
+            <div className="w-32 h-32 md:w-48 md:h-48 mb-6 relative">
+              <Image
+                src="/images/chef_sad_bg.png"
+                alt="Chef triste"
+                fill
+                className="object-contain mix-blend-multiply"
+              />
             </div>
             <h3 className="text-xl md:text-2xl font-semibold text-gray-700 mb-2 text-center">
               Nenhuma receita encontrada

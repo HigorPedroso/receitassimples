@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import Loading from './loading';
 import { Recipe } from '@/types/recipe';
+import { notFound } from 'next/navigation';
 
 async function getRecipe(slug: string) {
   try {
@@ -19,13 +20,13 @@ async function getRecipe(slug: string) {
     });
     
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      return null;
     }
     
     return response.json();
   } catch (error) {
     console.error('Error fetching recipe:', error);
-    throw new Error('Failed to fetch recipe');
+    return null;
   }
 }
 
@@ -36,6 +37,10 @@ export default async function RecipePage({
 }) {
   const { slug } = await params;
   const recipe = await getRecipe(slug);
+
+  if (!recipe) {
+    notFound();
+  }
 
   return (
     <Suspense fallback={<Loading />}>
@@ -82,14 +87,10 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 mb-6 md:mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Preparo</p>
             <p className="text-lg md:text-xl font-semibold">{recipe.preparationTime}min</p>
-          </div>
-          <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
-            <p className="text-sm md:text-base text-gray-600">Cozimento</p>
-            <p className="text-lg md:text-xl font-semibold">{recipe.cookingTime}min</p>
           </div>
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Porções</p>

@@ -205,8 +205,37 @@ const SearchPage = () => {
         />
       )}
 
-      {!isLoading && recipes.length === 0 && (
-        <p className="text-center text-gray-500 mt-8">Nenhuma receita encontrada</p>
+      {!isLoading && recipes.length === 0 && queryParam && (
+        <div className="col-span-full flex flex-col items-center justify-center py-12 md:py-20">
+          <div className="w-32 h-32 md:w-48 md:h-48 mb-6 relative">
+            <Image
+              src="/images/chef_sad_bg.png"
+              alt="Chef triste"
+              fill
+              className="object-contain mix-blend-multiply"
+            />
+          </div>
+          <h3 className="text-xl md:text-2xl font-semibold text-gray-700 mb-2 text-center">
+            Nenhuma receita encontrada
+          </h3>
+          <p className="text-gray-500 text-center mb-6 max-w-md">
+            Não encontramos nenhuma receita com "{queryParam}". Tente buscar com palavras diferentes ou explore nossas categorias.
+          </p>
+          <Link 
+            href="/"
+            className="px-6 py-3 bg-[#ff4800] text-white rounded-full hover:bg-[#ff4800]/90 transition-colors"
+          >
+            Voltar para a página inicial
+          </Link>
+        </div>
+      )}
+
+      {!isLoading && recipes.length > 0 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       )}
     </div>
   );
