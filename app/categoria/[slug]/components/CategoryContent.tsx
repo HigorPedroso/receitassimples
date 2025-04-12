@@ -39,7 +39,11 @@ export default function CategoryContent({ params }: { params: { slug: string } }
         const response = await fetch(`/api/categories/${params.slug}`);
         const data = await response.json();
         if (data.length > 0) {
-          setCategory(data[0].category);
+          const categoryData = data[0].category;
+          setCategory({
+            ...categoryData,
+            name: categoryData.name === 'not' ? 'Não sabe cozinhar' : categoryData.name
+          });
           const recipesWithFormatting = data.map((recipe: Recipe) => ({
             ...recipe,
             slug: createSlug(recipe.title)
