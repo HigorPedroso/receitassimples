@@ -1,18 +1,16 @@
-import { Recipe } from '@prisma/client';
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next';
+import prisma from '@/lib/prisma';
 
 async function getAllRecipes() {
   try {
-    const baseUrl = process.env.NODE_ENV === 'production'
-      ? 'https://www.receitassimplesonline.com.br'
-      : 'http://localhost:3000';
-    
-    const response = await fetch(`${baseUrl}/api/recipes`, {
-      cache: 'no-store'
+    const recipes = await prisma.recipe.findMany({
+      select: {
+        slug: true,
+        updatedAt: true,
+        createdAt: true,
+      }
     });
-    
-    if (!response.ok) return [];
-    return response.json();
+    return recipes;
   } catch (error) {
     console.error('Error fetching recipes for sitemap:', error);
     return [];
@@ -24,34 +22,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ? 'https://www.receitassimplesonline.com.br'
     : 'http://localhost:3000';
 
-  // Get all recipes
   const recipes = await getAllRecipes();
 
-  // Static routes
-  const staticRoutes = [
+  const routes = [
     {
       url: baseUrl,
       lastModified: new Date(),
-      priority: 1,
     },
     {
       url: `${baseUrl}/sobre`,
       lastModified: new Date(),
-      priority: 0.8,
     },
     {
       url: `${baseUrl}/contato`,
       lastModified: new Date(),
-      priority: 0.8,
     },
+    ...recipes.map((recipe) => ({
+      url: `${baseUrl}/receita/${recipe.slug}`,
+      lastModified: new Date(recipe.updatedAt || recipe.createdAt),
+    }))
   ];
 
-  // Recipe routes
-  const recipeRoutes = recipes.map((recipe: Recipe) => ({
-    url: `${baseUrl}/receita/${recipe.slug}`,
-    lastModified: new Date(recipe.updatedAt || recipe.createdAt),
-    priority: 0.9,
-  }));
-
-  return [...staticRoutes, ...recipeRoutes];
+  return routes;
 }
