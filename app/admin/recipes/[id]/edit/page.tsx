@@ -36,7 +36,6 @@ export default function EditRecipe() {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [steps, setSteps] = useState<string[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [idRecipe, setIdRecipe] = useState<Number>(0)
 
   // Update fetch logic to use id
   useEffect(() => {
