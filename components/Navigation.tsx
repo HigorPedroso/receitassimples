@@ -236,25 +236,32 @@ export default function Navigation() {
               <div className="mt-auto pt-6">
 
               <Link
-                  href="/receita/random"
-                  className="block w-full bg-[#ff4800] text-white text-center py-4 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                href="/receita/random"
+                className="block w-full bg-[#ff4800] text-white text-center py-4 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                onClick={async (e) => {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  const response = await fetch('/receita/random');
+                  if (response.ok) {
+                    window.location.href = response.url;
+                  }
+                }}
+              >
+                <svg 
+                  className="w-5 h-5" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
                 >
-                  <svg 
-                    className="w-5 h-5" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={2} 
-                      d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  Surpreenda-me!
-                </Link>
+                  <path 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    strokeWidth={2} 
+                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                Surpreenda-me!
+              </Link>
 
                 <div className="relative w-32 h-32 mx-auto">
                   <Image
