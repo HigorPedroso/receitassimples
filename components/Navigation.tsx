@@ -234,16 +234,8 @@ export default function Navigation() {
               </div>
 
               <div className="mt-auto pt-6">
-                <div className="relative w-32 h-32 mx-auto">
-                  <Image
-                    src="/images/chef_happy.png"
-                    alt="Chef feliz"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                
-                <Link
+
+              <Link
                   href="/receita/random"
                   className="block w-full bg-[#ff4800] text-white text-center py-4 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -263,6 +255,16 @@ export default function Navigation() {
                   </svg>
                   Surpreenda-me!
                 </Link>
+
+                <div className="relative w-32 h-32 mx-auto">
+                  <Image
+                    src="/images/chef_happy.png"
+                    alt="Chef feliz"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                
               </div>
             </div>
           </div>
