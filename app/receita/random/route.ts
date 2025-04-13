@@ -14,13 +14,13 @@ export async function GET() {
     });
 
     if (!recipe) {
-      return NextResponse.redirect(new URL('/', process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'));
+      return NextResponse.redirect(new URL('/', process.env.VERCEL_URL || 'http://localhost:3000'), 307);
     }
 
-    const recipeUrl = new URL(`/receita/${recipe.slug}`, process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000');
-    return NextResponse.redirect(recipeUrl);
+    const recipeUrl = new URL(`/receita/${recipe.slug}`, process.env.VERCEL_URL || 'http://localhost:3000');
+    return NextResponse.redirect(recipeUrl, 307);
   } catch (error) {
     console.error('Error fetching random recipe:', error);
-    return NextResponse.redirect(new URL('/', process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'));
+    return NextResponse.redirect(new URL('/', process.env.VERCEL_URL || 'http://localhost:3000'), 307);
   }
 }
