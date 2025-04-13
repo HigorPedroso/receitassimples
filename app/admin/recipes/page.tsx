@@ -127,7 +127,7 @@ export default function RecipesManagement() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <Link
-                      href={`/admin/recipes/${recipe.id}/edit`}
+                      href={`/admin/recipes/${recipe.slug}/edit`}
                       className="text-blue-600 hover:text-blue-900 mr-4"
                     >
                       Edit

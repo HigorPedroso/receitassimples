@@ -74,3 +74,50 @@ export async function GET(
     );
   }
 }
+
+export async function PUT(
+  request: Request,
+  context: { params: Promise<{ slug: string }> }
+) {
+  const { slug } = await context.params;
+  
+  try {
+    const data = await request.json();
+
+    const recipe = await prisma.recipe.update({
+      where: { slug: slug },
+      data: {
+        title: data.title,
+        description: data.description,
+        imageUrl: data.imageUrl,
+        ingredients: data.ingredients,
+        steps: data.steps,
+        preparationTime: data.preparationTime,
+        cookingTime: data.cookingTime,
+        servings: data.servings,
+        difficulty: data.difficulty,
+        calories: data.calories,
+        proteins: data.proteins,
+        carbohydrates: data.carbohydrates,
+        categoryId: data.categoryId,
+        tips: data.tips,
+        slug: data.title
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^\w\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/--+/g, '-')
+          .trim(),
+      },
+    });
+
+    return NextResponse.json(recipe);
+  } catch (error) {
+    console.error('Error updating recipe:', error);
+    return NextResponse.json(
+      { error: 'Failed to update recipe' },
+      { status: 500 }
+    );
+  }
+}

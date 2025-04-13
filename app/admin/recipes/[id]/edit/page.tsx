@@ -22,6 +22,7 @@ interface Recipe {
   proteins: number;
   carbohydrates: number;
   categoryId: number;
+  tips?: string;  // Add this line
 }
 
 export default function EditRecipe() {
@@ -35,13 +36,14 @@ export default function EditRecipe() {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [steps, setSteps] = useState<string[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [idRecipe, setIdRecipe] = useState<Number>(0)
 
   // Update fetch logic to use id
   useEffect(() => {
     const fetchRecipe = async () => {
       try {
         const [recipeRes, categoriesRes] = await Promise.all([
-          fetch(`/api/recipes/${id}`),
+          fetch(`/api/recipe/${id}`),
           fetch('/api/categories')
         ]);
 
@@ -67,7 +69,6 @@ export default function EditRecipe() {
     }
   }, [id]);
 
-  // Update handleSubmit to use id
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!recipe) return;
@@ -102,20 +103,26 @@ export default function EditRecipe() {
         imageUrl = publicUrl.publicUrl;
       }
 
-      const response = await fetch(`/api/recipes/${id}`, {
+      const response = await fetch(`/api/recipe/${recipe.slug}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
         },
+        // In handleSubmit, modify the body
         body: JSON.stringify({
           ...recipe,
           imageUrl,
+          description: recipe.description.replace(/\n/g, '<br>'),
           ingredients: ingredients.filter(i => i.trim() !== ''),
           steps: steps.filter(s => s.trim() !== ''),
+          tips: recipe.tips || null,
         }),
       });
 
-      if (!response.ok) throw new Error('Failed to update recipe');
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to update recipe');
+      }
       router.push('/admin/recipes');
     } catch (error) {
       console.error('Error:', error);
@@ -171,7 +178,7 @@ export default function EditRecipe() {
                 value={recipe.description}
                 onChange={(e) => setRecipe({ ...recipe, description: e.target.value })}
                 rows={3}
-                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
                 placeholder="Brief description of the recipe"
               />
             </div>
@@ -382,6 +389,18 @@ export default function EditRecipe() {
                 + Add Step
               </button>
             </div>
+          </div>
+
+          {/* Tips */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Cooking Tips</label>
+            <textarea
+              value={recipe.tips || ''}
+              onChange={(e) => setRecipe({ ...recipe, tips: e.target.value })}
+              className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
+              placeholder="Add helpful tips for preparing this recipe"
+              rows={4}
+            />
           </div>
 
           <div className="flex justify-end space-x-4">

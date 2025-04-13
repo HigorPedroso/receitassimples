@@ -18,10 +18,11 @@ export default function CreateRecipe() {
   const [steps, setSteps] = useState(['']);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
+  // Add tips to formData state
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    slug: '',  // Add slug to formData
+    slug: '',
     cookingTime: 0,
     preparationTime: 0,
     servings: 1,
@@ -30,7 +31,8 @@ export default function CreateRecipe() {
     proteins: 0,
     carbohydrates: 0,
     categoryId: '',
-    authorId: '', // Add authorId to formData
+    authorId: '',
+    tips: '',
   });
 
   // Add authors fetch to useEffect
@@ -151,7 +153,9 @@ export default function CreateRecipe() {
         },
         body: JSON.stringify({
           ...formData,
-          slug: formData.slug,  // Include slug in the submission
+          description: formData.description.replace(/\n/g, '<br>'),
+          tips: formData.tips.replace(/\n/g, '<br>'),
+          slug: formData.slug,
           ingredients: ingredients.filter(i => i.trim() !== ''),
           steps: steps.filter(s => s.trim() !== ''),
           imageUrl,
@@ -410,7 +414,20 @@ export default function CreateRecipe() {
             </div>
           </div>
 
-          {/* Recipe Image */}
+                      {/* Tips */}
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Cooking Tips</label>
+                        <textarea
+                          name="tips"
+                          value={formData.tips}
+                          onChange={handleInputChange}
+                          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+                          placeholder="Add helpful tips for preparing this recipe"
+                          rows={4}
+                        />
+                      </div>
+
+                      {/* Recipe Image */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Recipe Image</label>
             <div className="border-2 border-dashed rounded-lg p-8 text-center">

@@ -12,6 +12,7 @@ export async function GET() {
         cookingTime: true,
         difficulty: true,
         slug: true,
+        tips: true,
         category: {
           select: {
             name: true
@@ -31,6 +32,7 @@ export async function GET() {
       cookingTime: recipe.cookingTime,
       difficulty: recipe.difficulty,
       slug: recipe.slug,
+      tips: recipe.tips || '',  // Provide default empty string if null
       categoryName: recipe.category?.name
     }));
 

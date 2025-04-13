@@ -27,7 +27,7 @@ model Author {
   id        Int      @id @default(autoincrement())
   name      String
   email     String   @unique
-  password  String   // New password field
+  password  String // New password field
   role      String   @default("author")
   avatar    String?
   recipes   Recipe[]
@@ -51,6 +51,7 @@ model Recipe {
   calories        Int
   proteins        Int
   carbohydrates   Int
+  tips            String?
   createdAt       DateTime @default(now()) @map("created_at")
   updatedAt       DateTime @updatedAt @map("updated_at")
   categoryId      Int      @map("category_id")
