@@ -209,11 +209,11 @@ export default async function RecipePage({
                 </svg>
                 Dicas extras
               </h2>
-              <div className="flex items-end justify-between gap-6">
-                <div className="p-4 bg-gray-50 rounded-lg text-gray-700 whitespace-pre-line flex-1 max-w-[80%]">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-6">
+                <div className="p-4 bg-gray-50 rounded-lg text-gray-700 whitespace-pre-line flex-1 md:max-w-[80%] order-2 md:order-1">
                   {recipe.tips?.split('<br>').join('\n')}
                 </div>
-                <div className="relative w-32 h-32 flex-shrink-0">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
                   <Image
                     src="/images/tips.png"
                     alt="Dicas de preparo"
