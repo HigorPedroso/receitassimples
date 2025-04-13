@@ -233,6 +233,14 @@ export default function Navigation() {
                 ))}
               </div>
 
+              <Link
+                  href="/receita/random"
+                  className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Surpreenda-me!
+                </Link>
+
               <div className="mt-auto pt-6">
                 <div className="relative w-32 h-32 mx-auto mb-4">
                   <Image
@@ -242,13 +250,7 @@ export default function Navigation() {
                     className="object-contain"
                   />
                 </div>
-                <Link
-                  href="/receita/random"
-                  className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Surpreenda-me!
-                </Link>
+              
               </div>
             </div>
           </div>
