@@ -219,7 +219,20 @@ export default function Navigation() {
                   </svg>
                 </button>
               </div>
-               
+
+              <div className="flex flex-col space-y-4">
+                {categories.map((category) => (
+                  <Link
+                    key={category.id}
+                    href={`/categoria/${category.id}`}
+                    className="text-gray-700 hover:text-[#ff4800] transition-colors duration-200"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
+
               <Link
                 href="/receita/random"
                 className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
@@ -234,19 +247,6 @@ export default function Navigation() {
                   fill
                   className="object-contain"
                 />
-              </div>
-
-              <div className="flex flex-col space-y-4">
-                {categories.map((category) => (
-                  <Link
-                    key={category.id}
-                    href={`/categoria/${category.id}`}
-                    className="text-gray-700 hover:text-[#ff4800] transition-colors duration-200"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {category.name}
-                  </Link>
-                ))}
               </div>
             </div>
           </div>
