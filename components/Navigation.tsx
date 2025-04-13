@@ -210,8 +210,8 @@ export default function Navigation() {
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 space-y-6">
-              <div className="flex justify-between items-center">
+            <div className="flex flex-col h-full p-6">
+              <div className="flex justify-between items-center mb-6">
                 <h2 className="text-xl font-semibold text-primary">Menu</h2>
                 <button onClick={toggleMenu} className="text-gray-500">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -233,20 +233,22 @@ export default function Navigation() {
                 ))}
               </div>
 
-              <Link
-                href="/receita/random"
-                className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
-              >
-                Surpreenda-me!
-              </Link>
-
-              <div className="relative w-32 h-32 mx-auto">
-                <Image
-                  src="/images/chef_happy.png"
-                  alt="Chef feliz"
-                  fill
-                  className="object-contain"
-                />
+              <div className="mt-auto pt-6">
+                <div className="relative w-32 h-32 mx-auto mb-4">
+                  <Image
+                    src="/images/chef_happy.png"
+                    alt="Chef feliz"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <Link
+                  href="/receita/random"
+                  className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Surpreenda-me!
+                </Link>
               </div>
             </div>
           </div>
