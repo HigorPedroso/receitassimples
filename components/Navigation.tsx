@@ -233,6 +233,9 @@ export default function Navigation() {
                 ))}
               </div>
 
+              <div className="mt-auto pt-6">
+
+                
               <Link
                   href="/receita/random"
                   className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
@@ -241,7 +244,6 @@ export default function Navigation() {
                   Surpreenda-me!
                 </Link>
 
-              <div className="mt-auto pt-6">
                 <div className="relative w-32 h-32 mx-auto mb-4">
                   <Image
                     src="/images/chef_happy.png"
