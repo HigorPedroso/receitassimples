@@ -219,6 +219,23 @@ export default function Navigation() {
                   </svg>
                 </button>
               </div>
+               
+              <Link
+                href="/receita/random"
+                className="block w-full bg-[#ff4800] text-white text-center py-3 rounded-lg font-medium hover:bg-[#ff4800]/90 transition-colors"
+              >
+                Surpreenda-me!
+              </Link>
+
+              <div className="relative w-32 h-32 mx-auto">
+                <Image
+                  src="/images/chef_happy.png"
+                  alt="Chef feliz"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
               <div className="flex flex-col space-y-4">
                 {categories.map((category) => (
                   <Link
