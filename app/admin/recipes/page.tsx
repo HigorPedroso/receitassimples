@@ -16,6 +16,7 @@ interface Recipe {
     name: string;
   };
   createdAt: string;
+  slug: string;
 }
 
 export default function RecipesManagement() {
