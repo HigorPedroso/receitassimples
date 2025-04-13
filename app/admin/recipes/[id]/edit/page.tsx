@@ -22,7 +22,8 @@ interface Recipe {
   proteins: number;
   carbohydrates: number;
   categoryId: number;
-  tips?: string;  // Add this line
+  tips?: string;
+  slug: string;
 }
 
 export default function EditRecipe() {
