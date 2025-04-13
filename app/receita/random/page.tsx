@@ -4,11 +4,7 @@ import prisma from '@/lib/prisma';
 export default async function RandomRecipe() {
   try {
     // Get total count of recipes
-    const count = await prisma.recipe.count({
-      where: {
-        published: true
-      }
-    });
+    const count = await prisma.recipe.count();
 
     // Get a random skip value
     const skip = Math.floor(Math.random() * count);
