@@ -1,4 +1,4 @@
-import { permanentRedirect } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import prisma from '@/lib/prisma';
 
 export default async function RandomRecipe() {
@@ -18,13 +18,13 @@ export default async function RandomRecipe() {
     });
 
     if (!recipe) {
-      permanentRedirect('/');
+      redirect('/');
     }
 
-    // Redirect to the random recipe
-    permanentRedirect(`/receita/${recipe.slug}`);
+    // Redirect to the random recipe using temporary redirect
+    return redirect(`/receita/${recipe.slug}`);
   } catch (error) {
     console.error('Error fetching random recipe:', error);
-    permanentRedirect('/');
+    return redirect('/');
   }
 }
