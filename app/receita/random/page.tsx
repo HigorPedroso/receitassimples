@@ -11,9 +11,6 @@ export default async function RandomRecipe() {
 
     // Get a random recipe
     const recipe = await prisma.recipe.findFirst({
-      where: {
-        published: true
-      },
       skip: skip,
       select: {
         slug: true
