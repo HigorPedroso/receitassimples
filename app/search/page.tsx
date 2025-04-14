@@ -180,7 +180,7 @@ const SearchPage = () => {
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
                 </div>
                 <div className="p-3 md:p-4 flex flex-col flex-grow">
-                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors md:line-clamp-2">
+                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors">
                     {recipe.title}
                   </h3>
                   <p className="text-xs md:text-sm text-gray-600 group-hover:text-white/90 mb-2 md:mb-4 line-clamp-2 flex-grow">
@@ -230,13 +230,6 @@ const SearchPage = () => {
         </div>
       )}
 
-      {!isLoading && recipes.length > 0 && (
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-        />
-      )}
     </div>
   );
 };
