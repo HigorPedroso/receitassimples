@@ -178,7 +178,7 @@ export default function CategoryContent({ params }: { params: { slug: string } }
         ) : currentRecipes.length > 0 ? (
           currentRecipes.map((recipe: Recipe) => (
             <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
-              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer min-h-[320px] md:h-[380px] flex flex-col">
+              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer min-h-[320px] md:h-[420px] flex flex-col">
                 <div className="relative h-32 md:h-48 flex-shrink-0">
                   <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
                 </div>
@@ -186,7 +186,7 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                   <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors md:line-clamp-2">
                     {recipe.title}
                   </h3>
-                  <p className="hidden md:block text-sm text-gray-600 group-hover:text-white/90 mb-2 line-clamp-1 flex-grow">
+                  <p className="hidden md:block text-sm text-gray-600 group-hover:text-white/90 mb-2 line-clamp-3 flex-grow">
                     {recipe.description}
                   </p>
                   <div className="flex justify-between text-xs md:text-sm text-gray-500 group-hover:text-white/90 mt-auto">

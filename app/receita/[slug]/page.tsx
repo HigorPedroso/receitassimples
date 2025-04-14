@@ -194,6 +194,14 @@ export default async function RecipePage({
                 </li>
               ))}
             </ul>
+            <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto mt-6">
+              <Image
+                src="/images/chef_ingredientes.png"
+                alt="Chef Ingredientes"
+                fill
+                className="object-contain"
+              />
+            </div>
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-md">

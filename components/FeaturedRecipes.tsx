@@ -90,9 +90,9 @@ export default function FeaturedRecipes() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="p-4">
+                  <div className="p-4 flex flex-col h-[calc(100%-16rem)]">
                     <h3 className="text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">{recipe.title}</h3>
-                    <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors">{recipe.description}</p>
+                    <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors flex-grow">{recipe.description}</p>
                     <div className="flex justify-between mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
                       <span>{recipe.preparationTime + recipe.cookingTime} min</span>
                       <span>{translateDifficulty(recipe.difficulty)}</span>
