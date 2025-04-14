@@ -10,6 +10,22 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'Receitas Simples - Fácil e deliciosas receitas',
   description: 'Encontre receitas rápidas e fáceis para café da manhã, almoço, jantar e sobremesas. Praticidade e sabor para o seu dia a dia na cozinha!',
+  keywords: [
+    'receitas simples',
+    'receitas fáceis',
+    'receitas rápidas',
+    'receitas caseiras',
+    'receitas práticas',
+    'receitas saudáveis',
+    'receitas brasileiras',
+    'café da manhã',
+    'almoço',
+    'jantar',
+    'sobremesas',
+    'culinária',
+    'cozinha',
+    'gastronomia'
+  ].join(', '),
   icons: {
     icon: '/images/logo.png',
     apple: '/images/logo.png',

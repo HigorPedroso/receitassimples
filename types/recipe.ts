@@ -14,6 +14,12 @@ export interface Recipe {
   category: {
     name: string
   },
+  nutrition?: {
+    calories: number;
+    fat: number;
+    protein: number;
+    carbohydrates: number;
+  },
   prepTime: number;
   cookTime: number;
   servings: number;

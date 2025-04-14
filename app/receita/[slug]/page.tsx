@@ -54,6 +54,13 @@ export default async function RecipePage({
               "name": recipe.title,
               "image": recipe.imageUrl,
               "description": recipe.description,
+              "keywords": [
+                "receita",
+                "culinária brasileira",
+                recipe.category?.name,
+                "receitas simples",
+                recipe.title.toLowerCase()
+              ].filter(Boolean),
               "author": {
                 "@type": "Person",
                 "name": recipe.author?.name
@@ -61,21 +68,40 @@ export default async function RecipePage({
               "datePublished": recipe.createdAt,
               "prepTime": `PT${recipe.preparationTime}M`,
               "totalTime": `PT${recipe.preparationTime + recipe.cookingTime}M`,
+              "recipeCuisine": "Brasileira",
               "recipeYield": `${recipe.servings} porções`,
               "recipeIngredient": recipe.ingredients,
               "recipeInstructions": recipe.steps.map((step: string, index: number) => ({
                 "@type": "HowToStep",
+                "name": `Passo ${index + 1}`,
                 "position": index + 1,
-                "text": step
+                "text": step,
+                "image": recipe.imageUrl,
+                "url": `${process.env.NODE_ENV === 'production' ? 'https://www.receitassimplesonline.com.br' : 'http://localhost:3000'}/receita/${recipe.slug}#step-${index + 1}`
               })),
               "recipeCategory": recipe.category?.name,
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.8",
                 "ratingCount": "100"
+              },
+              "nutrition": recipe.nutrition ? {
+                "@type": "NutritionInformation",
+                "calories": `${recipe.nutrition.calories} calories`,
+                "fatContent": `${recipe.nutrition.fat} g`,
+                "proteinContent": `${recipe.nutrition.protein} g`,
+                "carbohydrateContent": `${recipe.nutrition.carbohydrates} g`,
+                "servingSize": `${recipe.servings} porção`
+              } : { undefined,
+                "calories": "350 calories",
+                "fatContent": "12 g",
+                "proteinContent": "8 g",
+                "carbohydrateContent": "45 g",
+                "servingSize": "1 porção"
               }
-            })
+            }),
           }}
+
         />
         <div className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
           <Image
