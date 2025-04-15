@@ -30,11 +30,14 @@ export async function POST(
 
 export async function GET(
   request: NextRequest,
-  context: { params: { slug: string } }
+  context: { params: Promise<{ slug: string }> }
 ) {
+
+  const { slug } = await context.params;
+
   try {
     const recipe = await prisma.recipe.findUnique({
-      where: { slug: context.params.slug },
+      where: { slug: slug },
       select: {
         id: true,
         ratings: {
