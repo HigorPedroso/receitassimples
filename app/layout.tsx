@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation'
 import './globals.css'
 import Link from 'next/link'
 import { headers } from 'next/headers'
+import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -43,6 +44,24 @@ export default async function RootLayout({
 
   return (
     <html lang="pt-br">
+      <head>
+        <Script
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
+            `
+          }}
+        />
+      </head>
       <body className={`${inter.className} bg-site`}>
         {!isAdminRoute && <Navigation />}
         <main className={`${!isAdminRoute ? 'max-w-6xl mx-auto px-4 py-8' : ''}`}>
