@@ -1,8 +1,8 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 
 export async function POST(
-  request: Request,
+  request: NextRequest,
   { params }: { params: { slug: string } }
 ) {
   try {
@@ -29,12 +29,12 @@ export async function POST(
 }
 
 export async function GET(
-  request: Request,
-  { params }: { params: { slug: string } }
+  request: NextRequest,
+  context: { params: { slug: string } }
 ) {
   try {
     const recipe = await prisma.recipe.findUnique({
-      where: { slug: params.slug },
+      where: { slug: context.params.slug },
       include: {
         ratings: true
       }
