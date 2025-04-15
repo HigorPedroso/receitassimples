@@ -3,12 +3,15 @@ import prisma from '@/lib/prisma';
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  context: { params: Promise<{ slug: string }> }
 ) {
   try {
+
+    const { slug } = await context.params;  
+
     const { rating } = await request.json();
     const recipe = await prisma.recipe.findUnique({
-      where: { slug: params.slug }
+      where: { slug: slug }
     });
 
     if (!recipe) {
