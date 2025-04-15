@@ -16,21 +16,7 @@ export async function POST(
         JSON.stringify({ message: 'Recipe not found' }),
         { status: 404 }
       );
-    }
-
-    const view = await prisma.recipeView.upsert({
-      where: {
-        ip_recipeId: {
-          ip,
-          recipeId: recipe.id
-        }
-      },
-      update: {},
-      create: {
-        ip,
-        recipeId: recipe.id
-      }
-    });
+    };
 
     const viewCount = await prisma.recipeView.count({
       where: { recipeId: recipe.id }
@@ -42,7 +28,7 @@ export async function POST(
     );
   } catch (error) {
     return new NextResponse(
-      JSON.stringify({ message: 'Error recording view' }),
+      JSON.stringify({ message: `${error} Error recording view` }),
       { status: 500 }
     );
   }
