@@ -7,6 +7,7 @@ export async function POST(
 ) {
   try {
     const ip = request.headers.get('x-forwarded-for') || 'unknown';
+    console.log(ip)
     const recipe = await prisma.recipe.findUnique({
       where: { slug: context.params.slug }
     });

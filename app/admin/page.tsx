@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
-import { getTotalPageViews } from '@/lib/analytics';
 
 async function getRecipesCount() {
   try {
