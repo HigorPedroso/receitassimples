@@ -9,6 +9,7 @@
     "dev": "next dev"
   },
   "dependencies": {
+    "@google-analytics/data": "^5.1.0",
     "@prisma/client": "^6.5.0",
     "@supabase/supabase-js": "^2.49.4",
     "bcrypt": "^5.1.1",

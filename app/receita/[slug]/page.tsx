@@ -31,6 +31,21 @@ async function getRecipe(slug: string) {
   }
 }
 
+async function recordView(slug: string) {
+  try {
+    const baseUrl = process.env.NODE_ENV === 'production'
+      ? 'https://www.receitassimplesonline.com.br'
+      : 'http://localhost:3000';
+    
+    await fetch(`${baseUrl}/api/recipe/${slug}/view`, {
+      method: 'POST',
+      cache: 'no-store',
+    });
+  } catch (error) {
+    console.error('Error recording view:', error);
+  }
+}
+
 export default async function RecipePage({ 
   params 
 }: { 
@@ -42,6 +57,8 @@ export default async function RecipePage({
   if (!recipe) {
     notFound();
   }
+
+  await recordView(slug);
 
   return (
     <Suspense fallback={<Loading />}>

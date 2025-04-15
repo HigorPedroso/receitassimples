@@ -46,6 +46,17 @@ model Rating {
   @@index([recipeId])
 }
 
+model RecipeView {
+  id        Int      @id @default(autoincrement())
+  ip        String
+  recipe    Recipe   @relation(fields: [recipeId], references: [id])
+  recipeId  Int
+  createdAt DateTime @default(now())
+
+  @@unique([ip, recipeId])
+  @@index([recipeId])
+}
+
 model Recipe {
   id              Int      @id @default(autoincrement())
   title           String
@@ -69,5 +80,6 @@ model Recipe {
   authorId        Int      @map("author_id")
   author          Author   @relation(fields: [authorId], references: [id])
   ratings Rating[]
+  views     RecipeView[]
   @@map("recipes")
 }
