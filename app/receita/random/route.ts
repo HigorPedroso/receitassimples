@@ -17,7 +17,7 @@ export async function GET() {
       return NextResponse.redirect(new URL('/', `https://${process.env.VERCEL_URL}`), 307);
     }
 
-    const recipeUrl = new URL(`/receita/${recipe.slug}`, `${process.env.VERCEL_URL}`);
+    const recipeUrl = new URL(`https://receitassimplesonline.com.br/receita/${recipe.slug}`);
     return NextResponse.redirect(recipeUrl, 307);
   } catch (error) {
     console.error('Error fetching random recipe:', error);
