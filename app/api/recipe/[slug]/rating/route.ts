@@ -24,7 +24,7 @@ export async function POST(
 
     return NextResponse.json(newRating);
   } catch (error) {
-    return NextResponse.json({ error: 'Error creating rating' }, { status: 500 });
+    return NextResponse.json({ error: `${error} Error creating rating` }, { status: 500 });
   }
 }
 
@@ -53,6 +53,6 @@ export async function GET(
       total: recipe.ratings.length
     });
   } catch (error) {
-    return NextResponse.json({ error: 'Error fetching ratings' }, { status: 500 });
+    return NextResponse.json({ error: `${error} Error fetching ratings` }, { status: 500 });
   }
 }
