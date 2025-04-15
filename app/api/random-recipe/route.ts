@@ -14,13 +14,12 @@ export async function GET() {
     });
 
     if (!recipe) {
-      return NextResponse.redirect(new URL('/', `https://${process.env.VERCEL_URL}`), 307);
+      return NextResponse.json({ slug: null });
     }
 
-    const recipeUrl = new URL(`https://receitassimplesonline.com.br/receita/${recipe.slug}`);
-    return NextResponse.redirect(recipeUrl, 307);
+    return NextResponse.json({ slug: recipe.slug });
   } catch (error) {
     console.error('Error fetching random recipe:', error);
-    return NextResponse.redirect(new URL('/', `https://${process.env.VERCEL_URL}`), 307);
+    return NextResponse.json({ slug: null });
   }
 }
