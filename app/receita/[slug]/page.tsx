@@ -46,6 +46,25 @@ async function recordView(slug: string) {
   }
 }
 
+async function getRecipeRating(slug: string) {
+  try {
+    const baseUrl = process.env.NODE_ENV === 'production'
+      ? 'https://www.receitassimplesonline.com.br'
+      : 'http://localhost:3000';
+    
+    const response = await fetch(`${baseUrl}/api/recipe/${slug}/rating`, {
+      cache: 'no-store'
+    });
+    
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching recipe rating:', error);
+    return null;
+  }
+}
+
 export default async function RecipePage({ 
   params 
 }: { 
@@ -53,6 +72,7 @@ export default async function RecipePage({
 }) {
   const { slug } = await params;
   const recipe = await getRecipe(slug);
+  const ratingData = await getRecipeRating(slug);
 
   if (!recipe) {
     notFound();
@@ -98,11 +118,13 @@ export default async function RecipePage({
                 "url": `${process.env.NODE_ENV === 'production' ? 'https://www.receitassimplesonline.com.br' : 'http://localhost:3000'}/receita/${recipe.slug}#step-${index + 1}`
               })),
               "recipeCategory": recipe.category?.name,
-              "aggregateRating": {
+              "aggregateRating": ratingData ? {
                 "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "ratingCount": "100"
-              },
+                "ratingValue": ratingData.average.toFixed(1),
+                "ratingCount": ratingData.total,
+                "bestRating": "5",
+                "worstRating": "1"
+              } : undefined,
               "nutrition": recipe.nutrition ? {
                 "@type": "NutritionInformation",
                 "calories": `${recipe.nutrition.calories} calories`,
