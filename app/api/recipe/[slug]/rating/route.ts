@@ -35,24 +35,60 @@ export async function GET(
   try {
     const recipe = await prisma.recipe.findUnique({
       where: { slug: context.params.slug },
-      include: {
-        ratings: true
+      select: {
+        id: true,
+        ratings: {
+          select: {
+            id: true,
+            rating: true,
+            createdAt: true
+          }
+        }
       }
     });
 
     if (!recipe) {
-      return NextResponse.json({ error: 'Recipe not found' }, { status: 404 });
+      return new NextResponse(
+        JSON.stringify({
+          message: 'Recipe not found'
+        }),
+        {
+          status: 404,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
     }
 
     const averageRating = recipe.ratings.length > 0
       ? recipe.ratings.reduce((acc, curr) => acc + curr.rating, 0) / recipe.ratings.length
       : 0;
 
-    return NextResponse.json({
-      average: averageRating,
-      total: recipe.ratings.length
-    });
+    return new NextResponse(
+      JSON.stringify({
+        average: Number(averageRating.toFixed(1)),
+        total: recipe.ratings.length
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
   } catch (error) {
-    return NextResponse.json({ error: `${error} Error fetching ratings` }, { status: 500 });
+    return new NextResponse(
+      JSON.stringify({
+        message: 'Internal Server Error',
+        error: error instanceof Error ? error.message : String(error)
+      }),
+      {
+        status: 500,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
   }
 }
