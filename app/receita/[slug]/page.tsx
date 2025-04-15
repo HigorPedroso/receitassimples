@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 import { notFound } from 'next/navigation';
+import RecipeRating from '@/components/RecipeRating';
 
 async function getRecipe(slug: string) {
   try {
@@ -259,6 +260,8 @@ export default async function RecipePage({
             </div>
           </div>
         )}
+
+        <RecipeRating slug={recipe.slug} />
 
         <div className="mt-8 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>

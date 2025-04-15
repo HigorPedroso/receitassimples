@@ -46,6 +46,25 @@ export default function Loading() {
         ))}
       </div>
 
+      <div className="mt-8">
+        <div className="bg-white p-6 rounded-lg shadow-md">
+          <div className="h-8 bg-gray-200 rounded animate-pulse w-32 mb-6" />
+          
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex gap-2">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="w-8 h-8 bg-gray-200 rounded-full animate-pulse" />
+              ))}
+            </div>
+            
+            <div className="text-center">
+              <div className="h-7 bg-gray-200 rounded animate-pulse w-36 mb-2" />
+              <div className="h-5 bg-gray-200 rounded animate-pulse w-24" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="mt-8 md:mt-12">
         <div className="h-6 md:h-8 bg-gray-200 rounded animate-pulse w-36 md:w-48 mb-4 md:mb-6" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">

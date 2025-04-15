@@ -36,6 +36,16 @@ model Author {
   status    String   @default("active")
 }
 
+model Rating {
+  id        Int      @id @default(autoincrement())
+  rating    Int      @default(0)
+  createdAt DateTime @default(now())
+  recipe    Recipe   @relation(fields: [recipeId], references: [id])
+  recipeId  Int
+
+  @@index([recipeId])
+}
+
 model Recipe {
   id              Int      @id @default(autoincrement())
   title           String
@@ -58,6 +68,6 @@ model Recipe {
   category        Category @relation(fields: [categoryId], references: [id])
   authorId        Int      @map("author_id")
   author          Author   @relation(fields: [authorId], references: [id])
-
+  ratings Rating[]
   @@map("recipes")
 }
