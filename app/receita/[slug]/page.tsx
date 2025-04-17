@@ -118,9 +118,9 @@ export default async function RecipePage({
                 "url": `${process.env.NODE_ENV === 'production' ? 'https://www.receitassimplesonline.com.br' : 'http://localhost:3000'}/receita/${recipe.slug}#step-${index + 1}`
               })),
               "recipeCategory": recipe.category?.name,
-              "aggregateRating": ratingData ? {
+              "aggregateRating": ratingData && ratingData.total > 0 && ratingData.average >= 1 && ratingData.average <= 5 ? {
                 "@type": "AggregateRating",
-                "ratingValue": ratingData.average.toFixed(1),
+                "ratingValue": Math.min(Math.max(ratingData.average, 1), 5).toFixed(1),
                 "ratingCount": ratingData.total,
                 "bestRating": "5",
                 "worstRating": "1"
