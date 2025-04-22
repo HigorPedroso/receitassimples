@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     icon: '/images/logo.png',
     apple: '/images/logo.png',
   },
+  other: {
+    'p:domain_verify': '87a2a3bae59850442edd89dbb3ec6f7e',
+  },
 }
 
 export default async function RootLayout({
