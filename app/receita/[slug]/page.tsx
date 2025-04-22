@@ -5,6 +5,7 @@ import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 import { notFound } from 'next/navigation';
 import RecipeRating from '@/components/RecipeRating';
+import type { Metadata } from 'next';
 
 async function getRecipe(slug: string) {
   try {
@@ -63,6 +64,30 @@ async function getRecipeRating(slug: string) {
     console.error('Error fetching recipe rating:', error);
     return null;
   }
+}
+
+// Add generateMetadata function before the RecipePage component
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const recipe = await getRecipe(params.slug);
+  
+  if (!recipe) {
+    return {
+      title: 'Receita não encontrada - Receitas Simples',
+      description: 'A receita que você procura não foi encontrada.',
+    };
+  }
+
+  return {
+    title: `${recipe.title} - Receitas Simples`,
+    description: recipe.description || `Aprenda a fazer ${recipe.title} de forma simples e prática!`,
+    keywords: [
+      recipe.title.toLowerCase(),
+      'receita',
+      'culinária brasileira',
+      recipe.category?.name,
+      'receitas simples'
+    ].filter(Boolean),
+  };
 }
 
 export default async function RecipePage({ 
