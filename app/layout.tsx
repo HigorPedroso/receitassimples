@@ -1,12 +1,28 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import Navigation from '@/components/Navigation'
-import './globals.css'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { headers } from 'next/headers'
+import './globals.css'
 import Script from 'next/script'
 
-const inter = Inter({ subsets: ['latin'] })
+// Dynamically import Navigation with loading fallback
+const Navigation = dynamic(() => import('@/components/Navigation'), {
+  ssr: true,
+  loading: () => <div className="h-16 bg-white shadow-sm"></div>
+})
+
+// Optimize font loading
+const inter = Inter({ 
+  subsets: ['latin'],
+  display: 'swap',
+  preload: true 
+})
+
+// Move footer to a separate component
+const Footer = dynamic(() => import('@/components/Footer'), {
+  ssr: true
+})
 
 export const metadata: Metadata = {
   title: 'Receitas Simples - Fácil e deliciosas receitas',
@@ -49,12 +65,12 @@ export default async function RootLayout({
     <html lang="pt-br">
       <head>
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
         />
         <Script
           id="google-analytics"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -70,28 +86,7 @@ export default async function RootLayout({
         <main className={`${!isAdminRoute ? 'max-w-6xl mx-auto px-4 py-8' : ''}`}>
           {children}
         </main>
-        {!isAdminRoute && (
-          <footer className="bg-[#ff4800]">
-            <div className="max-w-6xl mx-auto px-4 py-6 md:py-8">
-              <div className="flex flex-col items-center space-y-4 md:space-y-6">
-                <div className="flex flex-col md:flex-row items-center space-y-3 md:space-y-0 md:space-x-8">
-                  <Link href="/privacidade" className="text-white hover:text-[#FFEB3B] transition-colors text-sm md:text-base py-2">
-                    Política de Privacidade
-                  </Link>
-                  <Link href="/contato" className="text-white hover:text-[#FFEB3B] transition-colors text-sm md:text-base py-2">
-                    Entre em contato
-                  </Link>
-                  <Link href="/quem-somos" className="text-white hover:text-[#FFEB3B] transition-colors text-sm md:text-base py-2">
-                    Quem somos nós
-                  </Link>
-                </div>
-                <p className="text-center text-white text-sm md:text-base px-4">
-                  © 2025 Receitas Simples. Todos os direitos reservados.
-                </p>
-              </div>
-            </div>
-          </footer>
-        )}
+        {!isAdminRoute && <Footer />}
       </body>
     </html>
   )
