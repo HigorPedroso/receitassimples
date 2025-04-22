@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import dynamic from 'next/dynamic'
-import Link from 'next/link'
 import { headers } from 'next/headers'
 import './globals.css'
 import Script from 'next/script'
