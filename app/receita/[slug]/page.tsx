@@ -67,8 +67,9 @@ async function getRecipeRating(slug: string) {
 }
 
 // Add generateMetadata function before the RecipePage component
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const recipe = await getRecipe(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const recipe = await getRecipe(slug);
   
   if (!recipe) {
     return {
