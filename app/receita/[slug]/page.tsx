@@ -226,38 +226,47 @@ export default async function RecipePage({
             </p>
           </div>
           <aside className="flex flex-col md:block gap-3 md:gap-0">
-            <div className="flex items-center gap-2 md:gap-3 mb-2">
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
-                {recipe.author?.avatar && (
-                  <Image
-                    src={recipe.author.avatar}
-                    alt={recipe.author.name}
-                    width={48}
-                    height={48}
-                    className="object-cover w-full h-full"
-                    priority
-                  />
-                )}
+            <div className="flex justify-between items-start">
+              <div className="flex items-center gap-2 md:gap-3 mb-2">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
+                  {recipe.author?.avatar && (
+                    <Image
+                      src={recipe.author.avatar}
+                      alt={recipe.author.name}
+                      width={48}
+                      height={48}
+                      className="object-cover w-full h-full"
+                      priority
+                    />
+                  )}
+                </div>
+                <div>
+                  <p className="text-sm md:text-base font-semibold">{recipe.author?.name}</p>
+                  <p className="text-sm md:text-sm text-gray-600">
+                    {recipe.author?.role === 'author' ? 'Autor' : recipe.author?.role || 'Chef'}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm md:text-base font-semibold">{recipe.author?.name}</p>
-                <p className="text-sm md:text-sm text-gray-600">
-                  {recipe.author?.role === 'author' ? 'Autor' : recipe.author?.role || 'Chef'}
-                </p>
-              </div>
+              <ShareButton 
+                title={recipe.title} 
+                description={recipe.description}
+                className="md:mt-4 md:block hidden"
+              />
             </div>
-            <p className="text-sm text-gray-500 md:text-right">
-              {new Date(recipe.createdAt).toLocaleDateString('pt-BR', {
-                day: '2-digit',
-                month: 'long',
-                year: 'numeric'
-              })}
-            </p>
-            <ShareButton 
-              title={recipe.title} 
-              description={recipe.description}
-              className="mt-2 md:mt-4"
-            />
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-gray-500 md:text-right">
+                {new Date(recipe.createdAt).toLocaleDateString('pt-BR', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric'
+                })}
+              </p>
+              <ShareButton 
+                title={recipe.title} 
+                description={recipe.description}
+                className="md:hidden block"
+              />
+            </div>
           </aside>
         </header>
 
