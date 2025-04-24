@@ -126,7 +126,7 @@ export default function FeaturedRecipes() {
                     aria-label={`Ver receita: ${recipe.title}`}
                   >
                     <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group h-full">
-                      <figure className="relative h-64">
+                      <figure className="relative h-48 md:h-64">
                         <Image
                           src={recipe.imageUrl || '/images/default-recipe.jpg'}
                           alt={`Foto da receita: ${recipe.title}`}
@@ -134,14 +134,14 @@ export default function FeaturedRecipes() {
                           className="object-cover"
                         />
                       </figure>
-                      <div className="p-4 flex flex-col h-[calc(100%-16rem)]">
-                        <h3 className="text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">
+                      <div className="p-4 flex flex-col h-[calc(100%-12rem)] md:h-[calc(100%-16rem)]">
+                        <h3 className="text-lg md:text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">
                           {recipe.title}
                         </h3>
-                        <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors flex-grow">
+                        <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors flex-grow line-clamp-2 md:line-clamp-none">
                           {recipe.description}
                         </p>
-                        <dl className="flex justify-between mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
+                        <dl className="flex justify-between mt-3 md:mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
                           <div>
                             <dt className="sr-only">Tempo de preparo</dt>
                             <dd>{recipe.preparationTime + recipe.cookingTime} min</dd>
