@@ -6,12 +6,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface ShareButtonProps {
   title: string;
   description?: string;
-  className?: string;  // Make className optional
+  className?: string;
 }
 
 export default function ShareButton({ title, description, className = '' }: ShareButtonProps) {
   const [shared, setShared] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  console.log(className)
 
   const handleShare = async () => {
     if (navigator.share) {
