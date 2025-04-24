@@ -1,0 +1,25 @@
+# Allow access to all user agents
+User-agent: *
+
+# Allow access to all recipe pages
+Allow: /receita/
+
+# Allow access to recipe API endpoints
+Allow: /api/recipe/
+
+# Allow access to main pages
+Allow: /
+Allow: /sobre
+Allow: /contato
+Allow: /categorias
+
+# Sitemap location
+Sitemap: https://www.receitassimplesonline.com.br/sitemap.xml
+
+# Crawl-delay to prevent server overload
+Crawl-delay: 1
+
+# Disallow access to sensitive routes
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /api/auth/
