@@ -226,8 +226,8 @@ export default async function RecipePage({
             </p>
           </div>
           <aside className="flex flex-col md:block gap-3 md:gap-0">
-            <div className="flex justify-between items-start">
-              <div className="flex items-center gap-2 md:gap-3">
+            <div className="flex justify-between md:items-start items-center">
+              <div className="flex items-center w-full gap-2 md:gap-3">
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
                   {recipe.author?.avatar && (
                     <Image
@@ -261,18 +261,18 @@ export default async function RecipePage({
               <ShareButton 
                 title={recipe.title} 
                 description={recipe.description}
-                className="visible md:hidden"
+                className="block md:hidden mt-[-5]"
               />
             </div>
             <ShareButton 
                 title={recipe.title} 
                 description={recipe.description}
-                className="invisible md:visible"
+                className="hidden md:block"
               />
           </aside>
         </header>
 
-        <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8" aria-label="Informações da receita">
+        <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 " aria-label="Informações da receita">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Preparo</p>
             <p className="text-lg md:text-xl font-semibold">{recipe.preparationTime}min</p>
