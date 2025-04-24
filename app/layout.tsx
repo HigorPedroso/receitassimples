@@ -5,20 +5,17 @@ import { headers } from 'next/headers'
 import './globals.css'
 import Script from 'next/script'
 
-// Dynamically import Navigation with loading fallback
 const Navigation = dynamic(() => import('@/components/Navigation'), {
   ssr: true,
-  loading: () => <div className="h-16 bg-white shadow-sm"></div>
+  loading: () => <nav aria-label="Loading navigation" className="h-16 bg-white shadow-sm"></nav>
 })
 
-// Optimize font loading
 const inter = Inter({ 
   subsets: ['latin'],
   display: 'swap',
   preload: true 
 })
 
-// Move footer to a separate component
 const Footer = dynamic(() => import('@/components/Footer'), {
   ssr: true
 })
@@ -80,12 +77,34 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-site`}>
-        {!isAdminRoute && <Navigation />}
-        <main className={`${!isAdminRoute ? 'max-w-6xl mx-auto px-4 py-8' : ''}`}>
+      <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
+        {!isAdminRoute && (
+          <header role="banner">
+            <Navigation />
+          </header>
+        )}
+        
+        <main 
+          id="main-content"
+          role="main"
+          className={`flex-grow ${!isAdminRoute ? 'container max-w-6xl mx-auto px-4 py-8' : ''}`}
+        >
           {children}
         </main>
-        {!isAdminRoute && <Footer />}
+
+        {!isAdminRoute && (
+          <footer role="contentinfo">
+            <Footer />
+          </footer>
+        )}
+
+        {/* Skip to main content link for accessibility */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:p-4 focus:bg-white focus:text-blue-600"
+        >
+          Pular para o conteúdo principal
+        </a>
       </body>
     </html>
   )

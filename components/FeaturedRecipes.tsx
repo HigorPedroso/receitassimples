@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Script from 'next/script';
 
 interface Recipe {
   id: number;
@@ -51,59 +52,114 @@ export default function FeaturedRecipes() {
   };
 
   return (
-    <section className="relative w-full py-12">
-      <div className="absolute inset-0 bg-white" />
-      <div className="relative max-w-6xl mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-8">Receitas em Destaque</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {loading ? (
-            [...Array(6)].map((_, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden">
-                <div className="relative h-64 bg-gray-200 animate-pulse flex items-center justify-center">
-                  <Image
-                    src="/images/logo.png"
-                    alt="Receitas Simples Logo"
-                    width={80}
-                    height={80}
-                    className="opacity-30"
-                  />
-                </div>
-                <div className="p-4">
-                  <div className="h-6 bg-gray-200 rounded animate-pulse mb-3" />
-                  <div className="h-4 bg-gray-200 rounded animate-pulse w-2/3 mb-3" />
-                  <div className="flex justify-between mt-4">
-                    <div className="h-4 w-20 bg-gray-200 rounded animate-pulse" />
-                    <div className="h-4 w-20 bg-gray-200 rounded animate-pulse" />
-                  </div>
-                </div>
-              </div>
-            ))
-          ) : (
-            recipes.map((recipe) => (
-              <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
-                <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group h-full">
-                  <div className="relative h-64">
+    <>
+      <Script
+        id="featured-recipes-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "itemListElement": recipes.map((recipe, index) => ({
+              "@type": "ListItem",
+              "position": index + 1,
+              "item": {
+                "@type": "Recipe",
+                "@id": `${process.env.VERCEL_URL}/receita/${recipe.slug}`,
+                "name": recipe.title,
+                "description": recipe.description,
+                "image": recipe.imageUrl,
+                "totalTime": `PT${recipe.preparationTime + recipe.cookingTime}M`,
+                "recipeCategory": "Featured",
+                "datePublished": recipe.createdAt,
+                "recipeCuisine": "Brasileira",
+                "author": {
+                  "@type": "Organization",
+                  "name": "Receitas Simples"
+                }
+              }
+            }))
+          })
+        }}
+      />
+      <section 
+        aria-label="Receitas em Destaque"
+        className="relative w-full py-12 -mt-10"
+        itemScope
+        itemType="https://schema.org/ItemList"
+      >
+        <div className="absolute inset-0 bg-white" />
+        <div className="relative max-w-6xl mx-auto px-4">
+          <header className="mb-8">
+            <h2 className="text-3xl font-bold text-center">Receitas em Destaque</h2>
+          </header>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6" role="feed" aria-busy={loading}>
+            {loading ? (
+              [...Array(6)].map((_, index) => (
+                <article key={index} className="bg-white rounded-lg shadow-md overflow-hidden" aria-hidden="true">
+                  <div className="relative h-64 bg-gray-200 animate-pulse flex items-center justify-center">
                     <Image
-                      src={recipe.imageUrl || '/images/default-recipe.jpg'}
-                      alt={recipe.title || 'Imagem da receita'}
-                      fill
-                      className="object-cover"
+                      src="/images/logo.png"
+                      alt="Receitas Simples Logo"
+                      width={80}
+                      height={80}
+                      className="opacity-30"
                     />
                   </div>
-                  <div className="p-4 flex flex-col h-[calc(100%-16rem)]">
-                    <h3 className="text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">{recipe.title}</h3>
-                    <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors flex-grow">{recipe.description}</p>
-                    <div className="flex justify-between mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
-                      <span>{recipe.preparationTime + recipe.cookingTime} min</span>
-                      <span>{translateDifficulty(recipe.difficulty)}</span>
+                  <div className="p-4">
+                    <div className="h-6 bg-gray-200 rounded animate-pulse mb-3" />
+                    <div className="h-4 bg-gray-200 rounded animate-pulse w-2/3 mb-3" />
+                    <div className="flex justify-between mt-4">
+                      <div className="h-4 w-20 bg-gray-200 rounded animate-pulse" />
+                      <div className="h-4 w-20 bg-gray-200 rounded animate-pulse" />
                     </div>
                   </div>
-                </div>
-              </Link>
-            ))
-          )}
+                </article>
+              ))
+            ) : (
+              recipes.map((recipe) => (
+                <article key={recipe.id} className="h-full">
+                  <Link 
+                    href={`/receita/${recipe.slug}`}
+                    className="block h-full"
+                    aria-label={`Ver receita: ${recipe.title}`}
+                  >
+                    <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group h-full">
+                      <figure className="relative h-64">
+                        <Image
+                          src={recipe.imageUrl || '/images/default-recipe.jpg'}
+                          alt={`Foto da receita: ${recipe.title}`}
+                          fill
+                          className="object-cover"
+                        />
+                      </figure>
+                      <div className="p-4 flex flex-col h-[calc(100%-16rem)]">
+                        <h3 className="text-xl font-semibold text-[#ff4800] group-hover:text-white transition-colors">
+                          {recipe.title}
+                        </h3>
+                        <p className="text-gray-600 group-hover:text-white/90 mt-2 transition-colors flex-grow">
+                          {recipe.description}
+                        </p>
+                        <dl className="flex justify-between mt-4 text-sm text-gray-500 group-hover:text-white/80 transition-colors">
+                          <div>
+                            <dt className="sr-only">Tempo de preparo</dt>
+                            <dd>{recipe.preparationTime + recipe.cookingTime} min</dd>
+                          </div>
+                          <div>
+                            <dt className="sr-only">Nível de dificuldade</dt>
+                            <dd>{translateDifficulty(recipe.difficulty)}</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </Link>
+                </article>
+              ))
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
