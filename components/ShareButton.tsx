@@ -35,7 +35,7 @@ export default function ShareButton({ title, description, className = '' }: Shar
   };
 
   return (
-    <div className="relative">
+    <div className={`relative ${className}`}>
       <motion.button
         onClick={handleShare}
         onHoverStart={() => setShowTooltip(true)}
