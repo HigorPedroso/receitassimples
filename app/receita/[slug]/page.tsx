@@ -15,16 +15,13 @@ async function getRecipe(slug: string) {
     
     const encodedSlug = encodeURIComponent(slug);
     const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
-      cache: 'no-store',
+      next: { revalidate: 3600 }, // Cache for 1 hour
       headers: {
         'Content-Type': 'application/json',
       },
     });
     
-    if (!response.ok) {
-      return null;
-    }
-    
+    if (!response.ok) return null;
     return response.json();
   } catch (error) {
     console.error('Error fetching recipe:', error);
@@ -78,16 +75,47 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
+  const fullTitle = `${recipe.title} - Receita Fácil | Receitas Simples`;
+  const description = recipe.description || 
+    `Aprenda a fazer ${recipe.title} de forma simples e prática! ` +
+    `Receita ${recipe.difficulty === 'easy' ? 'fácil' : recipe.difficulty === 'medium' ? 'média' : 'elaborada'} ` +
+    `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
+
   return {
-    title: `${recipe.title} - Receitas Simples`,
-    description: recipe.description || `Aprenda a fazer ${recipe.title} de forma simples e prática!`,
+    title: fullTitle,
+    description,
     keywords: [
       recipe.title.toLowerCase(),
       'receita',
       'culinária brasileira',
       recipe.category?.name,
-      'receitas simples'
+      'receitas simples',
+      'como fazer',
+      'passo a passo',
+      recipe.ingredients.slice(0, 3).join(', ').toLowerCase(),
     ].filter(Boolean),
+    openGraph: {
+      title: fullTitle,
+      description,
+      type: 'article',
+      publishedTime: recipe.createdAt,
+      modifiedTime: recipe.updatedAt,
+      authors: [recipe.author?.name],
+      images: [
+        {
+          url: recipe.imageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${recipe.title} - Foto da receita pronta`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [recipe.imageUrl],
+    },
   };
 }
 
@@ -108,16 +136,23 @@ export default async function RecipePage({
 
   return (
     <Suspense fallback={<Loading />}>
-      <div className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4">
+      <article className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4" itemScope itemType="https://schema.org/Recipe">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org/",
               "@type": "Recipe",
+              "@id": `${process.env.NODE_ENV === 'production' ? 'https://www.receitassimplesonline.com.br' : 'http://localhost:3000'}/receita/${recipe.slug}`,
+              "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": `${process.env.NODE_ENV === 'production' ? 'https://www.receitassimplesonline.com.br' : 'http://localhost:3000'}/receita/${recipe.slug}`
+              },
               "name": recipe.title,
-              "image": recipe.imageUrl,
+              "image": [recipe.imageUrl],
               "description": recipe.description,
+              "datePublished": recipe.createdAt,
+              "dateModified": recipe.updatedAt,
               "keywords": [
                 "receita",
                 "culinária brasileira",
@@ -129,7 +164,6 @@ export default async function RecipePage({
                 "@type": "Person",
                 "name": recipe.author?.name
               },
-              "datePublished": recipe.createdAt,
               "prepTime": `PT${recipe.preparationTime}M`,
               "totalTime": `PT${recipe.preparationTime + recipe.cookingTime}M`,
               "recipeCuisine": "Brasileira",
@@ -169,23 +203,28 @@ export default async function RecipePage({
           }}
 
         />
-        <div className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
+        <figure className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
           <Image
             src={recipe.imageUrl}
-            alt={recipe.title || 'Imagem da receita'}
+            alt={`${recipe.title} - Foto da receita pronta`}
             fill
+            priority
+            quality={85}
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQdHx4eHRoaHSQtJSEkMjU1LS0yMi4qLjgyPjA+OjU1PkJDRVFMT01NLTlWW1ZMYJhatf/2wBDARUXFyAeIB4gLCguIDQ4NDA1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU3/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAb/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
+            sizes="(max-width: 768px) 100vw, 800px"
             className="object-cover"
           />
-        </div>
+        </figure>
 
-        <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
+        <header className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
           <div className="max-w-2xl">
             <h1 className="text-xl md:text-4xl font-bold mb-2 md:mb-4">{recipe.title}</h1>
             <p className="text-sm md:text-base text-gray-600 whitespace-pre-line">
               {recipe.description?.split('<br>').join('\n')}
             </p>
           </div>
-          <div className="flex md:block items-center justify-between">
+          <aside className="flex md:block items-center justify-between">
             <div className="flex items-center gap-2 md:gap-3 mb-0 md:mb-2">
               <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden">
                 {recipe.author?.avatar && (
@@ -213,10 +252,10 @@ export default async function RecipePage({
                 year: 'numeric'
               })}
             </p>
-          </div>
-        </div>
+          </aside>
+        </header>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8">
+        <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8" aria-label="Informações da receita">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Preparo</p>
             <p className="text-lg md:text-xl font-semibold">{recipe.preparationTime}min</p>
@@ -234,7 +273,7 @@ export default async function RecipePage({
                'Não especificado'}
             </p>
           </div>
-        </div>
+        </section>
 
         <div className="grid md:grid-cols-2 gap-8">
           <div className="bg-white p-6 rounded-lg shadow-md">
@@ -373,7 +412,7 @@ export default async function RecipePage({
             ))}
           </div>
         </div>
-      </div>
+      </article>
     </Suspense>
   );
 }
