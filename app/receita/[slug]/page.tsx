@@ -225,9 +225,9 @@ export default async function RecipePage({
               {recipe.description?.split('<br>').join('\n')}
             </p>
           </div>
-          <aside className="flex md:block items-center justify-between">
-            <div className="flex items-center gap-2 md:gap-3 mb-0 md:mb-2">
-              <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden">
+          <aside className="flex flex-col md:block gap-3 md:gap-0">
+            <div className="flex items-center gap-2 md:gap-3 mb-2">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
                 {recipe.author?.avatar && (
                   <Image
                     src={recipe.author.avatar}
@@ -241,12 +241,12 @@ export default async function RecipePage({
               </div>
               <div>
                 <p className="text-sm md:text-base font-semibold">{recipe.author?.name}</p>
-                <p className="text-xs md:text-sm text-gray-600">
+                <p className="text-sm md:text-sm text-gray-600">
                   {recipe.author?.role === 'author' ? 'Autor' : recipe.author?.role || 'Chef'}
                 </p>
               </div>
             </div>
-            <p className="text-xs md:text-sm text-gray-500 md:text-right">
+            <p className="text-sm text-gray-500 md:text-right">
               {new Date(recipe.createdAt).toLocaleDateString('pt-BR', {
                 day: '2-digit',
                 month: 'long',
@@ -256,6 +256,7 @@ export default async function RecipePage({
             <ShareButton 
               title={recipe.title} 
               description={recipe.description}
+              className="mt-2 md:mt-4"
             />
           </aside>
         </header>
@@ -418,5 +419,4 @@ export default async function RecipePage({
           </div>
         </div>
       </article>
-    </Suspense>
-  )}
+    </Suspense>  )}
