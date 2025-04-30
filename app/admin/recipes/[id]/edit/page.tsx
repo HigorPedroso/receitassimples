@@ -24,6 +24,7 @@ interface Recipe {
   categoryId: number;
   tips?: string;
   slug: string;
+  isAirfryer: boolean;  // Add this line
 }
 
 export default function EditRecipe() {
@@ -239,77 +240,29 @@ export default function EditRecipe() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Difficulty</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Airfryer Recipe</label>
                 <select
-                  value={recipe.difficulty}
-                  onChange={(e) => setRecipe({ ...recipe, difficulty: e.target.value })}
+                  value={recipe.isAirfryer.toString()}
+                  onChange={(e) => setRecipe({ ...recipe, isAirfryer: e.target.value === 'true' })}
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
-                  <option value="easy">Fácil</option>
-                  <option value="medium">Médio</option>
-                  <option value="hard">Difícil</option>
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
                 </select>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Preparation Time (min)</label>
-                <input
-                  type="number"
-                  value={recipe.preparationTime}
-                  onChange={(e) => setRecipe({ ...recipe, preparationTime: Number(e.target.value) })}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Cooking Time (min)</label>
-                <input
-                  type="number"
-                  value={recipe.cookingTime}
-                  onChange={(e) => setRecipe({ ...recipe, cookingTime: Number(e.target.value) })}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Servings</label>
-                <input
-                  type="number"
-                  value={recipe.servings}
-                  onChange={(e) => setRecipe({ ...recipe, servings: Number(e.target.value) })}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Calories</label>
-                <input
-                  type="number"
-                  value={recipe.calories}
-                  onChange={(e) => setRecipe({ ...recipe, calories: Number(e.target.value) })}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Proteins (g)</label>
-                <input
-                  type="number"
-                  value={recipe.proteins}
-                  onChange={(e) => setRecipe({ ...recipe, proteins: Number(e.target.value) })}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Carbohydrates (g)</label>
-                <input
-                  type="number"
-                  value={recipe.carbohydrates}
-                  onChange={(e) => setRecipe({ ...recipe, carbohydrates: Number(e.target.value) })}
-                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                />
-              </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Difficulty</label>
+              <select
+                value={recipe.difficulty}
+                onChange={(e) => setRecipe({ ...recipe, difficulty: e.target.value })}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+              >
+                <option value="easy">Fácil</option>
+                <option value="medium">Médio</option>
+                <option value="hard">Difícil</option>
+              </select>
             </div>
           </div>
 

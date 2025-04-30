@@ -69,6 +69,7 @@ export default function Navigation() {
     { id: 2, name: 'Gourmet', slug: 'gourmet' },
     { id: 3, name: 'Não sabe cozinhar', slug: 'nao' },
     { id: 4, name: 'Veggie', slug: 'veggie' },
+    { id: 5, name: 'Air Fryer', slug: 'airfryer' },
   ]);
   
   // Remove the old fetchCategories useEffect
@@ -224,7 +225,7 @@ export default function Navigation() {
                 {categories.map((category) => (
                   <Link
                     key={category.id}
-                    href={`/categoria/${category.id}`}
+                    href={category.slug === 'airfryer' ? '/airfryer' : `/categoria/${category.id}`}
                     className="text-gray-700 hover:text-[#ff4800] transition-colors duration-200"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -290,13 +291,13 @@ export default function Navigation() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex justify-center space-x-8 py-6">
               {categories.map((category) => (
-                <a
+                <Link
                   key={category.id}
-                  href={`/categoria/${category.id}`}
+                  href={category.slug === 'airfryer' ? '/airfryer' : `/categoria/${category.id}`}
                   className="text-gray-700 hover:text-[#ff4800] transition-colors duration-200"
                 >
                   {category.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

@@ -19,6 +19,7 @@ export default function CreateRecipe() {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
   // Add tips to formData state
+  // Update formData state to include isAirfryer
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -33,6 +34,7 @@ export default function CreateRecipe() {
     categoryId: '',
     authorId: '',
     tips: '',
+    isAirfryer: false,
   });
 
   // Add authors fetch to useEffect
@@ -259,6 +261,18 @@ export default function CreateRecipe() {
                   <option value="Fácil">Fácil</option>
                   <option value="Médio">Médio</option>
                   <option value="Difícil">Difícil</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Airfryer Recipe</label>
+                <select
+                  name="isAirfryer"
+                  value={formData.isAirfryer.toString()}
+                  onChange={(e) => setFormData(prev => ({ ...prev, isAirfryer: e.target.value === 'true' }))}
+                  className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+                >
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
                 </select>
               </div>
             </div>
