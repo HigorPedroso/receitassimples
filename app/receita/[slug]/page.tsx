@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, Suspense } from 'react';
 import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 import { notFound } from 'next/navigation';
@@ -311,7 +311,15 @@ export default async function RecipePage({
                     className="w-5 h-5 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                   />
                   <span className="group-has-[input:checked]:line-through group-has-[input:checked]:text-gray-400">
-                    {ingredient}
+                    {ingredient.includes(':') ? (
+                      <>
+                        <strong>{ingredient.split(':')[0]}</strong>
+                        <br />
+                        {ingredient.split(':')[1]}
+                      </>
+                    ) : (
+                      ingredient
+                    )}
                   </span>
                 </li>
               ))}
@@ -411,7 +419,19 @@ export default async function RecipePage({
               </h2>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-6">
                 <div className="p-4 bg-gray-50 rounded-lg text-gray-700 whitespace-pre-line flex-1 md:max-w-[80%] order-2 md:order-1">
-                  {recipe.tips?.split('<br>').join('\n')}
+                  {recipe.tips?.split('<br>').join('\n').split('\n').map((tip: string, index: number) => {
+                    if (tip.includes('<b>') && tip.includes('</b>')) {
+                      const parts = tip.split(/<b>|<\/b>/);
+                      return (
+                        <p key={index} className="mb-2">
+                          {parts.map((part: string, i: number) => (
+                            i % 2 === 1 ? <strong key={i}>{part}</strong> : part
+                          ))}
+                        </p>
+                      );
+                    }
+                    return <p key={index} className="mb-2">{tip}</p>;
+                  })}
                 </div>
                 <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
                   <Image
