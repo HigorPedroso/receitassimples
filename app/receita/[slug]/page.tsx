@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, Suspense } from 'react';
+import { Suspense } from 'react';
 import Loading from './loading';
 import { Recipe } from '@/types/recipe';
 import { notFound } from 'next/navigation';
