@@ -11,6 +11,9 @@ interface Recipe {
   createdAt: string;
   description: string;
   imageUrl: string;
+  slug: string;
+  preparationTime: number;
+  cookingTime: number;
   category: {
     name: string;
   };
@@ -105,7 +108,7 @@ export default function AirfryerContent() {
 
       {filteredAndSortedRecipes.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredAndSortedRecipes.map((recipe: any) => (
+          {filteredAndSortedRecipes.map((recipe: Recipe) => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
         </div>
