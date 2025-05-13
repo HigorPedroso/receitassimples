@@ -11,7 +11,7 @@ export default function RecipeRating({ slug }: { slug: string }) {
 
   useEffect(() => {
     fetchRatings();
-  }, []);
+  }, [slug]); // Add slug as dependency since fetchRatings uses it
 
   const fetchRatings = async () => {
     const response = await fetch(`/api/recipe/${slug}/rating`);

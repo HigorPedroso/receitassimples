@@ -28,6 +28,8 @@ model Author {
   updatedAt DateTime @updatedAt
   status    String   @default("active")
   recipes   Recipe[]
+
+  Post Post[]
 }
 
 model Rating {
@@ -78,4 +80,21 @@ model Recipe {
   views           RecipeView[]
 
   @@map("recipes")
+}
+
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String
+  content     String   @db.Text
+  imageUrl    String
+  author      Author   @relation(fields: [authorId], references: [id])
+  authorId    Int
+  views       Int      @default(0)
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([authorId])
 }

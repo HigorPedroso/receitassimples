@@ -9,6 +9,11 @@
     "dev": "next dev"
   },
   "dependencies": {
+    "@editorjs/editorjs": "^2.30.8",
+    "@editorjs/header": "^2.8.8",
+    "@editorjs/image": "^2.10.2",
+    "@editorjs/list": "^2.0.6",
+    "@editorjs/quote": "^2.7.6",
     "@google-analytics/data": "^5.1.0",
     "@prisma/client": "^6.5.0",
     "@supabase/supabase-js": "^2.49.4",
@@ -22,7 +27,8 @@
     "prisma": "^6.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "slugify": "^1.6.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
