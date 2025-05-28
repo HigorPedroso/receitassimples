@@ -18,7 +18,6 @@ export default function CreateRecipe() {
   const [steps, setSteps] = useState(['']);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
-  const [airfryer, setAirfryer] = useState(false);
   // Add tips to formData state
   // Update formData state to include isAirfryer
   const [formData, setFormData] = useState({
