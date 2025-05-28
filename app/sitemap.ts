@@ -42,6 +42,9 @@ async function getAllPosts() {
   }
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 3600; // Revalidate every hour
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NODE_ENV === 'production'
     ? 'https://www.receitassimplesonline.com.br'
@@ -55,31 +58,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: 'daily' as const,
       priority: 1,
     },
     {
       url: `${baseUrl}/sobre`,
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contato`,
-      lastModified: new Date(),
+      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     ...recipes.map((recipe) => ({
       url: `${baseUrl}/receita/${recipe.slug}`,
-      lastModified: new Date(recipe.updatedAt || recipe.createdAt),
+      lastModified: new Date(recipe.updatedAt || recipe.createdAt).toISOString(),
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     })),
     ...posts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt || post.createdAt),
+      lastModified: new Date(post.updatedAt || post.createdAt).toISOString(),
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     })),
