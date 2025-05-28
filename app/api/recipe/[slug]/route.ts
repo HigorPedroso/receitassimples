@@ -101,6 +101,7 @@ export async function PUT(
         carbohydrates: data.carbohydrates,
         categoryId: data.categoryId,
         tips: data.tips,
+        isAirfryer: data.isAirfryer,  // Add this line to update isAirfryer
         slug: data.title
           .toLowerCase()
           .normalize('NFD')
