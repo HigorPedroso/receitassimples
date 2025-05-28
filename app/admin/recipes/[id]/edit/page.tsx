@@ -117,6 +117,7 @@ export default function EditRecipe() {
           ingredients: ingredients.filter(i => i.trim() !== ''),
           steps: steps.filter(s => s.trim() !== ''),
           tips: recipe.tips || null,
+          airfryer: recipe.isAirfryer,
         }),
       });
 
