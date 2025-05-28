@@ -104,6 +104,8 @@ export default function EditRecipe() {
         imageUrl = publicUrl.publicUrl;
       }
 
+      console.log('isAirfryer value:', recipe.isAirfryer);
+
       const response = await fetch(`/api/recipe/${recipe.slug}`, {
         method: 'PUT',
         headers: {
