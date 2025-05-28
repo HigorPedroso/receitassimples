@@ -51,32 +51,13 @@ export default function CreateBlogPost() {
         headers: {
           'Content-Type': 'application/json',
         },
-        // Add this state with the other useState declarations
-        const [airfryer, setAirfryer] = useState(false);
-        
-        // Fix the handleSubmit body JSON
         body: JSON.stringify({
           title,
           description,
           content,
           imageUrl,
-          authorId,
-          airfryer,  // Now properly defined
+          authorId, // Add authorId to the request
         }),
-        
-        // Add this before the Post Content section
-        <div className="flex items-center">
-          <input
-            type="checkbox"
-            id="airfryer"
-            checked={airfryer}
-            onChange={(e) => setAirfryer(e.target.checked)}
-            className="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
-          />
-          <label htmlFor="airfryer" className="ml-2 block text-sm text-gray-700">
-            Is this an Airfryer recipe?
-          </label>
-        </div>
       });
 
       if (response.ok) {
