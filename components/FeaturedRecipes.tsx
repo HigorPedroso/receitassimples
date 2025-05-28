@@ -30,7 +30,7 @@ export default function FeaturedRecipes() {
         // Sort by createdAt and get first 6
         const sortedRecipes = [...data]
           .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-          .slice(0, 6);
+          .slice(0, 9);
         setRecipes(sortedRecipes);
       } catch (error) {
         console.error('Error fetching recipes:', error);
