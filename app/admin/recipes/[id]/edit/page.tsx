@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { createClient } from '@supabase/supabase-js';
 import { Category } from '@/types/recipe';
 
+// First, update the Recipe interface to include metaDescription
 interface Recipe {
   id: number;
   title: string;
@@ -24,7 +25,8 @@ interface Recipe {
   categoryId: number;
   tips?: string;
   slug: string;
-  isAirfryer: boolean;  // Add this line
+  isAirfryer: boolean;
+  metaDescription?: string; // Add this line
 }
 
 export default function EditRecipe() {
@@ -106,12 +108,12 @@ export default function EditRecipe() {
 
       console.log('isAirfryer value:', recipe.isAirfryer);
 
+      // In the handleSubmit function, include metaDescription in the request body
       const response = await fetch(`/api/recipe/${recipe.slug}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
         },
-        // In handleSubmit, modify the body
         body: JSON.stringify({
           ...recipe,
           imageUrl,
@@ -119,7 +121,8 @@ export default function EditRecipe() {
           ingredients: ingredients.filter(i => i.trim() !== ''),
           steps: steps.filter(s => s.trim() !== ''),
           tips: recipe.tips || null,
-          is_airfryer: recipe.isAirfryer,  // Changed from airfryer to isAirfryer
+          is_airfryer: recipe.isAirfryer,
+          metaDescription: recipe.metaDescription || null, // Add this line
         }),
       });
 
@@ -185,6 +188,21 @@ export default function EditRecipe() {
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
                 placeholder="Brief description of the recipe"
               />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Meta Description (SEO)</label>
+              <textarea
+                value={recipe.metaDescription || ''}
+                onChange={(e) => setRecipe({ ...recipe, metaDescription: e.target.value })}
+                rows={2}
+                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+                placeholder="SEO description (150-160 characters recommended)"
+                maxLength={160}
+              />
+              <p className="mt-1 text-sm text-gray-500">
+                {(recipe.metaDescription?.length || 0)}/160 characters
+              </p>
             </div>
 
             {/* Image Upload */}

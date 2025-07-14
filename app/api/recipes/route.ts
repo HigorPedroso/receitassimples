@@ -78,6 +78,7 @@ export async function POST(request: Request) {
       data: {
         title: String(data.title),
         description: String(data.description || ''),
+        meta_description: String(data.metaDescription || 'Não fornecido'), // Use the database column name
         imageUrl: data.imageUrl ? String(data.imageUrl) : null,
         ingredients: Array.isArray(data.ingredients) ? data.ingredients.filter(Boolean) : [],
         steps: Array.isArray(data.steps) ? data.steps.filter(Boolean) : [],

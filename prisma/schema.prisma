@@ -27,9 +27,8 @@ model Author {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   status    String   @default("active")
+  Post      Post[]
   recipes   Recipe[]
-
-  Post Post[]
 }
 
 model Rating {
@@ -58,26 +57,26 @@ model Recipe {
   title           String
   slug            String       @unique
   description     String
-  imageUrl        String?      @map("image_url")
   ingredients     String[]
   steps           String[]
-  preparationTime Int          @map("preparation_time")
-  cookingTime     Int          @map("cooking_time")
   servings        Int
   difficulty      String
   calories        Int
   proteins        Int
   carbohydrates   Int
-  tips            String?
-  isAirfryer      Boolean      @default(false) @map("is_airfryer")
   createdAt       DateTime     @default(now()) @map("created_at")
   updatedAt       DateTime     @updatedAt @map("updated_at")
   categoryId      Int          @map("category_id")
+  cookingTime     Int          @map("cooking_time")
+  imageUrl        String?      @map("image_url")
+  preparationTime Int          @map("preparation_time")
   authorId        Int          @map("author_id")
-  category        Category     @relation(fields: [categoryId], references: [id])
-  author          Author       @relation(fields: [authorId], references: [id])
+  tips            String?
+  isAirfryer      Boolean      @default(false) @map("is_airfryer")
   ratings         Rating[]
   views           RecipeView[]
+  author          Author       @relation(fields: [authorId], references: [id])
+  category        Category     @relation(fields: [categoryId], references: [id])
 
   @@map("recipes")
 }
@@ -87,14 +86,14 @@ model Post {
   title       String
   slug        String   @unique
   description String
-  content     String   @db.Text
+  content     String
   imageUrl    String
-  author      Author   @relation(fields: [authorId], references: [id])
   authorId    Int
   views       Int      @default(0)
   published   Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  author      Author   @relation(fields: [authorId], references: [id])
 
   @@index([authorId])
 }
