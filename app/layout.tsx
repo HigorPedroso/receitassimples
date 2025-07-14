@@ -60,6 +60,7 @@ export default async function RootLayout({
   return (
     <html lang="pt-br">
       <head>
+        <meta name="google-adsense-account" content="ca-pub-7861501292446252" />
         <Script
           strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
