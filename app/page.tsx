@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import FeaturedRecipes from '@/components/FeaturedRecipes';
 import RecipeCarousel from '@/components/RecipeCarousel';
+import AdBlock from '@/components/AdBlock';
 
 export default function Home() {
   return (
     <>
       <RecipeCarousel />
+      <AdBlock />
       <FeaturedRecipes />
       <div className="bg-white pb-12 text-center">
         <Link 
