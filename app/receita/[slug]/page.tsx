@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import RecipeRating from '@/components/RecipeRating';
 import type { Metadata } from 'next';
 import ShareButton from '@/components/ShareButton';
+import GoogleAd from '@/components/GoogleAd';
 
 async function getRecipe(slug: string) {
   try {
@@ -272,6 +273,8 @@ export default async function RecipePage({
           </aside>
         </header>
 
+        <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} />
+
         <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 " aria-label="Informações da receita">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Preparo</p>
@@ -408,6 +411,8 @@ export default async function RecipePage({
           </div>
         </div>
 
+        <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} />
+
         {recipe.tips && (
           <div className="mt-8">
             <div className="bg-white p-6 rounded-lg shadow-md">
@@ -447,6 +452,8 @@ export default async function RecipePage({
         )}
 
         <RecipeRating slug={recipe.slug} />
+
+        <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} />
 
         <div className="mt-8 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>
