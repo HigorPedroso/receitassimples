@@ -10,7 +10,6 @@ interface GoogleAdProps {
 export default function GoogleAd({ slot, style }: GoogleAdProps) {
   useEffect(() => {
     try {
-      // @ts-expect-error
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch (e) {
       console.error("Adsense error", e);
