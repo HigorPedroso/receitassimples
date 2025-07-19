@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <RecipeCarousel />
-      <GoogleAd slot="5507812628" style={{ margin: '40px 0' }} />
+      <GoogleAd slot="5507812628" />
       <FeaturedRecipes />
       <div className="bg-white pb-12 text-center">
         <Link 
@@ -17,7 +17,7 @@ export default function Home() {
           Ver todas as receitas
         </Link>
       </div>
-      <GoogleAd slot="4749264723" style={{ margin: '40px 0' }} />
+      <GoogleAd slot="4749264723" />
     </>
   );
 }
