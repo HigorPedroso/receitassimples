@@ -22,8 +22,8 @@ export default function GoogleAd({ slot, style }: GoogleAdProps) {
       style={style || { display: "block", textAlign: "center" }}
       data-ad-client="ca-pub-7861501292446252"
       data-ad-slot={slot}
-      data-ad-format="fluid"
-      data-ad-layout="in-article"
+      data-ad-format="auto"
+      data-full-width-responsive="true"
     />
   );
 }
