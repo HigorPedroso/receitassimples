@@ -273,7 +273,7 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} />
+        <GoogleAd slot="4365851849" style={{ margin: '40px 0' }} />
 
         <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 " aria-label="Informações da receita">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
