@@ -411,7 +411,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} />
+        {/* <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} /> */}
 
         {recipe.tips && (
           <div className="mt-8">
@@ -453,7 +453,7 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-        <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} />
+        {/* <GoogleAd slot="3493653686" style={{ margin: '40px 0' }} /> */}
 
         <div className="mt-8 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>
