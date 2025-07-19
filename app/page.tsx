@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import FeaturedRecipes from '@/components/FeaturedRecipes';
 import RecipeCarousel from '@/components/RecipeCarousel';
-import AdBlock from '@/components/AdBlock';
 import GoogleAd from '@/components/GoogleAd';
 
 export default function Home() {
