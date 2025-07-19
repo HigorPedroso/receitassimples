@@ -78,10 +78,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const fullTitle = `${recipe.title} - Receita Fácil | Receitas Simples`;
-  const description = recipe.description || 
-    `Aprenda a fazer ${recipe.title} de forma simples e prática! ` +
-    `Receita ${recipe.difficulty === 'easy' ? 'fácil' : recipe.difficulty === 'medium' ? 'média' : 'elaborada'} ` +
-    `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
+  const description =
+  `Aprenda a fazer ${recipe.title.split(':')[0]} de forma simples e prática! ` +
+  `Receita ${recipe.difficulty === 'easy' ? 'fácil' : recipe.difficulty === 'medium' ? 'média' : 'elaborada'} ` +
+  `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
 
   return {
     title: fullTitle,
