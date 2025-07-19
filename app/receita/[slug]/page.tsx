@@ -273,7 +273,7 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        <GoogleAd slot="4365851849" />
+        <GoogleAd slot="4365851849" style={{ margin: '10px 0' }}/>
 
         <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 " aria-label="Informações da receita">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
@@ -411,7 +411,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <GoogleAd slot="4912646754" /> 
+        <GoogleAd slot="4912646754" style={{ margin: '10px 0' }}/> 
 
         {recipe.tips && (
           <div className="mt-8">
@@ -453,9 +453,9 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-        <GoogleAd slot="2679071946"/>
+        <GoogleAd slot="2679071946" style={{ margin: '10px 0' }}/>
 
-        <div className="mt-8 md:mt-12">
+        <div className="mt-4 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {recipe.category.recipes?.slice(0, 3).map((relatedRecipe: Recipe) => (
