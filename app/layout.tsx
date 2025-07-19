@@ -77,15 +77,15 @@ export default async function RootLayout({
             `
           }}
         />
-      </head>
-      <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
-      <Script
+         <Script
           id="google-adsense"
           strategy="afterInteractive"
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"
         />
+      </head>
+      <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
         {!isAdminRoute && (
           <header role="banner">
             <Navigation />

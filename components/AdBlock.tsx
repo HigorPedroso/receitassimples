@@ -27,7 +27,7 @@ export default function AdBlock() {
         }}
       />
 
-      <div className="my-6 text-center">
+      <div className="my-6 text-center" style={{ width: "100%" }}>
         {/* Mobile ad (hidden on desktop) */}
         <div className="block md:hidden">
           <ins
@@ -41,7 +41,7 @@ export default function AdBlock() {
         </div>
 
         {/* Desktop ad (hidden on mobile) */}
-        <div className="hidden md:block">
+        <div className="hidden md:block" style={{ width: "100%" }}>  
           <ins
             className="adsbygoogle"
             style={{ display: 'block' }}
