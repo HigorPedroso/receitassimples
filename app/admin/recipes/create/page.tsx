@@ -1,39 +1,39 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { createClient } from '@supabase/supabase-js';
-import { Author, Category } from '@prisma/client';
-import Image from 'next/image';
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createClient } from "@supabase/supabase-js";
+import { Author, Category } from "@prisma/client";
+import Image from "next/image";
 
 export default function CreateRecipe() {
   const router = useRouter();
-  
+
   // Add authors state
   const [authors, setAuthors] = useState([]);
   // Combine all state declarations at the top
   const [categories, setCategories] = useState<Category[]>([]);
-  const [ingredients, setIngredients] = useState(['']);
-  const [steps, setSteps] = useState(['']);
+  const [ingredients, setIngredients] = useState([""]);
+  const [steps, setSteps] = useState([""]);
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string>('');
+  const [imagePreview, setImagePreview] = useState<string>("");
   // Add tips to formData state
   // Update formData state to include isAirfryer
   const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    slug: '',
+    title: "",
+    description: "",
+    slug: "",
     cookingTime: 0,
     preparationTime: 0,
     servings: 1,
-    difficulty: 'easy',
+    difficulty: "easy",
     calories: 0,
     proteins: 0,
     carbohydrates: 0,
-    categoryId: '',
-    authorId: '',
-    tips: '',
+    categoryId: "",
+    authorId: "",
+    tips: "",
     isAirfryer: false,
   });
 
@@ -42,12 +42,13 @@ export default function CreateRecipe() {
     const fetchData = async () => {
       try {
         const [categoriesResponse, authorsResponse] = await Promise.all([
-          fetch('/api/categories'),
-          fetch('/api/admin/users')
+          fetch("/api/categories"),
+          fetch("/api/admin/users"),
         ]);
 
-        if (!categoriesResponse.ok) throw new Error('Failed to fetch categories');
-        if (!authorsResponse.ok) throw new Error('Failed to fetch authors');
+        if (!categoriesResponse.ok)
+          throw new Error("Failed to fetch categories");
+        if (!authorsResponse.ok) throw new Error("Failed to fetch authors");
 
         const categoriesData = await categoriesResponse.json();
         const authorsData = await authorsResponse.json();
@@ -55,7 +56,7 @@ export default function CreateRecipe() {
         setCategories(categoriesData);
         setAuthors(authorsData);
       } catch (error) {
-        console.error('Error fetching data:', error);
+        console.error("Error fetching data:", error);
       }
     };
 
@@ -65,24 +66,28 @@ export default function CreateRecipe() {
   const generateSlug = (title: string) => {
     return title
       .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/--+/g, '-')
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\w\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/--+/g, "-")
       .trim();
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     const { name, value } = e.target;
-    if (name === 'title') {
-      setFormData(prev => ({
+    if (name === "title") {
+      setFormData((prev) => ({
         ...prev,
         title: value,
-        slug: generateSlug(value)
+        slug: generateSlug(value),
       }));
     } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
 
@@ -96,70 +101,72 @@ export default function CreateRecipe() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       // Validate required fields
       if (!formData.title.trim()) {
-        throw new Error('Title is required');
+        throw new Error("Title is required");
       }
       if (!formData.categoryId) {
-        throw new Error('Category is required');
+        throw new Error("Category is required");
       }
-      if (ingredients.filter(i => i.trim()).length === 0) {
-        throw new Error('At least one ingredient is required');
+      if (ingredients.filter((i) => i.trim()).length === 0) {
+        throw new Error("At least one ingredient is required");
       }
-      if (steps.filter(s => s.trim()).length === 0) {
-        throw new Error('At least one step is required');
+      if (steps.filter((s) => s.trim()).length === 0) {
+        throw new Error("At least one step is required");
       }
 
-      let imageUrl = '';
-      
+      let imageUrl = "";
+
       if (imageFile) {
         const supabase = createClient(
-          'https://faiefzhkyqeeqjdomeje.supabase.co',
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhaWVmemhreXFlZXFqZG9tZWplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM1NDUyNDIsImV4cCI6MjA1OTEyMTI0Mn0.Bw60GNSfzFc3Ge9ckuHgQNL5jmgFBEEI4BjcgZkTTz8'
+          "https://faiefzhkyqeeqjdomeje.supabase.co",
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhaWVmemhreXFlZXFqZG9tZWplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM1NDUyNDIsImV4cCI6MjA1OTEyMTI0Mn0.Bw60GNSfzFc3Ge9ckuHgQNL5jmgFBEEI4BjcgZkTTz8"
         );
-    
+
         try {
-          const fileExt = imageFile.name.split('.').pop();
-          const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-          
+          const fileExt = imageFile.name.split(".").pop();
+          const fileName = `${Date.now()}-${Math.random()
+            .toString(36)
+            .substring(7)}.${fileExt}`;
+
           const { error: uploadError } = await supabase.storage
-            .from('recipe-images')  // Make sure this matches your bucket name exactly
+            .from("recipe-images") // Make sure this matches your bucket name exactly
             .upload(fileName, imageFile, {
-              cacheControl: '3600',
-              upsert: false
+              cacheControl: "3600",
+              upsert: false,
             });
-    
+
           if (uploadError) {
             throw new Error(`Failed to upload image: ${uploadError.message}`);
           }
-          
+
           // Get the public URL
           const { data: publicUrl } = supabase.storage
-            .from('recipe-images')
+            .from("recipe-images")
             .getPublicUrl(fileName);
-    
+
           imageUrl = publicUrl.publicUrl;
         } catch (uploadError) {
-          console.error('Upload error:', uploadError);
-          throw new Error('Failed to upload image. Please try again.');
+          console.error("Upload error:", uploadError);
+          throw new Error("Failed to upload image. Please try again.");
         }
       }
 
       // In your handleSubmit function, before the fetch call:
-      const response = await fetch('/api/recipes', {
-        method: 'POST',
+      const response = await fetch("/api/recipes", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           ...formData,
-          description: formData.description.replace(/\n/g, '<br>'),
-          tips: formData.tips.replace(/\n/g, '<br>'),
+          description: formData.description.replace(/\n/g, "<br>"),
+          tips: formData.tips.replace(/\n/g, "<br>"),
           slug: formData.slug,
-          ingredients: ingredients.filter(i => i.trim() !== ''),
-          steps: steps.filter(s => s.trim() !== ''),
+          ingredients: ingredients.filter((i) => i.trim() !== ""),
+          steps: steps.filter((s) => s.trim() !== ""),
           imageUrl,
           airfryer: formData.isAirfryer,
         }),
@@ -168,16 +175,60 @@ export default function CreateRecipe() {
       const responseData = await response.json();
 
       if (!response.ok) {
-        throw new Error(responseData.error || 'Failed to create recipe');
+        throw new Error(responseData.error || "Failed to create recipe");
       }
 
-      router.push('/admin/recipes');
+      router.push("/admin/recipes");
     } catch (error) {
-      console.error('Error:', error instanceof Error ? error.message : 'Unknown error occurred');
+      console.error(
+        "Error:",
+        error instanceof Error ? error.message : "Unknown error occurred"
+      );
       // You might want to add some UI feedback here
-      alert(error instanceof Error ? error.message : 'Failed to create recipe');
+      alert(error instanceof Error ? error.message : "Failed to create recipe");
     }
   };
+
+  const handleGenerateFromAI = async () => {
+  try {
+    if (!formData.title.trim()) {
+      alert('Digite um título para gerar os dados com IA.');
+      return;
+    }
+
+    const res = await fetch('/api/ai/generate-recipe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: formData.title })
+    });
+
+    if (!res.ok) throw new Error('Erro ao gerar dados com IA.');
+
+    const data = await res.json();
+
+    setFormData(prev => ({
+      ...prev,
+      title: data.title,
+      description: data.description || '',
+      cookingTime: data.cookingTime || 0,
+      preparationTime: data.preparationTime || 0,
+      servings: data.servings || 1,
+      calories: data.calories || 0,
+      proteins: data.proteins || 0,
+      carbohydrates: data.carbohydrates || 0,
+      tips: data.tips || '',
+      isAirfryer: data.isAirfryer || false,
+    }));
+
+    setIngredients(data.ingredients || ['']);
+    setSteps(data.steps || ['']);
+
+  } catch (err) {
+    console.error(err);
+    alert('Erro ao gerar receita com IA');
+  }
+};
+
 
   // Single return statement with JSX
   return (
@@ -192,7 +243,9 @@ export default function CreateRecipe() {
           {/* Basic Information */}
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Recipe Title</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Recipe Title
+              </label>
               <input
                 type="text"
                 name="title"
@@ -201,10 +254,19 @@ export default function CreateRecipe() {
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 placeholder="Enter recipe title"
               />
+              <button
+                type="button"
+                onClick={handleGenerateFromAI}
+                className="px-4 py-2 bg-[#ff4800] text-white rounded-lg hover:bg-[#ff4800]/90"
+              >
+                Gerar com IA
+              </button>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Description
+              </label>
               <textarea
                 name="description"
                 value={formData.description}
@@ -217,8 +279,10 @@ export default function CreateRecipe() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                <select 
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Category
+                </label>
+                <select
                   name="categoryId"
                   value={formData.categoryId}
                   onChange={handleInputChange}
@@ -233,7 +297,9 @@ export default function CreateRecipe() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Author</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Author
+                </label>
                 <select
                   name="authorId"
                   value={formData.authorId}
@@ -252,7 +318,9 @@ export default function CreateRecipe() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Difficulty</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Difficulty
+                </label>
                 <select
                   name="difficulty"
                   value={formData.difficulty}
@@ -265,11 +333,18 @@ export default function CreateRecipe() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Airfryer Recipe</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Airfryer Recipe
+                </label>
                 <select
                   name="isAirfryer"
                   value={formData.isAirfryer.toString()}
-                  onChange={(e) => setFormData(prev => ({ ...prev, isAirfryer: e.target.value === 'true' }))}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      isAirfryer: e.target.value === "true",
+                    }))
+                  }
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
                   <option value="false">No</option>
@@ -280,7 +355,9 @@ export default function CreateRecipe() {
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Preparation Time (min)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Preparation Time (min)
+                </label>
                 <input
                   type="number"
                   name="preparationTime"
@@ -290,7 +367,9 @@ export default function CreateRecipe() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Cooking Time (min)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Cooking Time (min)
+                </label>
                 <input
                   type="number"
                   name="cookingTime"
@@ -300,7 +379,9 @@ export default function CreateRecipe() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Servings</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Servings
+                </label>
                 <input
                   type="number"
                   name="servings"
@@ -313,7 +394,9 @@ export default function CreateRecipe() {
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Calories</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Calories
+                </label>
                 <input
                   type="number"
                   name="calories"
@@ -323,7 +406,9 @@ export default function CreateRecipe() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Proteins (g)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Proteins (g)
+                </label>
                 <input
                   type="number"
                   name="proteins"
@@ -334,7 +419,9 @@ export default function CreateRecipe() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Carbohydrates (g)</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Carbohydrates (g)
+                </label>
                 <input
                   type="number"
                   name="carbohydrates"
@@ -349,7 +436,9 @@ export default function CreateRecipe() {
 
           {/* Ingredients */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Ingredients</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Ingredients
+            </label>
             <div className="space-y-2">
               {ingredients.map((ingredient, index) => (
                 <div key={index} className="flex gap-2">
@@ -368,7 +457,9 @@ export default function CreateRecipe() {
                     <button
                       type="button"
                       onClick={() => {
-                        const newIngredients = ingredients.filter((_, i) => i !== index);
+                        const newIngredients = ingredients.filter(
+                          (_, i) => i !== index
+                        );
                         setIngredients(newIngredients);
                       }}
                       className="px-3 py-2 text-red-600 hover:text-red-800"
@@ -380,7 +471,7 @@ export default function CreateRecipe() {
               ))}
               <button
                 type="button"
-                onClick={() => setIngredients([...ingredients, ''])}
+                onClick={() => setIngredients([...ingredients, ""])}
                 className="text-[#ff4800] hover:text-[#ff4800]/80"
               >
                 + Add Ingredient
@@ -390,7 +481,9 @@ export default function CreateRecipe() {
 
           {/* Steps */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Preparation Steps</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Preparation Steps
+            </label>
             <div className="space-y-2">
               {steps.map((step, index) => (
                 <div key={index} className="flex gap-2">
@@ -421,7 +514,7 @@ export default function CreateRecipe() {
               ))}
               <button
                 type="button"
-                onClick={() => setSteps([...steps, ''])}
+                onClick={() => setSteps([...steps, ""])}
                 className="text-[#ff4800] hover:text-[#ff4800]/80"
               >
                 + Add Step
@@ -429,38 +522,39 @@ export default function CreateRecipe() {
             </div>
           </div>
 
-                      {/* Tips */}
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Cooking Tips</label>
-                        <textarea
-                          name="tips"
-                          value={formData.tips}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                          placeholder="Add helpful tips for preparing this recipe"
-                          rows={4}
-                        />
-                      </div>
-
-                      {/* Recipe Image */}
+          {/* Tips */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Recipe Image</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Cooking Tips
+            </label>
+            <textarea
+              name="tips"
+              value={formData.tips}
+              onChange={handleInputChange}
+              className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+              placeholder="Add helpful tips for preparing this recipe"
+              rows={4}
+            />
+          </div>
+
+          {/* Recipe Image */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Recipe Image
+            </label>
             <div className="border-2 border-dashed rounded-lg p-8 text-center">
-              <input 
-                type="file" 
+              <input
+                type="file"
                 id="recipe-image"
-                className="hidden" 
+                className="hidden"
                 accept="image/*"
                 onChange={handleImageChange}
               />
-              <label 
-                htmlFor="recipe-image" 
-                className="cursor-pointer"
-              >
+              <label htmlFor="recipe-image" className="cursor-pointer">
                 {imagePreview ? (
-                  <Image 
-                    src={imagePreview} 
-                    alt="Recipe preview" 
+                  <Image
+                    src={imagePreview}
+                    alt="Recipe preview"
                     width={300}
                     height={200}
                     className="max-w-xs mx-auto mb-4 object-contain"
@@ -470,22 +564,27 @@ export default function CreateRecipe() {
                     Click to upload or drag and drop
                   </div>
                 )}
-                <p className="text-sm text-gray-500 mt-1">PNG, JPG up to 10MB</p>
+                <p className="text-sm text-gray-500 mt-1">
+                  PNG, JPG up to 10MB
+                </p>
               </label>
             </div>
           </div>
 
-      <div className="flex justify-end gap-3">
-        <Link href="/admin/recipes" className="px-6 py-2 border rounded-lg hover:bg-gray-50">
-          Cancel
-        </Link>
-        <button 
-          type="submit"
-          className="bg-[#ff4800] text-white px-6 py-2 rounded-lg hover:bg-[#ff4800]/90"
-        >
-          Publish Recipe
-        </button>
-      </div>
+          <div className="flex justify-end gap-3">
+            <Link
+              href="/admin/recipes"
+              className="px-6 py-2 border rounded-lg hover:bg-gray-50"
+            >
+              Cancel
+            </Link>
+            <button
+              type="submit"
+              className="bg-[#ff4800] text-white px-6 py-2 rounded-lg hover:bg-[#ff4800]/90"
+            >
+              Publish Recipe
+            </button>
+          </div>
         </form>
       </div>
     </div>

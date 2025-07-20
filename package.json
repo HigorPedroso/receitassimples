@@ -15,6 +15,7 @@
     "@editorjs/list": "^2.0.6",
     "@editorjs/quote": "^2.7.6",
     "@google-analytics/data": "^5.1.0",
+    "@google/generative-ai": "^0.24.1",
     "@prisma/client": "^6.5.0",
     "@supabase/supabase-js": "^2.49.4",
     "bcrypt": "^5.1.1",
