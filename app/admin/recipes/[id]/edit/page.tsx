@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import Image from 'next/image';
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Image from "next/image";
 
-import { createClient } from '@supabase/supabase-js';
-import { Category } from '@/types/recipe';
+import { createClient } from "@supabase/supabase-js";
+import { Category } from "@/types/recipe";
 
 // First, update the Recipe interface to include metaDescription
 interface Recipe {
@@ -33,7 +33,7 @@ export default function EditRecipe() {
   const router = useRouter();
   const params = useParams();
   const id = params?.id as string;
-  
+
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loading, setLoading] = useState(true);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -41,17 +41,28 @@ export default function EditRecipe() {
   const [steps, setSteps] = useState<string[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
+  const generateSlug = (title: string) => {
+    return title
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\w\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/--+/g, "-")
+      .trim();
+  };
+
   // Update fetch logic to use id
   useEffect(() => {
     const fetchRecipe = async () => {
       try {
         const [recipeRes, categoriesRes] = await Promise.all([
           fetch(`/api/recipe/${id}`),
-          fetch('/api/categories')
+          fetch("/api/categories"),
         ]);
 
-        if (!recipeRes.ok) throw new Error('Failed to fetch recipe');
-        if (!categoriesRes.ok) throw new Error('Failed to fetch categories');
+        if (!recipeRes.ok) throw new Error("Failed to fetch recipe");
+        if (!categoriesRes.ok) throw new Error("Failed to fetch categories");
 
         const recipeData = await recipeRes.json();
         const categoriesData = await categoriesRes.json();
@@ -61,7 +72,7 @@ export default function EditRecipe() {
         setIngredients(recipeData.ingredients);
         setSteps(recipeData.steps);
       } catch (error) {
-        console.error('Error:', error);
+        console.error("Error:", error);
       } finally {
         setLoading(false);
       }
@@ -78,48 +89,50 @@ export default function EditRecipe() {
 
     try {
       let imageUrl = recipe.imageUrl;
-      
+
       if (selectedFile) {
         const supabase = createClient(
-          'https://faiefzhkyqeeqjdomeje.supabase.co',
-          'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhaWVmemhreXFlZXFqZG9tZWplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM1NDUyNDIsImV4cCI6MjA1OTEyMTI0Mn0.Bw60GNSfzFc3Ge9ckuHgQNL5jmgFBEEI4BjcgZkTTz8'
+          "https://faiefzhkyqeeqjdomeje.supabase.co",
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhaWVmemhreXFlZXFqZG9tZWplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDM1NDUyNDIsImV4cCI6MjA1OTEyMTI0Mn0.Bw60GNSfzFc3Ge9ckuHgQNL5jmgFBEEI4BjcgZkTTz8"
         );
 
-        const fileExt = selectedFile.name.split('.').pop();
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-        
+        const fileExt = selectedFile.name.split(".").pop();
+        const slug = generateSlug(recipe.title);
+        const sanitizedSlug = slug.replace(/[^a-z0-9-]/g, "");
+        const fileName = `${sanitizedSlug}.${fileExt}`;
+
         const { error: uploadError } = await supabase.storage
-          .from('recipe-images')
+          .from("recipe-images")
           .upload(fileName, selectedFile, {
-            cacheControl: '3600',
-            upsert: false
+            cacheControl: "3600",
+            upsert: false,
           });
 
         if (uploadError) {
           throw new Error(`Failed to upload image: ${uploadError.message}`);
         }
-        
+
         const { data: publicUrl } = supabase.storage
-          .from('recipe-images')
+          .from("recipe-images")
           .getPublicUrl(fileName);
 
         imageUrl = publicUrl.publicUrl;
       }
 
-      console.log('isAirfryer value:', recipe.isAirfryer);
+      console.log("isAirfryer value:", recipe.isAirfryer);
 
       // In the handleSubmit function, include metaDescription in the request body
       const response = await fetch(`/api/recipe/${recipe.slug}`, {
-        method: 'PUT',
+        method: "PUT",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           ...recipe,
           imageUrl,
-          description: recipe.description.replace(/\n/g, '<br>'),
-          ingredients: ingredients.filter(i => i.trim() !== ''),
-          steps: steps.filter(s => s.trim() !== ''),
+          description: recipe.description.replace(/\n/g, "<br>"),
+          ingredients: ingredients.filter((i) => i.trim() !== ""),
+          steps: steps.filter((s) => s.trim() !== ""),
           tips: recipe.tips || null,
           is_airfryer: recipe.isAirfryer,
           metaDescription: recipe.metaDescription || null, // Add this line
@@ -128,12 +141,12 @@ export default function EditRecipe() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to update recipe');
+        throw new Error(error.error || "Failed to update recipe");
       }
-      router.push('/admin/recipes');
+      router.push("/admin/recipes");
     } catch (error) {
-      console.error('Error:', error);
-      alert('Failed to update recipe');
+      console.error("Error:", error);
+      alert("Failed to update recipe");
     }
   };
 
@@ -148,7 +161,7 @@ export default function EditRecipe() {
         setSelectedFile(file);
       }
     }}
-  />
+  />;
 
   if (loading) {
     return <div>Loading...</div>;
@@ -169,21 +182,29 @@ export default function EditRecipe() {
           {/* Basic Information */}
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Recipe Title</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Recipe Title
+              </label>
               <input
                 type="text"
                 value={recipe.title}
-                onChange={(e) => setRecipe({ ...recipe, title: e.target.value })}
+                onChange={(e) =>
+                  setRecipe({ ...recipe, title: e.target.value })
+                }
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 placeholder="Enter recipe title"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Description
+              </label>
               <textarea
                 value={recipe.description}
-                onChange={(e) => setRecipe({ ...recipe, description: e.target.value })}
+                onChange={(e) =>
+                  setRecipe({ ...recipe, description: e.target.value })
+                }
                 rows={3}
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
                 placeholder="Brief description of the recipe"
@@ -191,23 +212,29 @@ export default function EditRecipe() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Meta Description (SEO)</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Meta Description (SEO)
+              </label>
               <textarea
-                value={recipe.metaDescription || ''}
-                onChange={(e) => setRecipe({ ...recipe, metaDescription: e.target.value })}
+                value={recipe.metaDescription || ""}
+                onChange={(e) =>
+                  setRecipe({ ...recipe, metaDescription: e.target.value })
+                }
                 rows={2}
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 placeholder="SEO description (150-160 characters recommended)"
                 maxLength={160}
               />
               <p className="mt-1 text-sm text-gray-500">
-                {(recipe.metaDescription?.length || 0)}/160 characters
+                {recipe.metaDescription?.length || 0}/160 characters
               </p>
             </div>
 
             {/* Image Upload */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Recipe Image</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Recipe Image
+              </label>
               <div className="flex items-center space-x-6">
                 <div className="shrink-0">
                   <div className="h-32 w-32 relative border rounded-lg overflow-hidden">
@@ -220,7 +247,11 @@ export default function EditRecipe() {
                       />
                     ) : (
                       <div className="h-full w-full flex items-center justify-center bg-gray-50">
-                        <svg className="h-12 w-12 text-gray-300" viewBox="0 0 24 24" fill="currentColor">
+                        <svg
+                          className="h-12 w-12 text-gray-300"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
                           <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                       </div>
@@ -246,10 +277,14 @@ export default function EditRecipe() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                <select 
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Category
+                </label>
+                <select
                   value={recipe.categoryId}
-                  onChange={(e) => setRecipe({ ...recipe, categoryId: Number(e.target.value) })}
+                  onChange={(e) =>
+                    setRecipe({ ...recipe, categoryId: Number(e.target.value) })
+                  }
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
                   <option value="">Select Category</option>
@@ -261,10 +296,17 @@ export default function EditRecipe() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Airfryer Recipe</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Airfryer Recipe
+                </label>
                 <select
                   value={recipe.isAirfryer.toString()}
-                  onChange={(e) => setRecipe({ ...recipe, isAirfryer: e.target.value === 'true' })}
+                  onChange={(e) =>
+                    setRecipe({
+                      ...recipe,
+                      isAirfryer: e.target.value === "true",
+                    })
+                  }
                   className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
                 >
                   <option value="false">No</option>
@@ -274,10 +316,14 @@ export default function EditRecipe() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Difficulty</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Difficulty
+              </label>
               <select
                 value={recipe.difficulty}
-                onChange={(e) => setRecipe({ ...recipe, difficulty: e.target.value })}
+                onChange={(e) =>
+                  setRecipe({ ...recipe, difficulty: e.target.value })
+                }
                 className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
               >
                 <option value="easy">Fácil</option>
@@ -289,7 +335,9 @@ export default function EditRecipe() {
 
           {/* Ingredients */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Ingredients</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Ingredients
+            </label>
             <div className="space-y-2">
               {ingredients.map((ingredient, index) => (
                 <div key={index} className="flex gap-2">
@@ -307,7 +355,9 @@ export default function EditRecipe() {
                   <button
                     type="button"
                     onClick={() => {
-                      const newIngredients = ingredients.filter((_, i) => i !== index);
+                      const newIngredients = ingredients.filter(
+                        (_, i) => i !== index
+                      );
                       setIngredients(newIngredients);
                     }}
                     className="px-3 py-2 text-red-600 hover:text-red-800"
@@ -318,7 +368,7 @@ export default function EditRecipe() {
               ))}
               <button
                 type="button"
-                onClick={() => setIngredients([...ingredients, ''])}
+                onClick={() => setIngredients([...ingredients, ""])}
                 className="text-[#ff4800] hover:text-[#ff4800]/90"
               >
                 + Add Ingredient
@@ -328,7 +378,9 @@ export default function EditRecipe() {
 
           {/* Steps */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Steps</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Steps
+            </label>
             <div className="space-y-2">
               {steps.map((step, index) => (
                 <div key={index} className="flex gap-2">
@@ -357,7 +409,7 @@ export default function EditRecipe() {
               ))}
               <button
                 type="button"
-                onClick={() => setSteps([...steps, ''])}
+                onClick={() => setSteps([...steps, ""])}
                 className="text-[#ff4800] hover:text-[#ff4800]/90"
               >
                 + Add Step
@@ -367,9 +419,11 @@ export default function EditRecipe() {
 
           {/* Tips */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Cooking Tips</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Cooking Tips
+            </label>
             <textarea
-              value={recipe.tips || ''}
+              value={recipe.tips || ""}
               onChange={(e) => setRecipe({ ...recipe, tips: e.target.value })}
               className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
               placeholder="Add helpful tips for preparing this recipe"
