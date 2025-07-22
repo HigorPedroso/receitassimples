@@ -203,7 +203,7 @@ export default function RecipeCarousel() {
               >
                 {loading
                   ? // Estado de carregamento com primeira imagem otimizada para LCP
-                    [...Array(6)].map((_, index) => (
+                    [...Array(3)].map((_, index) => (
                       <li
                         key={index}
                         className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4"
@@ -211,7 +211,7 @@ export default function RecipeCarousel() {
                         ref={index === 0 ? firstSlideRef : null} // Referência ao primeiro slide
                       >
                         <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                          <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
+                          {/* <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
                             <Image
                               src="/images/logo.png"
                               alt="Receitas Simples Logo"
@@ -222,7 +222,7 @@ export default function RecipeCarousel() {
                               fetchPriority="high" // Fetchpriority alta para primeira imagem
                               loading="eager" // Carregamento imediato
                             />
-                          </div>
+                          </div> */}
                           <div className="p-4">
                             <div className="h-6 bg-gray-200 rounded animate-pulse mb-4" />
                             <div className="flex justify-between mt-2">
