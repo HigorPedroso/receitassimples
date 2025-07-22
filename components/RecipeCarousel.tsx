@@ -266,7 +266,6 @@ export default function RecipeCarousel() {
 
           <GoogleAd slot="5507812628" style={{ margin: '40px 0' }} />
 
-          <CategoriesSection />
         </section>
         </>
       );
