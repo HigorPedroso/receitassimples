@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { headers } from 'next/headers'
 import './globals.css'
 import Script from 'next/script'
+import { getCriticalCss } from './lib/critical-css'
 
 const Navigation = dynamic(() => import('@/components/Navigation'), {
   ssr: true,
@@ -84,6 +85,7 @@ export default async function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"
         />
+        <style dangerouslySetInnerHTML={{ __html: getCriticalCss() }} />
       </head>
       <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
         {!isAdminRoute && (
