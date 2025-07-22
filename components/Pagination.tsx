@@ -7,14 +7,17 @@ interface PaginationProps {
 export default function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   const getPageNumbers = () => {
     const pages = [];
+    // Em telas pequenas, mostrar menos números de página
+    const range = window.innerWidth < 640 ? 1 : 2;
+    
     for (let i = 1; i <= totalPages; i++) {
       if (
         i === 1 ||
         i === totalPages ||
-        (i >= currentPage - 2 && i <= currentPage + 2)
+        (i >= currentPage - range && i <= currentPage + range)
       ) {
         pages.push(i);
-      } else if (i === currentPage - 3 || i === currentPage + 3) {
+      } else if (i === currentPage - (range + 1) || i === currentPage + (range + 1)) {
         pages.push('...');
       }
     }
@@ -22,22 +25,23 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
   };
 
   return (
-    <div className="flex justify-center items-center space-x-2 mt-8">
+    <div className="flex flex-wrap justify-center items-center gap-2 mt-8">
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-4 py-2 rounded-lg bg-white text-[#ff4800] border border-[#ff4800] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff4800] hover:text-white transition-colors"
+        className="px-2 sm:px-4 py-2 rounded-lg text-sm sm:text-base bg-white text-[#ff4800] border border-[#ff4800] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff4800] hover:text-white transition-colors"
       >
-        Anterior
+        <span className="hidden sm:inline">Anterior</span>
+        <span className="sm:hidden">←</span>
       </button>
       
-      <div className="flex space-x-1">
+      <div className="flex flex-wrap gap-1">
         {getPageNumbers().map((page, index) => (
           <button
             key={index}
             onClick={() => typeof page === 'number' ? onPageChange(page) : null}
             disabled={page === '...'}
-            className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors
+            className={`w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg transition-colors text-sm sm:text-base
               ${typeof page === 'number' && page === currentPage
                 ? 'bg-[#ff4800] text-white'
                 : page === '...'
@@ -53,9 +57,10 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-4 py-2 rounded-lg bg-white text-[#ff4800] border border-[#ff4800] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff4800] hover:text-white transition-colors"
+        className="px-2 sm:px-4 py-2 rounded-lg text-sm sm:text-base bg-white text-[#ff4800] border border-[#ff4800] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#ff4800] hover:text-white transition-colors"
       >
-        Próxima
+        <span className="hidden sm:inline">Próxima</span>
+        <span className="sm:hidden">→</span>
       </button>
     </div>
   );

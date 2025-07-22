@@ -45,3 +45,7 @@ body {
 .animate-progress-indeterminate {
   animation: progress-indeterminate 1.5s infinite ease-in-out;
 }
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}

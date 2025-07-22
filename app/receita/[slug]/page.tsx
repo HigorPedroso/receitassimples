@@ -273,7 +273,7 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        <GoogleAd slot="4365851849" style={{ margin: '10px 0' }}/>
+        <GoogleAd slot="4365851849" style={{ margin: '10px 0' }} testMode={true}/>
 
         <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 " aria-label="Informações da receita">
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
@@ -340,25 +340,49 @@ export default async function RecipePage({
             {recipe.category.recipes && recipe.category.recipes.length > 0 && (
               <div className="mt-8 p-4 bg-gray-50 rounded-lg">
                 <h3 className="text-lg font-semibold mb-2">Confira também</h3>
-                <Link 
-                  href={`/receita/${recipe.category.recipes[0].slug}`}
-                  className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
-                >
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                    <Image
-                      src={recipe.category.recipes[0].imageUrl}
-                      alt={recipe.category.recipes[0].title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">{recipe.category.recipes[0].title}</p>
-                    <p className="text-sm text-gray-600">Ver receita completa</p>
-                  </div>
-                </Link>
+                {(() => {
+                  // Filtra para remover a receita atual e garantir que recomendamos algo diferente
+                  const otherRecipes = recipe.category.recipes.filter(
+                    (relatedRecipe: Recipe) => relatedRecipe.slug !== recipe.slug
+                  );
+                  
+                  if (otherRecipes.length === 0) return null;
+                  
+                  // Seleciona uma receita aleatória da lista filtrada
+                  const randomIndex = Math.floor(Math.random() * otherRecipes.length);
+                  const randomRecipe = otherRecipes[randomIndex];
+                  
+                  return (
+                    <Link 
+                      href={`/receita/${randomRecipe.slug}`}
+                      className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
+                    >
+                      <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                        <Image
+                          src={randomRecipe.imageUrl}
+                          alt={randomRecipe.title}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                      <div>
+                        <p className="font-medium text-gray-900">{randomRecipe.title}</p>
+                        <p className="text-sm text-gray-600">Ver receita completa</p>
+                      </div>
+                    </Link>
+                  );
+                })()}
               </div>
             )}
+
+            <div className="flex justify-center my-6">
+          <GoogleAd 
+            slot="9003170668" 
+            style={{ display: 'inline-block', width: '250px', height: '250px' }} 
+            testMode={true}
+          />
+        </div>
+
             {recipe.keywords?.slice(0, 1).map((keyword: string) => (
               <Link 
                 href={`/busca?q=${encodeURIComponent(keyword)}`}
@@ -411,7 +435,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <GoogleAd slot="4912646754" style={{ margin: '10px 0' }}/> 
+        <GoogleAd slot="4912646754" style={{ margin: '10px 0' }} testMode={true}/> 
 
         {recipe.tips && (
           <div className="mt-8">
@@ -453,53 +477,69 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-        <GoogleAd slot="2679071946" style={{ margin: '10px 0' }}/>
+        <GoogleAd slot="2679071946" style={{ margin: '10px 0' }} testMode={true} />
 
         <div className="mt-4 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {recipe.category.recipes?.slice(0, 3).map((relatedRecipe: Recipe) => (
-              <Link 
-                href={`/receita/${relatedRecipe.slug}`} 
-                key={relatedRecipe.id}
-                className="group bg-white rounded-lg shadow-md overflow-hidden"
-              >
-                <div className="relative h-40 md:h-48">
-                  <Image
-                    src={relatedRecipe.imageUrl}
-                    alt={relatedRecipe.title || 'Imagem da receita relacionada'}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <h3 className="text-white font-semibold line-clamp-2 text-lg mb-1">
-                      {relatedRecipe.title}
-                    </h3>
-                    <div className="flex items-center gap-3 text-white/90 text-sm">
-                      <span className="flex items-center gap-1">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        {relatedRecipe.preparationTime + relatedRecipe.cookingTime}min
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        {relatedRecipe.difficulty === 'easy' ? 'Fácil' :
-                         relatedRecipe.difficulty === 'medium' ? 'Médio' :
-                         relatedRecipe.difficulty === 'hard' ? 'Difícil' : 
-                         'Não especificado'}
-                      </span>
+            {(() => {
+              // Filtra para remover a receita atual
+              const otherRecipes = recipe.category.recipes?.filter(
+                (relatedRecipe: Recipe) => relatedRecipe.slug !== recipe.slug
+              ) || [];
+              
+              // Embaralha as receitas (algoritmo Fisher-Yates shuffle)
+              const shuffledRecipes = [...otherRecipes];
+              for (let i = shuffledRecipes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledRecipes[i], shuffledRecipes[j]] = [shuffledRecipes[j], shuffledRecipes[i]];
+              }
+              
+              // Pega apenas 6 receitas
+              return shuffledRecipes.slice(0, 6).map((relatedRecipe: Recipe) => (
+                <Link 
+                  href={`/receita/${relatedRecipe.slug}`} 
+                  key={relatedRecipe.id}
+                  className="group bg-white rounded-lg shadow-md overflow-hidden"
+                >
+                  <div className="relative h-40 md:h-48">
+                    <Image
+                      src={relatedRecipe.imageUrl}
+                      alt={relatedRecipe.title || 'Imagem da receita relacionada'}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    {/* Gradiente mais escuro com transição mais dramática */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <h3 className="text-white font-semibold line-clamp-2 text-lg mb-1 text-shadow">
+                        {relatedRecipe.title}
+                      </h3>
+                      <div className="flex items-center gap-3 text-white/90 text-sm">
+                        <span className="flex items-center gap-1">
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          {relatedRecipe.preparationTime + relatedRecipe.cookingTime}min
+                        </span>
+                        <span>•</span>
+                        <span className="flex items-center gap-1">
+                          {relatedRecipe.difficulty === 'easy' ? 'Fácil' :
+                           relatedRecipe.difficulty === 'medium' ? 'Médio' :
+                           relatedRecipe.difficulty === 'hard' ? 'Difícil' : 
+                           'Não especificado'}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="absolute top-3 right-3 bg-white/90 px-2 py-1 rounded text-sm">
+                      {relatedRecipe.category?.name === "not" 
+                        ? "não sabe cozinhar" 
+                        : relatedRecipe.category?.name}
                     </div>
                   </div>
-                  <div className="absolute top-3 right-3 bg-white/90 px-2 py-1 rounded text-sm">
-                    {relatedRecipe.category?.name === "not" 
-                      ? "não sabe cozinhar" 
-                      : relatedRecipe.category?.name}
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ));
+            })()}
           </div>
         </div>
       </article>

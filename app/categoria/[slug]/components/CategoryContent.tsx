@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Pagination from '@/components/Pagination';
 import { Category } from '@/types/recipe';
+import GoogleAd from '@/components/GoogleAd';
 
 export default function CategoryContent({ params }: { params: { slug: string } }) {
   const [isLoading, setIsLoading] = useState(true);
@@ -83,6 +84,15 @@ export default function CategoryContent({ params }: { params: { slug: string } }
 
   return (
     <div className="max-w-7xl mx-auto py-4 md:py-8 px-2 md:px-4">
+      {/* Anúncio apenas para desktop no topo da página */}
+      <div className="hidden md:flex justify-center my-6">
+        <GoogleAd 
+          slot="9073337321" 
+          style={{ display: 'inline-block', width: '728px', height: '90px' }} 
+          testMode={true}
+        />
+      </div>
+      
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
         <div>
           {isLoading || !category ? (
@@ -176,26 +186,56 @@ export default function CategoryContent({ params }: { params: { slug: string } }
             </div>
           ))
         ) : currentRecipes.length > 0 ? (
-          currentRecipes.map((recipe: Recipe) => (
-            <Link href={`/receita/${recipe.slug}`} key={recipe.id}>
-              <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer min-h-[320px] md:h-[420px] flex flex-col">
-                <div className="relative h-32 md:h-48 flex-shrink-0">
-                  <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
-                </div>
-                <div className="p-3 md:p-4 flex flex-col flex-grow">
-                  <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors md:line-clamp-2">
-                    {recipe.title}
-                  </h3>
-                  <p className="hidden md:block text-sm text-gray-600 group-hover:text-white/90 mb-2 line-clamp-3 flex-grow">
-                    {recipe.description}
-                  </p>
-                  <div className="flex justify-between text-xs md:text-sm text-gray-500 group-hover:text-white/90 mt-auto">
-                    <span>{recipe.time}</span>
-                    <span>{recipe.difficulty}</span>
+          currentRecipes.map((recipe: Recipe, index: number) => (
+            <React.Fragment key={recipe.id}>
+              {/* Card da receita - mantido igual ao original */}
+              <Link href={`/receita/${recipe.slug}`}>
+                <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer min-h-[320px] md:h-[420px] flex flex-col">
+                  <div className="relative h-32 md:h-48 flex-shrink-0">
+                    <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
+                  </div>
+                  <div className="p-3 md:p-4 flex flex-col flex-grow">
+                    <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors md:line-clamp-2">
+                      {recipe.title}
+                    </h3>
+                    <p className="hidden md:block text-sm text-gray-600 group-hover:text-white/90 mb-2 line-clamp-2 flex-grow">
+                      {recipe.description 
+                        ? recipe.description.length > 120 
+                          ? `${recipe.description.substring(0, 120).trim()}...` 
+                          : recipe.description
+                        : "Descubra esta deliciosa receita!"
+                      }
+                    </p>
+                    <div className="flex justify-between text-xs md:text-sm text-gray-500 group-hover:text-white/90 mt-auto">
+                      <span>{recipe.time}</span>
+                      <span>{recipe.difficulty}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+              
+              {/* Inserir anúncio após cada grupo de 8 receitas */}
+              {(index + 1) % 8 === 0 && index < currentRecipes.length - 1 && (
+                <div className="col-span-2 lg:col-span-4 flex justify-center my-6">
+                  {/* Anúncio para dispositivos móveis */}
+                  <div className="md:hidden">
+                    <GoogleAd 
+                      slot="9003170668" 
+                      style={{ display: 'inline-block', width: '250px', height: '250px' }} 
+                      testMode={true}
+                    />
+                  </div>
+                  
+                  {/* Anúncio para desktop */}
+                  <div className="hidden md:block">
+                    <GoogleAd 
+                      slot="3333925485" 
+                      testMode={true}
+                    />
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
           ))
         ) : (
           <div className="col-span-full flex flex-col items-center justify-center py-12 md:py-20">
