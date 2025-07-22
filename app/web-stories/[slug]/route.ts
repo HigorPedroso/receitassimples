@@ -163,6 +163,45 @@ export async function GET(
     <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
     <noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
     
+    <!-- MOVA O JSON-LD PARA AQUI -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Recipe",
+      "name": "${receita.title}",
+      "author": {
+        "@type": "Person",
+        "name": "${receita.author?.name || 'Receitas Simples'}"
+      },
+      "image": [
+        "${receita.imageUrl}"
+      ],
+      "datePublished": "${receita.createdAt ? new Date(receita.createdAt).toISOString() : new Date().toISOString()}",
+      "description": "${receita.description?.replace(/"/g, '\\"') || 'Uma receita deliciosa para você preparar!'}",
+      "prepTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT30M'}",
+      "cookTime": "${receita.cookingTime ? `PT${String(receita.cookingTime).replace(/\D/g, '')}M` : 'PT20M'}",
+      "totalTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT50M'}",
+      "recipeYield": "${receita.servings || '4 porções'}",
+      "recipeIngredient": ${JSON.stringify(ingredientesList)},
+      "recipeInstructions": ${JSON.stringify(stepsList.map(step => ({
+        "@type": "HowToStep",
+        "text": step
+      })))},
+      "recipeCategory": "${receita.category?.name || 'Fit'}",
+      "recipeCuisine": "${'Brasileira'}",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "${ratingAverage}",
+        "ratingCount": "${ratingCount}"
+      },
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "${receita.calories || '320 calorias'}"
+      },
+      "keywords": "${receita.title}"
+    }
+    </script>
+    
     <style amp-custom>
       body { 
         font-family: 'Montserrat', Arial, sans-serif;
@@ -497,45 +536,6 @@ export async function GET(
           </div>
         </amp-story-grid-layer>
       </amp-story-page>
-
-      <!-- Dados estruturados para Rich Snippets -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org/",
-  "@type": "Recipe",
-  "name": "${receita.title}",
-  "author": {
-    "@type": "Person",
-    "name": "${receita.author?.name || 'Receitas Simples'}"
-  },
-  "image": [
-    "${receita.imageUrl}"
-  ],
-  "datePublished": "${receita.createdAt ? new Date(receita.createdAt).toISOString() : new Date().toISOString()}",
-  "description": "${receita.description?.replace(/"/g, '\\"') || 'Uma receita deliciosa para você preparar!'}",
-  "prepTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT30M'}",
-  "cookTime": "${receita.cookingTime ? `PT${String(receita.cookingTime).replace(/\D/g, '')}M` : 'PT20M'}",
-  "totalTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT50M'}",
-  "recipeYield": "${receita.servings || '4 porções'}",
-  "recipeIngredient": ${JSON.stringify(ingredientesList)},
-  "recipeInstructions": ${JSON.stringify(stepsList.map(step => ({
-    "@type": "HowToStep",
-    "text": step
-  })))},
-  "recipeCategory": "${receita.category?.name || 'Fit'}",
-  "recipeCuisine": "${'Brasileira'}",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "${ratingAverage}",
-    "ratingCount": "${ratingCount}"
-  },
-  "nutrition": {
-    "@type": "NutritionInformation",
-    "calories": "${receita.calories || '320 calorias'}"
-  },
-  "keywords": "${receita.title}"
-}
-</script>
 
       <amp-story-auto-ads>
         <script type="application/json">
