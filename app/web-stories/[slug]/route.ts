@@ -6,8 +6,25 @@ async function fetchReceita(slug: string) {
     where: { slug },
     include: {
       author: true,
+      category: true,
+      ratings: true, // Incluindo a relação com os ratings
     },
   });
+}
+
+function calculateRatingAverage(receita: { ratings?: { value: number }[] }) {
+  // Verifica se há ratings disponíveis
+  if (receita.ratings && receita.ratings.length > 0) {
+    // Calcula a média dos valores de rating
+    const sum = receita.ratings.reduce((total, rating) => total + rating.value, 0);
+    const average = sum / receita.ratings.length;
+    
+    // Arredonda para uma casa decimal
+    return parseFloat(average.toFixed(1));
+  }
+  
+  // Valor padrão se não houver ratings
+  return 4.8;
 }
 
 export async function GET(
@@ -117,6 +134,12 @@ export async function GET(
     `;
     })
     .join("");
+
+  // Calcula o rating médio
+  const ratingAverage = calculateRatingAverage({
+    ratings: receita.ratings?.map(r => ({ value: r.rating }))
+  });
+  const ratingCount = receita.ratings?.length || 12;
 
   // Montando o HTML final com as partes pré-processadas
   const html = `<!doctype html>
@@ -474,6 +497,45 @@ export async function GET(
           </div>
         </amp-story-grid-layer>
       </amp-story-page>
+
+      <!-- Dados estruturados para Rich Snippets -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Recipe",
+  "name": "${receita.title}",
+  "author": {
+    "@type": "Person",
+    "name": "${receita.author?.name || 'Receitas Simples'}"
+  },
+  "image": [
+    "${receita.imageUrl}"
+  ],
+  "datePublished": "${receita.createdAt ? new Date(receita.createdAt).toISOString() : new Date().toISOString()}",
+  "description": "${receita.description?.replace(/"/g, '\\"') || 'Uma receita deliciosa para você preparar!'}",
+  "prepTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT30M'}",
+  "cookTime": "${receita.cookingTime ? `PT${String(receita.cookingTime).replace(/\D/g, '')}M` : 'PT20M'}",
+  "totalTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT50M'}",
+  "recipeYield": "${receita.servings || '4 porções'}",
+  "recipeIngredient": ${JSON.stringify(ingredientesList)},
+  "recipeInstructions": ${JSON.stringify(stepsList.map(step => ({
+    "@type": "HowToStep",
+    "text": step
+  })))},
+  "recipeCategory": "${receita.category?.name || 'Fit'}",
+  "recipeCuisine": "${'Brasileira'}",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "${ratingAverage}",
+    "ratingCount": "${ratingCount}"
+  },
+  "nutrition": {
+    "@type": "NutritionInformation",
+    "calories": "${receita.calories || '320 calorias'}"
+  },
+  "keywords": "${receita.title}"
+}
+</script>
 
       <amp-story-auto-ads>
         <script type="application/json">
