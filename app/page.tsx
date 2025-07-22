@@ -11,9 +11,6 @@ const FeaturedRecipes = dynamic(() => import('@/components/FeaturedRecipes'), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse rounded-lg"></div>
 });
 
-// Componente de anúncios carregado depois do conteúdo crítico
-const AdContainer = dynamic(() => import('@/components/AdContainer'));
-
 export default function Home() {
   return (
     <>
