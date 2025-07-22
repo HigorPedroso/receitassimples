@@ -168,7 +168,7 @@ export default function RecipeCarousel() {
           <div className="overflow-hidden px-2">
             <ul 
               ref={carouselRef}
-              className="flex gap-4 md:gap-6 transition-transform duration-300 ease-in-out"
+              className="flex gap-4 md:gap-6 transition-transform duration-300 ease-in-out h-full"
               role="list"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
@@ -177,32 +177,32 @@ export default function RecipeCarousel() {
               {recipes.map((recipe, index) => (
                 <li 
                   key={recipe.id} 
-                  className="w-full md:w-[calc(33.33%-1rem)] shrink-0"
+                  className="w-full md:w-[calc(33.33%-1rem)] shrink-0 flex"
                 >
-                  <article className="w-full">
+                  <article className="w-full flex flex-col h-full">
                     <Link 
                       href={`/receita/${recipe.slug}`}
-                      className="block h-full"
+                      className="block h-full flex flex-col"
                       aria-label={`Ver receita de ${recipe.title}`}
                     >
                       <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
-                        <figure className="relative h-48 md:h-56">
+                        <figure className="relative h-48 md:h-56 shrink-0">
                           <Image
                             src={recipe.imageUrl || '/images/default-recipe.jpg'}
                             alt={`Foto da receita: ${recipe.title}`}
                             fill
                             className="object-cover"
                             sizes="(max-width: 768px) 95vw, (max-width: 1200px) 33vw, 400px"
-                            priority={index === 0} // Apenas a primeira com prioridade alta
+                            priority={index === 0}
                             loading={index < 3 ? 'eager' : 'lazy'} 
                             quality={index < 3 ? 85 : 65}
                           />
                         </figure>
-                        <div className="p-4 flex flex-col flex-grow">
-                          <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">
+                        <div className="p-4 flex flex-col flex-1 justify-between">
+                          <h3 className="text-lg font-semibold text-primary transition-colors mb-2 line-clamp-2">
                             {recipe.title}
                           </h3>
-                          <dl className="flex justify-between mt-2 text-sm text-gray-600">
+                          <dl className="flex justify-between mt-auto text-sm text-gray-600">
                             <div>
                               <dt className="sr-only">Tempo de preparo</dt>
                               <dd>{recipe.preparationTime + recipe.cookingTime} min</dd>
