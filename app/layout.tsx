@@ -83,6 +83,7 @@ export default async function RootLayout({
           }}
         />
         <Script
+          id="adsbygoogle-init"
           dangerouslySetInnerHTML={{
             __html: `
               (adsbygoogle = window.adsbygoogle || []).push({});
