@@ -53,6 +53,19 @@ export default async function RootLayout({
     <html lang="pt-br">
       <head>
         <meta name="google-adsense-account" content="ca-pub-7861501292446252" />
+        
+        {/* Preconnect para recursos críticos */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        
+        {/* Preload da font crítica */}
+        <link
+          rel="preload"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+          as="style"
+        />
+        
         <Script
           strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
@@ -69,9 +82,9 @@ export default async function RootLayout({
             `
           }}
         />
-         <Script
+        <Script
           id="google-adsense"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"

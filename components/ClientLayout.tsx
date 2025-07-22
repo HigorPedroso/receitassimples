@@ -1,22 +1,24 @@
 // components/ClientLayout.tsx
 'use client';
 
-import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
 
-const Navigation = dynamic(() => import('@/components/Navigation'), {
-  ssr: false,
-  loading: () => <nav aria-label="Loading navigation" className="h-16 bg-white shadow-sm"></nav>
-});
-
-const Footer = dynamic(() => import('@/components/Footer'), {
-  ssr: false,
-  loading: () => <footer className="h-24 bg-gray-100"></footer>
-});
-
-export default function ClientLayout({ children, isAdminRoute }: { 
+export default function ClientLayout({ 
+  children,
+  isAdminRoute 
+}: {
   children: React.ReactNode;
   isAdminRoute: boolean;
 }) {
+  const [mounted, setMounted] = useState(false);
+  
+  // Evite renderizações desnecessárias em componentes não críticos
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <>
       {!isAdminRoute && (
@@ -33,7 +35,7 @@ export default function ClientLayout({ children, isAdminRoute }: {
         {children}
       </main>
 
-      {!isAdminRoute && (
+      {!isAdminRoute && mounted && (
         <footer role="contentinfo">
           <Footer />
         </footer>

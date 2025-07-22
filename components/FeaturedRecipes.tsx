@@ -51,6 +51,16 @@ export default function FeaturedRecipes() {
     return translations[difficulty.toLowerCase()] || difficulty;
   };
 
+  // Use uma técnica de carregamento progressivo
+  const optimizeImage = (url: string, index: number) => {
+    // Para as primeiras imagens, mantenha alta qualidade
+    if (index < 2) {
+      return url;
+    }
+    // Para as demais, use uma versão otimizada (se você tiver um serviço de otimização)
+    return `${url}?quality=70&width=600`;
+  };
+
   return (
     <>
       <Script
@@ -128,13 +138,13 @@ export default function FeaturedRecipes() {
                     <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group h-full">
                       <figure className="relative h-48 md:h-64">
                         <Image
-                          src={recipe.imageUrl || '/images/default-recipe.jpg'}
+                          src={optimizeImage(recipe.imageUrl, index)}
                           alt={`Foto da receita: ${recipe.title}`}
                           fill
-                          className="object-cover"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          loading={index === 0 ? 'eager' : 'lazy'} // Apenas a primeira com carregamento eager
-                          quality={index === 0 ? 85 : 70} // Qualidade reduzida para itens não prioritários
+                          loading={index < 2 ? 'eager' : 'lazy'} // Apenas as duas primeiras com carregamento eager
+                          quality={index < 2 ? 85 : 70} // Qualidade reduzida para itens não prioritários
                         />
                       </figure>
                       <div className="p-4 flex flex-col h-[calc(100%-12rem)] md:h-[calc(100%-16rem)]">
