@@ -389,7 +389,9 @@ export async function GET(
             
             <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
               <p style="font-size: 1.4em; line-height: 1.5; margin-top: 0;">
-                ${receita.description.length > 180 ? receita.description.substring(0, 180) + '...' : receita.description}
+                ${receita.description && receita.description.length > 180 ? 
+                  receita.description.substring(0, 180) + '...' : 
+                  receita.description || 'Uma receita deliciosa para você preparar!'}
               </p>
               <p style="font-style: italic; opacity: 0.8; text-align: right; margin-bottom: 0;">
                 Tempo de preparo: ${receita.preparationTime || '30 min'}
@@ -399,63 +401,11 @@ export async function GET(
         </amp-story-grid-layer>
       </amp-story-page>
 
-      <!-- INGREDIENTES -->
-      ${(() => {
-        // Dividir ingredientes em grupos de 6
-        const chunkedIngredientes = [];
-        for (let i = 0; i < ingredientesList.length; i += 6) {
-          chunkedIngredientes.push(ingredientesList.slice(i, i + 6));
-        }
-        
-        return chunkedIngredientes.map((chunk, pageIndex) => `
-          <amp-story-page id="ingredientes-${pageIndex + 1}" auto-advance-after="7s">
-            <amp-story-grid-layer template="fill">
-              <div class="pagina-conteudo">
-                <div class="conteudo-header">
-                  <h2 class="conteudo-titulo">Ingredientes ${pageIndex + 1}/${chunkedIngredientes.length}</h2>
-                </div>
-                
-                <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
-                  <ul class="ingredientes-lista">
-                    ${chunk.map((item: string, index: number) => 
-                      `<li class="ingrediente-item" animate-in="fly-in-left" animate-in-delay="${0.2 + index * 0.1}s">${item}</li>`
-                    ).join('')}
-                  </ul>
-                </div>
-              </div>
-            </amp-story-grid-layer>
-          </amp-story-page>
-        `).join('')
-      })()}
+      <!-- INGREDIENTES - Usando variável pré-processada -->
+      ${ingredientesHTML}
 
-      <!-- MODO DE PREPARO -->
-      ${(() => {
-        // Dividir passos em grupos de 4
-        const chunkedSteps = [];
-        for (let i = 0; i < stepsList.length; i += 4) {
-          chunkedSteps.push(stepsList.slice(i, i + 4));
-        }
-        
-        return chunkedSteps.map((chunk, pageIndex) => `
-          <amp-story-page id="preparo-${pageIndex + 1}" auto-advance-after="7s">
-            <amp-story-grid-layer template="fill">
-              <div class="pagina-conteudo">
-                <div class="conteudo-header">
-                  <h2 class="conteudo-titulo">Modo de Preparo ${pageIndex + 1}/${chunkedSteps.length}</h2>
-                </div>
-                
-                <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
-                  <ol class="preparo-lista" style="counter-reset: preparo-counter ${pageIndex * 4}">
-                    ${chunk.map((step: string, index: number) => 
-                      `<li class="preparo-item" animate-in="fly-in-right" animate-in-delay="${0.2 + index * 0.1}s">${step}</li>`
-                    ).join('')}
-                  </ol>
-                </div>
-              </div>
-            </amp-story-grid-layer>
-          </amp-story-page>
-        `).join('')
-      })()}
+      <!-- MODO DE PREPARO - Usando variável pré-processada -->
+      ${preparoHTML}
       
       <!-- PÁGINA FINAL -->
       <amp-story-page id="final" auto-advance-after="7s">
@@ -487,8 +437,6 @@ export async function GET(
                 </div>
               </a>
             </div>
-            
-            
           </div>
         </amp-story-grid-layer>
       </amp-story-page>
