@@ -80,6 +80,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     })),
+    // Adicionando web stories ao sitemap
+    ...recipes.map((recipe) => ({
+      url: `${baseUrl}/web-stories/${recipe.slug}`,
+      lastModified: new Date(recipe.updatedAt || recipe.createdAt).toISOString(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
     ...posts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: new Date(post.updatedAt || post.createdAt).toISOString(),
