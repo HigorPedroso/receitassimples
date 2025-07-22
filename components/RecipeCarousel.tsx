@@ -23,11 +23,6 @@ export default function RecipeCarousel() {
   const [touchEnd, setTouchEnd] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
 
-  function getCloudinaryImageUrl(supabaseUrl: string) {
-    const encodedUrl = encodeURIComponent(supabaseUrl);
-    return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_800/${encodedUrl}`;
-  }
-
   // Referência para o primeiro slide visível
   const firstSlideRef = useRef<HTMLLIElement>(null);
 
