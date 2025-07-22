@@ -46,6 +46,8 @@ const nextConfig = {
       exclude: ['error', 'warn'],
     } : false,
   },
+  loader: 'custom',
+  loaderFile: './lib/cloudinaryLoader.js',
   poweredByHeader: false,
   compress: true,
   optimizeFonts: true,

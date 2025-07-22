@@ -175,7 +175,7 @@ export default function RecipeCarousel() {
     }
   };
 
-  // Atualize o getOptimizedImageUrl para usar formatos modernos e dimensões apropriadas
+  // 1. Função otimizada para gerar URLs Cloudinary compatíveis com o Next.js
   const getOptimizedImageUrl = useCallback((url: string, width: number = 416) => {
     if (!url || url === "/images/default-recipe.jpg") return "/images/default-recipe.jpg";
 
@@ -191,11 +191,9 @@ export default function RecipeCarousel() {
         imageUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
       }
       
-      // Calcular altura proporcional (aspect ratio ~1.6)
-      const height = Math.round(width * 0.63);
-      
-      // Usar Cloudinary com formatos modernos, dimensões específicas e alta compressão
-      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto:eco,w_${width},h_${height},c_fill,dpr_auto/${encodeURIComponent(imageUrl)}`;
+      // Usar Cloudinary com parâmetros mínimos necessários
+      // Este formato é mais compatível com o Next.js Image component
+      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/w_${width},f_webp/${encodeURIComponent(imageUrl)}`;
     } catch (e) {
       console.error("Error processing image URL:", e);
       return "/images/default-recipe.jpg";
@@ -328,10 +326,7 @@ export default function RecipeCarousel() {
                               }
                               alt={`Foto da receita: ${recipe.title}`}
                               fill
-                              unoptimized
-                              className={`object-cover ${
-                                loading ? "opacity-30" : ""
-                              }`}
+                              className={`object-cover ${loading ? "opacity-30" : ""}`}
                               sizes={
                                 isMobile
                                   ? "352px"
@@ -342,7 +337,7 @@ export default function RecipeCarousel() {
                               loading={index < 2 ? "eager" : "lazy"}
                               placeholder="blur"
                               blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
-                              quality={65} // Adiciona controle de qualidade explícito
+                              quality={65}
                               onError={() => {
                                 console.log(`Image failed to load: ${recipe.title}. Trying direct URL...`);
                                 
