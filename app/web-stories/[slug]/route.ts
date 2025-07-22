@@ -543,7 +543,9 @@ export async function GET(
             "ad-attributes": {
               "type": "adsense",
               "data-ad-client": "ca-pub-7861501292446252",
-              "data-ad-slot": "7212109670"
+              "data-ad-slot": "7212109670",
+              "data-ad-format":"auto",
+              "data-full-width-responsive": "true"
             }
           }
         </script>
