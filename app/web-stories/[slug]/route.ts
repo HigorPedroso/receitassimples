@@ -280,7 +280,6 @@ export async function GET(
       publisher="${receita.author?.name || 'Receitas Simples'}"
       publisher-logo-src="${receita.author?.avatar || '/logo.png'}"
       poster-portrait-src="${receita.imageUrl}"
-      auto-advance-after="7s"
     >
       <!-- CAPA IMPACTANTE -->
       <amp-story-page id="cover" auto-advance-after="7s">
