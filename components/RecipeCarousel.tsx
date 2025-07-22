@@ -45,11 +45,11 @@ export default function RecipeCarousel() {
         });
         if (!response.ok) throw new Error("Failed to fetch recipes");
         const data = await response.json();
+        setLoading(false);
         const shuffledRecipes = [...data]
           .sort(() => Math.random() - 0.5)
           .slice(0, 6);
         setRecipes(shuffledRecipes);
-        setLoading(false);
       } catch (error) {
         console.error("Error fetching recipes:", error);
         setLoading(false);
@@ -211,18 +211,18 @@ export default function RecipeCarousel() {
                         ref={index === 0 ? firstSlideRef : null} // Referência ao primeiro slide
                       >
                         <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                          {/* <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
+                          <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
                             <Image
                               src="/images/logo.png"
                               alt="Receitas Simples Logo"
                               width={64}
                               height={64}
                               className="opacity-30"
-                              priority={index === 0} // Prioridade alta para primeira imagem
-                              fetchPriority="high" // Fetchpriority alta para primeira imagem
-                              loading="eager" // Carregamento imediato
+                              priority={index === 0}
+                              fetchPriority="high"
+                              loading="eager"
                             />
-                          </div> */}
+                          </div>
                           <div className="p-4">
                             <div className="h-6 bg-gray-200 rounded animate-pulse mb-4" />
                             <div className="flex justify-between mt-2">
