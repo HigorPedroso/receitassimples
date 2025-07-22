@@ -33,12 +33,20 @@ const categories = [
 
 export default function CategoriesSection() {
 	const [loading, setLoading] = useState(true);
+	const [isMobile, setIsMobile] = useState(false);
 
 	useEffect(() => {
-		// Reduzido o tempo de carregamento para melhorar a experiência
+		// Detectar se é dispositivo móvel
+		setIsMobile(window.innerWidth < 768);
+		const handleResize = () => setIsMobile(window.innerWidth < 768);
+		window.addEventListener('resize', handleResize);
+
+		// Reduzido o tempo de carregamento
 		setTimeout(() => {
 			setLoading(false);
 		}, 800);
+
+		return () => window.removeEventListener('resize', handleResize);
 	}, []);
 
 	return (
@@ -56,10 +64,7 @@ export default function CategoriesSection() {
 					</header>
 
 					<nav aria-label="Navegação de categorias">
-						<ul
-							className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 w-[95%] md:w-full mx-auto"
-							role="list"
-						>
+						<ul className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 w-[95%] md:w-full mx-auto">
 							{loading ? (
 								[...Array(4)].map((_, index) => (
 									<li
@@ -87,15 +92,21 @@ export default function CategoriesSection() {
 												<figure className="h-full">
 													<Image
 														src={category.image}
-														alt=""
+														alt={`Categoria ${category.name}`}
 														fill
-														sizes="(max-width: 768px) 95vw, (max-width: 1200px) 25vw, 300px"
-														quality={75}
+														sizes={
+															isMobile
+																? '(max-width: 480px) 360px, (max-width: 768px) 480px'
+																: '(max-width: 1024px) 240px, 300px'
+														}
+														quality={isMobile ? 65 : 75}
 														className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110"
 														loading="lazy"
-														aria-hidden="true"
+														placeholder="blur"
+														blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmZjQ4MDAzMCIvPjwvc3ZnPg=="
 													/>
 												</figure>
+
 												<div
 													className="absolute inset-0 flex flex-col items-center justify-center text-center px-2 md:px-4 transition-all duration-300"
 													style={{
