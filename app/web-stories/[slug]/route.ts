@@ -45,10 +45,10 @@ export async function GET(
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- AMP runtime script -->
+    <!-- AMP runtime script - DEVE SER O PRIMEIRO -->
     <script async src="https://cdn.ampproject.org/v0.js"></script>
 
-    <!-- AMP components -->
+    <!-- AMP components - NA ORDEM CORRETA -->
     <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
     <script async custom-element="amp-story-page-outlink" src="https://cdn.ampproject.org/v0/amp-story-page-outlink-0.1.js"></script>
     
