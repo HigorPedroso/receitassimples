@@ -350,8 +350,7 @@ export default function RecipeCarousel() {
                                       // Extrai a URL do Supabase do parâmetro de URL do Cloudinary
                                       const supabaseUrl = decodeURIComponent(currentSrc.split('/fetch/')[1].split(',')[1]);
                                       (imgElement as HTMLImageElement).src = supabaseUrl;
-                                    } catch (/* Removido o underscore */) { 
-                                      // Se falhar, use a imagem padrão
+                                    } catch (_: any) { 
                                       (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
                                     }
                                   } else {
