@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import RecipeCarousel from '@/components/RecipeCarousel';
 import SequentialLoader from '@/components/SequentialLoader';
 import CategoriesSection from '@/components/CategoriesSection';
+import GoogleAd from '@/components/GoogleAd';
 
 // Carregamento lazy para componentes não críticos
 const FeaturedRecipes = dynamic(() => import('@/components/FeaturedRecipes'), {
@@ -25,7 +26,7 @@ export default function Home() {
       <SequentialLoader>
         {/* Anúncios movidos para depois do conteúdo crítico */}
         <div className="mt-8">
-          <AdContainer slot="5507812628" style={{ margin: '10px 0' }} />
+          <GoogleAd slot="5507812628" style={{ margin: '10px 0' }} />
         </div>
 
         <CategoriesSection />
@@ -44,7 +45,7 @@ export default function Home() {
           </Link>
         </div>
         
-        <AdContainer slot="4749264723" style={{ margin: '10px 0' }} />
+        <GoogleAd slot="4749264723" style={{ margin: '10px 0' }} />
       </SequentialLoader>
     </>
   );
