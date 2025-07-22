@@ -199,21 +199,22 @@ export default function RecipeCarousel() {
     }
   };
 
-  // Função para pré-carregar próxima imagem - simplificada
-  const preloadNextImage = (index: number) => {
-    if (index >= recipes.length) return;
-    const url = getOptimizedImageUrl(recipes[index].imageUrl);
-    const img = typeof window !== "undefined" ? new window.Image() : null;
-    if (img) img.src = url;
-  };
-
   // Quando o índice muda, pré-carregar a próxima imagem
   useEffect(() => {
     if (!loading) {
       const nextIndex = (currentIndex + 1) % recipes.length;
+      
+      // Função movida para dentro do useEffect para evitar dependência externa
+      const preloadNextImage = (index: number) => {
+        if (index >= recipes.length) return;
+        const url = getOptimizedImageUrl(recipes[index].imageUrl);
+        const img = typeof window !== "undefined" ? new window.Image() : null;
+        if (img) img.src = url;
+      };
+      
       preloadNextImage(nextIndex);
     }
-  }, [currentIndex, loading, recipes.length]);
+  }, [currentIndex, loading, recipes, getOptimizedImageUrl]);
 
   return (
     <>
@@ -349,7 +350,7 @@ export default function RecipeCarousel() {
                                       // Extrai a URL do Supabase do parâmetro de URL do Cloudinary
                                       const supabaseUrl = decodeURIComponent(currentSrc.split('/fetch/')[1].split(',')[1]);
                                       (imgElement as HTMLImageElement).src = supabaseUrl;
-                                    } catch (e) {
+                                    } catch (_) { // Usando underscore para indicar parâmetro não utilizado
                                       // Se falhar, use a imagem padrão
                                       (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
                                     }
