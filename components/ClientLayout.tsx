@@ -1,41 +1,38 @@
 // components/ClientLayout.tsx
 'use client';
 
-import dynamic from 'next/dynamic';
+import React, { Suspense, lazy } from 'react';
 
-const Navigation = dynamic(() => import('@/components/Navigation'), {
-  ssr: false,
-  loading: () => <nav aria-label="Loading navigation" className="h-16 bg-white shadow-sm"></nav>
-});
+// Lazy load para componentes pesados
+const Navigation = lazy(() => import('@/components/Navigation'));
+const Footer = lazy(() => import('@/components/Footer'));
 
-const Footer = dynamic(() => import('@/components/Footer'), {
-  ssr: false,
-  loading: () => <footer className="h-24 bg-gray-100"></footer>
-});
-
-export default function ClientLayout({ children, isAdminRoute }: { 
+interface ClientLayoutProps {
   children: React.ReactNode;
   isAdminRoute: boolean;
-}) {
+}
+
+export default function ClientLayout({ children, isAdminRoute }: ClientLayoutProps) {
   return (
     <>
       {!isAdminRoute && (
         <header role="banner">
-          <Navigation />
+          <Suspense fallback={<div className="h-16 bg-white shadow-sm" />}>
+            <Navigation />
+          </Suspense>
         </header>
       )}
       
-      <main 
-        id="main-content"
-        role="main"
-        className={`flex-grow ${!isAdminRoute ? 'container max-w-6xl mx-auto px-4 py-8' : ''}`}
-      >
+      {/* Main content */}
+      <main id="main-content" role="main" className="flex-grow">
         {children}
       </main>
 
       {!isAdminRoute && (
         <footer role="contentinfo">
-          <Footer />
+          <Suspense fallback={<div className="h-24 bg-gray-100" />}>
+            <Footer />
+          </Suspense>
         </footer>
       )}
     </>
