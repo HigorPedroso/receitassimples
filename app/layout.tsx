@@ -58,6 +58,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
         
         {/* Preload da font crítica */}
         <link
@@ -66,6 +67,7 @@ export default async function RootLayout({
           as="style"
         />
         
+        {/* Google Analytics - mantém usando o Script do Next.js */}
         <Script
           strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
@@ -82,26 +84,28 @@ export default async function RootLayout({
             `
           }}
         />
-        <Script
-          id="adsbygoogle-init"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (adsbygoogle = window.adsbygoogle || []).push({});
-            `,
-          }}
-        />
-        <Script
-          id="google-adsense"
-          strategy="afterInteractive"
+        
+        {/* AdSense - usando HTML puro em vez do componente Script */}
+        <script
+          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"
-        />
+        ></script>
         
       </head>
       <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
         <ClientLayout isAdminRoute={isAdminRoute}>
           {children}
         </ClientLayout>
+
+        {/* Script de inicialização do AdSense */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            `
+          }}
+        ></script>
 
         {/* Skip to main content link for accessibility */}
         <a
