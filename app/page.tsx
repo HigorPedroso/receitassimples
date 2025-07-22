@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Suspense } from 'react';
 import FeaturedRecipes from '@/components/FeaturedRecipes';
 import RecipeCarousel from '@/components/RecipeCarousel';
 import AdContainer from '@/components/AdContainer';
