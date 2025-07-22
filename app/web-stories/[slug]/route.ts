@@ -118,6 +118,40 @@ export async function GET(
     })
     .join("");
 
+  // Criar a página de anúncio
+  const adPageHTML = `
+  <amp-story-page id="ad-page" auto-advance-after="10s">
+    <amp-story-grid-layer template="fill">
+      <div class="pagina-conteudo">
+        <div class="conteudo-header">
+          <h2 class="conteudo-titulo">Publicidade</h2>
+        </div>
+        
+        <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          <p style="font-size: 1.3em; text-align: center; margin-bottom: 20px;">
+            Continua após anúncio
+          </p>
+          
+          <div style="width: 90%; max-width: 300px; margin: 0 auto; background: white; border-radius: 16px; overflow: hidden;">
+            <amp-ad
+              width="300"
+              height="250"
+              type="adsense"
+              data-ad-client="ca-pub-7861501292446252"
+              data-ad-slot="7212109670"
+              layout="responsive"
+            >
+              <div fallback style="background: #f8f8f8; color: #888; padding: 20px; text-align: center;">
+                <p>Não foi possível carregar o anúncio</p>
+              </div>
+            </amp-ad>
+          </div>
+        </div>
+      </div>
+    </amp-story-grid-layer>
+  </amp-story-page>
+  `;
+
   // Montando o HTML final com as partes pré-processadas
   const html = `<!doctype html>
 <html amp lang="pt-BR">
@@ -133,6 +167,7 @@ export async function GET(
     <!-- AMP runtime script -->
     <script async src="https://cdn.ampproject.org/v0.js"></script>
     <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
+    <script async custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></script>
     
     <!-- Boilerplate AMP obrigatório -->
     <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
@@ -435,6 +470,9 @@ export async function GET(
 
       <!-- INGREDIENTES - Usando variável pré-processada -->
       ${ingredientesHTML}
+
+      <!-- PÁGINA DE ANÚNCIO -->
+      ${adPageHTML}
 
       <!-- MODO DE PREPARO - Usando variável pré-processada -->
       ${preparoHTML}
