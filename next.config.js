@@ -18,6 +18,14 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  async rewrites() {
+    return [
+      {
+        source: '/images/cloudinary/:path*',
+        destination: 'https://res.cloudinary.com/dxhpovyg1/:path*'
+      }
+    ]
+  },
   // webpack: (config, { dev, isServer }) => {
   //   // Produção apenas
   //   if (!dev && !isServer) {

@@ -175,9 +175,9 @@ export default function RecipeCarousel() {
     }
   };
 
-  // Otimizar URL da imagem usando Cloudinary como proxy
+  // Otimizar URL da imagem com sistema de fallback
   const getOptimizedImageUrl = (url: string, width: number = 416) => {
-    if (!url || url === "/images/default-recipe.jpg") return url;
+    if (!url || url === "/images/default-recipe.jpg") return "/images/default-recipe.jpg";
 
     try {
       // Obter a URL base do Supabase
@@ -191,8 +191,8 @@ export default function RecipeCarousel() {
         imageUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
       }
       
-      // Usar Cloudinary como proxy inteligente, aplicando otimizações
-      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto:good,w_${width},c_fill/${encodeURIComponent(imageUrl)}`;
+      // Usar Cloudinary como proxy inteligente com parâmetros otimizados
+      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto:good,w_${width},c_fill,e_sharpen,dpr_auto/${encodeURIComponent(imageUrl)}`;
     } catch (e) {
       console.error("Error processing image URL:", e);
       return "/images/default-recipe.jpg";
@@ -336,6 +336,29 @@ export default function RecipeCarousel() {
                               loading={index < 2 ? "eager" : "lazy"}
                               placeholder="blur"
                               blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
+                              onError={() => {
+                                console.log(`Image failed to load: ${recipe.title}. Trying direct URL...`);
+                                
+                                // Encontra a imagem atual
+                                const imgElement = document.querySelector(`img[alt="Foto da receita: ${recipe.title}"]`);
+                                if (imgElement) {
+                                  // Se a URL for do Cloudinary, tenta a URL direta do Supabase
+                                  const currentSrc = (imgElement as HTMLImageElement).src;
+                                  if (currentSrc.includes('cloudinary')) {
+                                    try {
+                                      // Extrai a URL do Supabase do parâmetro de URL do Cloudinary
+                                      const supabaseUrl = decodeURIComponent(currentSrc.split('/fetch/')[1].split(',')[1]);
+                                      (imgElement as HTMLImageElement).src = supabaseUrl;
+                                    } catch (e) {
+                                      // Se falhar, use a imagem padrão
+                                      (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
+                                    }
+                                  } else {
+                                    // Já está usando URL direta, voltar para o fallback padrão
+                                    (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
+                                  }
+                                }
+                              }}
                             />
                           </figure>
                           <div className="p-4 flex flex-col flex-grow">
