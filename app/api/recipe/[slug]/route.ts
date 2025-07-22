@@ -122,3 +122,52 @@ export async function PUT(
     );
   }
 }
+
+export async function DELETE(
+  request: Request,
+  context: { params: Promise<{ slug: string }> }
+) {
+  try {
+    const { slug } = await context.params;
+    
+    if (!slug) {
+      return NextResponse.json(
+        { error: 'Recipe slug is required' },
+        { status: 400 }
+      );
+    }
+    
+    // Verificar se a receita existe
+    const recipe = await prisma.recipe.findUnique({
+      where: { slug }
+    });
+    
+    if (!recipe) {
+      return NextResponse.json(
+        { error: 'Recipe not found' },
+        { status: 404 }
+      );
+    }
+    
+    // Deletar a receita
+    await prisma.recipe.delete({
+      where: { slug }
+    });
+    
+    return NextResponse.json({ 
+      message: 'Recipe deleted successfully',
+      deletedRecipe: { id: recipe.id, title: recipe.title, slug: recipe.slug }
+    });
+  } catch (error) {
+    console.error('Error deleting recipe:', error);
+    return NextResponse.json(
+      { 
+        error: 'Failed to delete recipe',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      },
+      { status: 500 }
+    );
+  } finally {
+    await prisma.$disconnect();
+  }
+}

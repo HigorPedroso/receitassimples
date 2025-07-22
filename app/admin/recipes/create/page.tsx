@@ -37,6 +37,9 @@ export default function CreateRecipe() {
     isAirfryer: false,
   });
 
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false); // Adicione este estado junto com os outros no topo do componente
+
   // Add authors fetch to useEffect
   useEffect(() => {
     const fetchData = async () => {
@@ -101,6 +104,9 @@ export default function CreateRecipe() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Ativa o estado de carregamento
+    setIsSubmitting(true);
 
     try {
       // Validate required fields
@@ -185,49 +191,54 @@ export default function CreateRecipe() {
       );
       // You might want to add some UI feedback here
       alert(error instanceof Error ? error.message : "Failed to create recipe");
+    } finally {
+      // Desativa o estado de carregamento quando terminar (mesmo em caso de erro)
+      setIsSubmitting(false);
     }
   };
 
   const handleGenerateFromAI = async () => {
-  try {
-    if (!formData.title.trim()) {
-      alert('Digite um título para gerar os dados com IA.');
-      return;
+    try {
+      if (!formData.title.trim()) {
+        alert("Digite um título para gerar os dados com IA.");
+        return;
+      }
+
+      setIsGenerating(true); // Ativa o estado de carregamento
+
+      const res = await fetch("/api/ai/generate-recipe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: formData.title }),
+      });
+
+      if (!res.ok) throw new Error("Erro ao gerar dados com IA.");
+
+      const data = await res.json();
+
+      setFormData((prev) => ({
+        ...prev,
+        title: data.title,
+        description: data.description || "",
+        cookingTime: data.cookingTime || 0,
+        preparationTime: data.preparationTime || 0,
+        servings: data.servings || 1,
+        calories: data.calories || 0,
+        proteins: data.proteins || 0,
+        carbohydrates: data.carbohydrates || 0,
+        tips: data.tips || "",
+        isAirfryer: data.isAirfryer || false,
+      }));
+
+      setIngredients(data.ingredients || [""]);
+      setSteps(data.steps || [""]);
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao gerar receita com IA");
+    } finally {
+      setIsGenerating(false); // Desativa o estado de carregamento quando terminar
     }
-
-    const res = await fetch('/api/ai/generate-recipe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: formData.title })
-    });
-
-    if (!res.ok) throw new Error('Erro ao gerar dados com IA.');
-
-    const data = await res.json();
-
-    setFormData(prev => ({
-      ...prev,
-      title: data.title,
-      description: data.description || '',
-      cookingTime: data.cookingTime || 0,
-      preparationTime: data.preparationTime || 0,
-      servings: data.servings || 1,
-      calories: data.calories || 0,
-      proteins: data.proteins || 0,
-      carbohydrates: data.carbohydrates || 0,
-      tips: data.tips || '',
-      isAirfryer: data.isAirfryer || false,
-    }));
-
-    setIngredients(data.ingredients || ['']);
-    setSteps(data.steps || ['']);
-
-  } catch (err) {
-    console.error(err);
-    alert('Erro ao gerar receita com IA');
-  }
-};
-
+  };
 
   // Single return statement with JSX
   return (
@@ -245,21 +256,54 @@ export default function CreateRecipe() {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Recipe Title
               </label>
-              <input
-                type="text"
-                name="title"
-                value={formData.title}
-                onChange={handleInputChange}
-                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
-                placeholder="Enter recipe title"
-              />
-              <button
-                type="button"
-                onClick={handleGenerateFromAI}
-                className="px-4 py-2 bg-[#ff4800] text-white rounded-lg hover:bg-[#ff4800]/90"
-              >
-                Gerar com IA
-              </button>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  name="title"
+                  value={formData.title}
+                  onChange={handleInputChange}
+                  className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800]"
+                  placeholder="Enter recipe title"
+                />
+                <button
+                  type="button"
+                  onClick={handleGenerateFromAI}
+                  disabled={isGenerating}
+                  className={`whitespace-nowrap px-4 py-2 ${
+                    isGenerating ? "bg-[#ff6830]" : "bg-[#ff4800]"
+                  } text-white rounded-lg hover:bg-[#ff4800]/90 relative min-w-[120px] transition-colors`}
+                >
+                  {isGenerating ? (
+                    <>
+                      <span className="opacity-0">Gerar com IA</span>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <svg
+                          className="animate-spin h-5 w-5 text-white"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          ></circle>
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                          ></path>
+                        </svg>
+                      </div>
+                    </>
+                  ) : (
+                    "Gerar com IA"
+                  )}
+                </button>
+              </div>
             </div>
 
             <div>
@@ -579,9 +623,40 @@ export default function CreateRecipe() {
             </Link>
             <button
               type="submit"
-              className="bg-[#ff4800] text-white px-6 py-2 rounded-lg hover:bg-[#ff4800]/90"
+              disabled={isSubmitting}
+              className={`${
+                isSubmitting ? "bg-[#ff6830]" : "bg-[#ff4800]"
+              } text-white px-6 py-2 rounded-lg hover:bg-[#ff4800]/90 relative min-w-[150px] transition-colors`}
             >
-              Publish Recipe
+              {isSubmitting ? (
+                <>
+                  <span className="opacity-0">Publish Recipe</span>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <svg
+                      className="animate-spin h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
+                    </svg>
+                  </div>
+                </>
+              ) : (
+                "Publish Recipe"
+              )}
             </button>
           </div>
         </form>

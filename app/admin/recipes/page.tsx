@@ -46,13 +46,13 @@ export default function RecipesManagement() {
     if (!recipeToDelete) return;
 
     try {
-      const response = await fetch(`/api/recipes/${recipeToDelete.id}`, {
+      const response = await fetch(`/api/recipe/${recipeToDelete.slug}`, {
         method: 'DELETE',
       });
 
       if (!response.ok) throw new Error('Failed to delete recipe');
 
-      setRecipes(recipes.filter(recipe => recipe.id !== recipeToDelete.id));
+      setRecipes(recipes.filter(recipe => recipe.slug !== recipeToDelete.slug));
       setShowDeleteModal(false);
       setRecipeToDelete(null);
     } catch (error) {
