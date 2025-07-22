@@ -17,17 +17,17 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
-  webpack: (config, { dev, isServer }) => {
-    // Produção apenas
-    if (!dev && !isServer) {
-      // Substitua o React por Preact em produção para reduzir tamanho
-      Object.assign(config.resolve.alias, {
-        'react': 'preact/compat',
-        'react-dom': 'preact/compat'
-      });
-    }
-    return config;
-  },
+  // webpack: (config, { dev, isServer }) => {
+  //   // Produção apenas
+  //   if (!dev && !isServer) {
+  //     // Substitua o React por Preact em produção para reduzir tamanho
+  //     Object.assign(config.resolve.alias, {
+  //       'react': 'preact/compat',
+  //       'react-dom': 'preact/compat'
+  //     });
+  //   }
+  //   return config;
+  // },
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['@mui/icons-material'],
