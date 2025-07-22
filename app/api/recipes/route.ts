@@ -90,6 +90,8 @@ export async function POST(request: Request) {
         proteins: Number(data.proteins),
         carbohydrates: Number(data.carbohydrates),
         categoryId: Number(data.categoryId),
+        tips: data.tips || '',
+        isAirfryer: data.isAirfryer,
         authorId: Number(data.authorId), // Use the selected authorId
         slug: String(data.title)
           .toLowerCase()
