@@ -41,10 +41,14 @@ export async function GET(
   <head>
     <meta charset="utf-8">
     <title>${receita.title.includes(':') ? receita.title.split(':')[0] : receita.title}</title>
-    <link rel="canonical" href="/web-stories/${slug}" />
+    <link rel="canonical" href="https://www.receitassimplesonline.com.br/web-stories/${slug}" />
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AMP runtime script -->
     <script async src="https://cdn.ampproject.org/v0.js"></script>
+
+    <!-- AMP components -->
     <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
     <script async custom-element="amp-story-page-outlink" src="https://cdn.ampproject.org/v0/amp-story-page-outlink-0.1.js"></script>
     
@@ -280,11 +284,6 @@ export async function GET(
     >
       <!-- CAPA IMPACTANTE -->
       <amp-story-page id="cover" auto-advance-after="7s">
-        <!-- Botão de fechar (close) que redireciona para a receita -->
-        <amp-story-page-outlink layout="nodisplay" theme="dark">
-          <a href="/receita/${slug}">Ver receita completa</a>
-        </amp-story-page-outlink>
-        
         <amp-story-grid-layer template="fill">
           <div class="capa">
             <div class="capa-titulo-area">
@@ -296,7 +295,7 @@ export async function GET(
               <amp-img class="capa-imagem"
                 src="${receita.imageUrl}"
                 width="720" 
-                height="900"  /* Altura reduzida para uma proporção melhor */
+                height="900"
                 layout="responsive"
                 animate-in="fade-in"
                 animate-in-duration="0.8s"
@@ -315,6 +314,11 @@ export async function GET(
             </div>
           </div>
         </amp-story-grid-layer>
+        
+        <!-- Botão de fechar (close) que redireciona para a receita - AGORA COMO ÚLTIMO ELEMENTO -->
+        <amp-story-page-outlink layout="nodisplay" theme="dark">
+          <a href="/receita/${slug}">Ver receita completa</a>
+        </amp-story-page-outlink>
       </amp-story-page>
 
       <!-- DESCRIÇÃO DA RECEITA -->
