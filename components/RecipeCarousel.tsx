@@ -254,11 +254,7 @@ export default function RecipeCarousel() {
                             <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
                               <figure className="relative h-48 md:h-56">
                                 <Image
-                                  src={
-                                    recipe.imageUrl
-                                      ? getCloudinaryImageUrl(recipe.imageUrl)
-                                      : "/images/default-recipe.jpg"
-                                  }
+                                  src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_800/${encodeURIComponent(`https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${recipe.imageUrl}`)}`}
                                   alt={`Foto da receita: ${recipe.title}`}
                                   fill
                                   className="object-cover"
