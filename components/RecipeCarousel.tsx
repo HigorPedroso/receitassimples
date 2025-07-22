@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import CategoriesSection from './CategoriesSection';
 import Script from 'next/script';
 import GoogleAd from './GoogleAd';
 
@@ -263,8 +262,6 @@ export default function RecipeCarousel() {
               ))}
             </div>
           </div>
-
-          <GoogleAd slot="5507812628" style={{ margin: '40px 0' }} />
 
         </section>
         </>
