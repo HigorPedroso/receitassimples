@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
@@ -175,8 +175,8 @@ export default function RecipeCarousel() {
     }
   };
 
-  // Otimizar URL da imagem com sistema de fallback
-  const getOptimizedImageUrl = (url: string, width: number = 416) => {
+  // Envolver getOptimizedImageUrl em useCallback para memoizá-la
+  const getOptimizedImageUrl = useCallback((url: string, width: number = 416) => {
     if (!url || url === "/images/default-recipe.jpg") return "/images/default-recipe.jpg";
 
     try {
@@ -197,7 +197,7 @@ export default function RecipeCarousel() {
       console.error("Error processing image URL:", e);
       return "/images/default-recipe.jpg";
     }
-  };
+  }, []); // Array de dependências vazio porque a função não depende de nenhum estado ou prop
 
   // Quando o índice muda, pré-carregar a próxima imagem
   useEffect(() => {
@@ -350,7 +350,7 @@ export default function RecipeCarousel() {
                                       // Extrai a URL do Supabase do parâmetro de URL do Cloudinary
                                       const supabaseUrl = decodeURIComponent(currentSrc.split('/fetch/')[1].split(',')[1]);
                                       (imgElement as HTMLImageElement).src = supabaseUrl;
-                                    } catch (_) { // Usando underscore para indicar parâmetro não utilizado
+                                    } catch (/* Removido o underscore */) { 
                                       // Se falhar, use a imagem padrão
                                       (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
                                     }
