@@ -35,15 +35,16 @@ export default function CategoriesSection() {
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
+		// Reduzido o tempo de carregamento para melhorar a experiência
 		setTimeout(() => {
 			setLoading(false);
-		}, 1500);
+		}, 800);
 	}, []);
 
 	return (
 		<section
 			aria-label="Categorias de Receitas"
-			className="w-[99vw] relative overflow-hidden -ml-[49.5vw] left-[50%] right-[50%] mr-[-49.5vw] mt-10"
+			className="w-[99vw] relative overflow-hidden -ml-[49.5vw] left-[50%] right-[50%] mr-[-49.5vw] mt-0"
 		>
 			<div className="absolute inset-0 bg-[#ff4800] md:w-[90vw]" />
 			<div className="relative bg-[#ff4800] py-8 md:py-12">
@@ -88,7 +89,10 @@ export default function CategoriesSection() {
 														src={category.image}
 														alt=""
 														fill
+														sizes="(max-width: 768px) 95vw, (max-width: 1200px) 25vw, 300px"
+														quality={75}
 														className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110"
+														loading="lazy"
 														aria-hidden="true"
 													/>
 												</figure>
