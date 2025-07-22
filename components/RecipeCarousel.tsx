@@ -343,19 +343,37 @@ export default function RecipeCarousel() {
                                 // Encontra a imagem atual
                                 const imgElement = document.querySelector(`img[alt="Foto da receita: ${recipe.title}"]`);
                                 if (imgElement) {
+                                  // Verificar se já tentamos recuperar esta imagem para evitar loops
+                                  if ((imgElement as HTMLImageElement).dataset.retryAttempted === "true") {
+                                    console.log("Já tentamos recuperar esta imagem. Usando imagem padrão definitiva.");
+                                    return;
+                                  }
+                                  
+                                  // Marcar que já tentamos recuperar esta imagem
+                                  (imgElement as HTMLImageElement).dataset.retryAttempted = "true";
+                                  
                                   // Se a URL for do Cloudinary, tenta a URL direta do Supabase
                                   const currentSrc = (imgElement as HTMLImageElement).src;
                                   if (currentSrc.includes('cloudinary')) {
                                     try {
-                                      // Extrai a URL do Supabase do parâmetro de URL do Cloudinary
-                                      const supabaseUrl = decodeURIComponent(currentSrc.split('/fetch/')[1].split(',')[1]);
-                                      (imgElement as HTMLImageElement).src = supabaseUrl;
-                                    } catch (e) { 
-                                      console.log(`Error extracting Supabase URL: ${e}`);
+                                      // Gerar URL direta do Supabase - abordagem simplificada e mais robusta
+                                      let directUrl;
+                                      if (recipe.imageUrl.includes('https://')) {
+                                        // Se já é uma URL completa
+                                        directUrl = recipe.imageUrl;
+                                      } else {
+                                        // Se é apenas o nome do arquivo
+                                        directUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${recipe.imageUrl}`;
+                                      }
+                                      
+                                      console.log(`Tentando URL direta: ${directUrl}`);
+                                      (imgElement as HTMLImageElement).src = directUrl;
+                                    } catch (e) {
+                                      console.error(`Erro ao gerar URL direta: ${e}`);
                                       (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
                                     }
                                   } else {
-                                    // Já está usando URL direta, voltar para o fallback padrão
+                                    // Já está usando URL direta ou já tentou, usar fallback final
                                     (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
                                   }
                                 }
