@@ -472,9 +472,6 @@ export async function GET(
       <!-- INGREDIENTES - Usando variável pré-processada -->
       ${ingredientesHTML}
 
-      <!-- PÁGINA DE ANÚNCIO -->
-      ${adPageHTML}
-
       <!-- MODO DE PREPARO - Usando variável pré-processada -->
       ${preparoHTML}
       
