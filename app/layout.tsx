@@ -1,15 +1,23 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import dynamic from 'next/dynamic'
 import { headers } from 'next/headers'
 import './globals.css'
 import Script from 'next/script'
-import ClientLayout from '@/components/ClientLayout'
+
+const Navigation = dynamic(() => import('@/components/Navigation'), {
+  ssr: true,
+  loading: () => <nav aria-label="Loading navigation" className="h-16 bg-white shadow-sm"></nav>
+})
 
 const inter = Inter({ 
   subsets: ['latin'],
   display: 'swap',
-  preload: true,
-  weight: ['400', '500', '600', '700']
+  preload: true 
+})
+
+const Footer = dynamic(() => import('@/components/Footer'), {
+  ssr: true
 })
 
 export const metadata: Metadata = {
@@ -53,47 +61,51 @@ export default async function RootLayout({
     <html lang="pt-br">
       <head>
         <meta name="google-adsense-account" content="ca-pub-7861501292446252" />
-        
-        {/* Mova os scripts não-críticos para o final ou use estratégias mais agressivas */}
         <Script
-          strategy="afterInteractive" // Mude de lazyOnload para afterInteractive
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
         />
-        
         <Script
           id="google-analytics"
-          strategy="afterInteractive" // Mude de lazyOnload para afterInteractive
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', {
-                send_page_view: false  // Adia o pageview para depois do carregamento
-              });
-              // Atraso para enviar o pageview após o carregamento
-              window.addEventListener('load', function() {
-                setTimeout(() => {
-                  gtag('event', 'page_view');
-                }, 1000);
-              });
+              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
             `
           }}
         />
-        
-        {/* Adie o carregamento do AdSense para depois do carregamento principal */}
-        <Script
+         <Script
           id="google-adsense"
-          strategy="lazyOnload" // Mude para lazyOnload
+          strategy="afterInteractive"
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"
         />
+        
       </head>
       <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
-        <ClientLayout isAdminRoute={isAdminRoute}>
+        {!isAdminRoute && (
+          <header role="banner">
+            <Navigation />
+          </header>
+        )}
+        
+        <main 
+          id="main-content"
+          role="main"
+          className={`flex-grow ${!isAdminRoute ? 'container max-w-6xl mx-auto px-4 py-8' : ''}`}
+        >
           {children}
-        </ClientLayout>
+        </main>
+
+        {!isAdminRoute && (
+          <footer role="contentinfo">
+            <Footer />
+          </footer>
+        )}
 
         {/* Skip to main content link for accessibility */}
         <a
