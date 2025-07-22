@@ -1,23 +1,15 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import dynamic from 'next/dynamic'
 import { headers } from 'next/headers'
 import './globals.css'
 import Script from 'next/script'
-
-const Navigation = dynamic(() => import('@/components/Navigation'), {
-  ssr: true,
-  loading: () => <nav aria-label="Loading navigation" className="h-16 bg-white shadow-sm"></nav>
-})
+import ClientLayout from '@/components/ClientLayout'
 
 const inter = Inter({ 
   subsets: ['latin'],
   display: 'swap',
-  preload: true 
-})
-
-const Footer = dynamic(() => import('@/components/Footer'), {
-  ssr: true
+  preload: true,
+  weight: ['400', '500', '600', '700']
 })
 
 export const metadata: Metadata = {
@@ -87,25 +79,9 @@ export default async function RootLayout({
         
       </head>
       <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
-        {!isAdminRoute && (
-          <header role="banner">
-            <Navigation />
-          </header>
-        )}
-        
-        <main 
-          id="main-content"
-          role="main"
-          className={`flex-grow ${!isAdminRoute ? 'container max-w-6xl mx-auto px-4 py-8' : ''}`}
-        >
+        <ClientLayout isAdminRoute={isAdminRoute}>
           {children}
-        </main>
-
-        {!isAdminRoute && (
-          <footer role="contentinfo">
-            <Footer />
-          </footer>
-        )}
+        </ClientLayout>
 
         {/* Skip to main content link for accessibility */}
         <a
