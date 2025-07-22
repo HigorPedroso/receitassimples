@@ -276,7 +276,7 @@ export async function GET(
       
       .capa-logo {
         position: absolute;
-        bottom: 45px;
+        bottom: 55px;
         right: 24px;
         background: #fff;
         padding: 8px 12px;
