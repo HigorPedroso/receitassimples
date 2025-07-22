@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Script from 'next/script';
@@ -8,7 +8,7 @@ import Script from 'next/script';
 interface Recipe {
   id: number;
   title: string;
-  slug: string;  // Add slug to interface
+  slug: string;
   imageUrl: string;
   preparationTime: number;
   cookingTime: number;
@@ -22,6 +22,9 @@ export default function RecipeCarousel() {
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
+  
+  // Referência para o primeiro slide visível
+  const firstSlideRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     setIsMobile(window.innerWidth < 768);
@@ -32,11 +35,14 @@ export default function RecipeCarousel() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Buscar receitas
+  // Buscar receitas com alta prioridade
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
-        const response = await fetch('/api/recipes');
+        // Adicionar prioridade alta à solicitação da API
+        const response = await fetch('/api/recipes', {
+          priority: 'high',
+        });
         if (!response.ok) throw new Error('Failed to fetch recipes');
         const data = await response.json();
         const shuffledRecipes = [...data]
@@ -44,8 +50,6 @@ export default function RecipeCarousel() {
           .slice(0, 6);
         setRecipes(shuffledRecipes);
         setLoading(false);
-        
-        // Notifica que o carrossel foi carregado
       } catch (error) {
         console.error('Error fetching recipes:', error);
         setLoading(false);
@@ -53,6 +57,12 @@ export default function RecipeCarousel() {
     };
 
     fetchRecipes();
+    
+    // Pré-carregar a primeira imagem (placeholder) para melhorar LCP
+    const img = document.createElement('img');
+    img.src = '/images/default-recipe.jpg';
+    (img as any).fetchPriority = 'high';
+    
   }, []);
 
   const slidesPerView = 3;
@@ -104,6 +114,7 @@ export default function RecipeCarousel() {
       <Script
         id="recipe-carousel-schema"
         type="application/ld+json"
+        strategy="afterInteractive" // Mudança importante para não bloquear o LCP
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -160,8 +171,14 @@ export default function RecipeCarousel() {
                   role="list"
                 >
                   {loading ? (
+                    // Estado de carregamento com primeira imagem otimizada para LCP
                     [...Array(6)].map((_, index) => (
-                      <li key={index} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4" aria-hidden="true">
+                      <li 
+                        key={index} 
+                        className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4" 
+                        aria-hidden="true"
+                        ref={index === 0 ? firstSlideRef : null} // Referência ao primeiro slide
+                      >
                         <div className="bg-white rounded-lg shadow-md overflow-hidden">
                           <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
                             <Image
@@ -170,6 +187,9 @@ export default function RecipeCarousel() {
                               width={64}
                               height={64}
                               className="opacity-30"
+                              priority={index === 0} // Prioridade alta para primeira imagem
+                              fetchPriority="high" // Fetchpriority alta para primeira imagem
+                              loading="eager" // Carregamento imediato
                             />
                           </div>
                           <div className="p-4">
@@ -181,15 +201,20 @@ export default function RecipeCarousel() {
                           </div>
                         </div>
                       </li>
-                  ))
+                    ))
                   ) : (
-                    recipes.map((recipe) => (
-                      <li key={recipe.id} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4">
+                    recipes.map((recipe, index) => (
+                      <li 
+                        key={recipe.id} 
+                        className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4"
+                        ref={index === 0 ? firstSlideRef : null} // Referência ao primeiro slide
+                      >
                         <article className="h-full">
                           <Link 
                             href={`/receita/${recipe.slug}`}
                             className="block h-full"
                             aria-label={`Ver receita de ${recipe.title}`}
+                            prefetch={index < 3} // Pré-carregar links das primeiras receitas
                           >
                             <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
                               <figure className="relative h-48 md:h-56">
@@ -202,9 +227,10 @@ export default function RecipeCarousel() {
                                     ? "(max-width: 768px) 95vw" 
                                     : "(max-width: 768px) 95vw, (max-width: 1200px) 33vw, 400px"
                                   }
-                                  priority={recipes.indexOf(recipe) === 0} // Apenas a primeira imagem com prioridade alta
-                                  loading={recipes.indexOf(recipe) < 3 ? 'eager' : 'lazy'}
-                                  quality={recipes.indexOf(recipe) < 3 ? 85 : 65}
+                                  priority={index === 0} // Prioridade alta APENAS para primeira imagem
+                                  fetchPriority={index === 0 ? "high" : "auto"} // Fetchpriority alta para LCP
+                                  loading={index < 2 ? 'eager' : 'lazy'} // Carregamento imediato apenas para as primeiras imagens
+                                  quality={index < 3 ? 85 : 65}
                                 />
                               </figure>
                               <div className="p-4 flex flex-col flex-grow">
@@ -226,7 +252,7 @@ export default function RecipeCarousel() {
                           </Link>
                         </article>
                       </li>
-                  ))
+                    ))
                   )}
                 </ul>
               </div>
