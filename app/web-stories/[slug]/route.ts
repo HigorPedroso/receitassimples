@@ -47,6 +47,11 @@ export async function GET(
     <script async src="https://cdn.ampproject.org/v0.js"></script>
     <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
     <script async custom-element="amp-story-page-outlink" src="https://cdn.ampproject.org/v0/amp-story-page-outlink-0.1.js"></script>
+    
+    <!-- Boilerplate AMP obrigatório -->
+    <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
+    <noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
+    
     <style amp-custom>
       body { 
         font-family: 'Montserrat', Arial, sans-serif;
@@ -273,13 +278,13 @@ export async function GET(
       poster-portrait-src="${receita.imageUrl}"
       auto-advance-after="7s"
     >
-      <!-- Botão de fechar (close) que redireciona para a receita -->
-      <amp-story-page-outlink layout="nodisplay" theme="dark">
-        <a href="/receita/${slug}">Ver receita completa</a>
-      </amp-story-page-outlink>
-
       <!-- CAPA IMPACTANTE -->
       <amp-story-page id="cover" auto-advance-after="7s">
+        <!-- Botão de fechar (close) que redireciona para a receita -->
+        <amp-story-page-outlink layout="nodisplay" theme="dark">
+          <a href="/receita/${slug}">Ver receita completa</a>
+        </amp-story-page-outlink>
+        
         <amp-story-grid-layer template="fill">
           <div class="capa">
             <div class="capa-titulo-area">
