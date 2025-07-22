@@ -10,8 +10,12 @@ async function fetchReceita(slug: string) {
   });
 }
 
-export async function GET(request: Request, { params }: { params: { slug: string } }) {
-  const receita = await fetchReceita(params.slug);
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ slug: string }> }
+) {
+  const { slug } = await context.params;
+  const receita = await fetchReceita(slug);
 
   if (!receita) {
     return new NextResponse('Receita não encontrada', { status: 404 });
@@ -37,7 +41,7 @@ export async function GET(request: Request, { params }: { params: { slug: string
   <head>
     <meta charset="utf-8">
     <title>${receita.title.includes(':') ? receita.title.split(':')[0] : receita.title}</title>
-    <link rel="canonical" href="/web-stories/${params.slug}" />
+    <link rel="canonical" href="/web-stories/${slug}" />
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script async src="https://cdn.ampproject.org/v0.js"></script>
@@ -271,7 +275,7 @@ export async function GET(request: Request, { params }: { params: { slug: string
     >
       <!-- Botão de fechar (close) que redireciona para a receita -->
       <amp-story-page-outlink layout="nodisplay" theme="dark">
-        <a href="/receita/${params.slug}">Ver receita completa</a>
+        <a href="/receita/${slug}">Ver receita completa</a>
       </amp-story-page-outlink>
 
       <!-- CAPA IMPACTANTE -->
@@ -410,7 +414,7 @@ export async function GET(request: Request, { params }: { params: { slug: string
                 </amp-img>
               </div>
               
-              <a href="/receita/${params.slug}" style="text-decoration: none;">
+              <a href="/receita/${slug}" style="text-decoration: none;">
                 <div class="cta-button" animate-in="fade-in" animate-in-delay="0.6s" style="background: white; color: #ff6a00; font-weight: 700; font-size: 1.4em; padding: 15px 25px; border-radius: 40px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); margin: 0 auto; max-width: 80%; text-transform: uppercase;">
                   Clique aqui e confira!
                 </div>
