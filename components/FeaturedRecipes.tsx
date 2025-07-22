@@ -118,7 +118,7 @@ export default function FeaturedRecipes() {
                 </article>
               ))
             ) : (
-              recipes.map((recipe) => (
+              recipes.map((recipe, index) => (
                 <article key={recipe.id} className="h-full">
                   <Link 
                     href={`/receita/${recipe.slug}`}
@@ -132,6 +132,9 @@ export default function FeaturedRecipes() {
                           alt={`Foto da receita: ${recipe.title}`}
                           fill
                           className="object-cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          loading={index === 0 ? 'eager' : 'lazy'} // Apenas a primeira com carregamento eager
+                          quality={index === 0 ? 85 : 70} // Qualidade reduzida para itens não prioritários
                         />
                       </figure>
                       <div className="p-4 flex flex-col h-[calc(100%-12rem)] md:h-[calc(100%-16rem)]">

@@ -203,17 +203,9 @@ export default function RecipeCarousel() {
                                     ? "(max-width: 768px) 95vw" 
                                     : "(max-width: 768px) 95vw, (max-width: 1200px) 33vw, 400px"
                                   }
-                                  priority={isMobile ? recipes.indexOf(recipe) === currentIndex : recipes.indexOf(recipe) < 3}
-                                  quality={isMobile 
-                                    ? recipes.indexOf(recipe) === currentIndex ? 85 : 60
-                                    : recipes.indexOf(recipe) < 3 ? 85 : 75
-                                  }
-                                  loading={isMobile 
-                                    ? recipes.indexOf(recipe) === currentIndex ? 'eager' : 'lazy'
-                                    : recipes.indexOf(recipe) < 3 ? 'eager' : 'lazy'
-                                  }
-                                  placeholder="blur"
-                                  blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQdHx4eHRoaHSQtJSEkLzYvLy0vLi44QjQ4OEQ4LjE1REpFTlZWXV5gYGBkZjhMaWxf/9j/4AALCAAIAAoBAREA/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAA/AAB//9k="
+                                  priority={recipes.indexOf(recipe) === 0} // Apenas a primeira imagem com prioridade alta
+                                  loading={recipes.indexOf(recipe) < 3 ? 'eager' : 'lazy'}
+                                  quality={recipes.indexOf(recipe) < 3 ? 85 : 65}
                                 />
                               </figure>
                               <div className="p-4 flex flex-col flex-grow">
