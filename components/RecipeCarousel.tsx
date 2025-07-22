@@ -84,15 +84,8 @@ export default function RecipeCarousel() {
 
     const fetchRecipes = async () => {
       try {
-        // Usar AbortController para limitar o tempo da solicitação
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3000);
-
-        const response = await fetch("/api/recipes", {
-          signal: controller.signal,
-        });
-
-        clearTimeout(timeoutId);
+        // Simplificado: sem AbortController
+        const response = await fetch("/api/recipes");
 
         if (!response.ok) throw new Error("Failed to fetch recipes");
         const data = await response.json();
@@ -114,7 +107,20 @@ export default function RecipeCarousel() {
       }
     };
 
+    // Definir um timeout para mostrar os dados mockados se a requisição demorar muito
+    const fallbackTimer = setTimeout(() => {
+      // Se ainda estiver carregando após 3 segundos, usar dados mockados
+      if (loading) {
+        console.log("Request taking too long, using mock data instead");
+        setRecipes(mockRecipes);
+        setLoading(false);
+      }
+    }, 3000);
+
     fetchRecipes();
+
+    // Limpar o timer quando o componente for desmontado
+    return () => clearTimeout(fallbackTimer);
 
     // Pré-renderizar a imagem padrão
     const link = document.createElement("link");
@@ -122,7 +128,7 @@ export default function RecipeCarousel() {
     link.as = "image";
     link.href = "/images/default-recipe.jpg";
     document.head.appendChild(link);
-  }, []);
+  }, [loading]);
 
   // Lógica do carrossel e funcionalidades
   const slidesPerView = 3;
@@ -404,7 +410,7 @@ export default function RecipeCarousel() {
           </nav>
 
           <div
-            className="flex justify-center space-x-2 mt-4 md:hidden"
+            className="flex justify-center space-x-2 mt-4"
             role="tablist"
             aria-label="Indicadores do carrossel"
           >

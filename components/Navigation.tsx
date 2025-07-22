@@ -132,38 +132,41 @@ export default function Navigation() {
               </div>
               
               <div className={`absolute left-1/2 transform -translate-x-1/2 ${isSearchExpanded ? 'hidden md:block' : ''}`}>
-                {/* Logo responsivo com versão específica para mobile */}
-                <picture>
-                  {/* Versão WebP para melhor compressão em navegadores modernos */}
-                  <source
-                    media="(max-width: 767px)"
-                    type="image/webp"
-                    srcSet="/images/logo.webp"
-                  />
-                  {/* Versão PNG fallback para mobile */}
-                  <source
-                    media="(max-width: 767px)"
-                    srcSet="/images/logo.png"
-                  />
-                  {/* Versão WebP para desktop */}
-                  <source
-                    media="(min-width: 768px)"
-                    type="image/webp"
-                    srcSet="/images/logo.webp"
-                  />
-                  {/* Next.js Image component para carregar a versão adequada */}
-                  <Image
-                    src="/images/logo.png"
-                    alt="Receitas Simples"
-                    width={220}
-                    height={55}
-                    className="h-14 md:h-36 w-auto object-contain"
-                    priority
-                    quality={90}
-                    sizes="(max-width: 768px) 220px, 700px"
-                    style={{ backgroundColor: 'transparent' }}
-                  />
-                </picture>
+                {/* Envolvendo o logo em um Link para a página inicial */}
+                <Link href="/" aria-label="Ir para a página inicial">
+                  {/* Logo responsivo com versão específica para mobile */}
+                  <picture>
+                    {/* Versão WebP para melhor compressão em navegadores modernos */}
+                    <source
+                      media="(max-width: 767px)"
+                      type="image/webp"
+                      srcSet="/images/logo.webp"
+                    />
+                    {/* Versão PNG fallback para mobile */}
+                    <source
+                      media="(max-width: 767px)"
+                      srcSet="/images/logo.png"
+                    />
+                    {/* Versão WebP para desktop */}
+                    <source
+                      media="(min-width: 768px)"
+                      type="image/webp"
+                      srcSet="/images/logo.webp"
+                    />
+                    {/* Next.js Image component para carregar a versão adequada */}
+                    <Image
+                      src="/images/logo.png"
+                      alt="Receitas Simples"
+                      width={220}
+                      height={55}
+                      className="h-14 md:h-36 w-auto object-contain cursor-pointer"
+                      priority
+                      quality={90}
+                      sizes="(max-width: 768px) 220px, 700px"
+                      style={{ backgroundColor: 'transparent' }}
+                    />
+                  </picture>
+                </Link>
               </div>
   
               <div className="flex items-center space-x-4">
