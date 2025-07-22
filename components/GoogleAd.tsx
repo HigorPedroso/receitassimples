@@ -70,13 +70,6 @@ export default function GoogleAd({
         data-full-width-responsive={responsive ? "true" : "false"}
         data-adtest="on"
       />
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            (adsbygoogle = window.adsbygoogle || []).push({});
-          `,
-        }}
-      />
     </div>
   );
 }
