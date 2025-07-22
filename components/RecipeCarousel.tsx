@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
+import { useRouter } from "next/navigation";
 
 interface Recipe {
   id: number;
@@ -15,17 +16,48 @@ interface Recipe {
   difficulty: string;
 }
 
+// Dados mockados para carregamento instantâneo
+const mockRecipes: Recipe[] = [
+  {
+    id: 1,
+    title: "Carregando receitas...",
+    slug: "#",
+    imageUrl: "/images/default-recipe.jpg",
+    preparationTime: 0,
+    cookingTime: 0,
+    difficulty: "easy",
+  },
+  {
+    id: 2,
+    title: "Carregando receitas...",
+    slug: "#",
+    imageUrl: "/images/default-recipe.jpg",
+    preparationTime: 0,
+    cookingTime: 0,
+    difficulty: "easy",
+  },
+  {
+    id: 3,
+    title: "Carregando receitas...",
+    slug: "#",
+    imageUrl: "/images/default-recipe.jpg",
+    preparationTime: 0,
+    cookingTime: 0,
+    difficulty: "easy",
+  },
+];
+
 export default function RecipeCarousel() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [recipes, setRecipes] = useState<Recipe[]>(mockRecipes); // Inicializar com dados mockados
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
-
-  // Referência para o primeiro slide visível
+  const router = useRouter();
   const firstSlideRef = useRef<HTMLLIElement>(null);
 
+  // Detector de tamanho de tela
   useEffect(() => {
     setIsMobile(window.innerWidth < 768);
     const handleResize = () => {
@@ -35,21 +67,49 @@ export default function RecipeCarousel() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Buscar receitas com alta prioridade
+  // Buscar receitas com implementação de cache
   useEffect(() => {
+    // Verificar se temos dados em cache
+    const cachedRecipes = sessionStorage.getItem("carousel-recipes");
+    const cachedTimestamp = sessionStorage.getItem("carousel-timestamp");
+
+    // Se temos dados em cache e são recentes (menos de 5 minutos)
+    if (
+      cachedRecipes &&
+      cachedTimestamp &&
+      Date.now() - parseInt(cachedTimestamp) < 5 * 60 * 1000
+    ) {
+      setRecipes(JSON.parse(cachedRecipes));
+      setLoading(false);
+      return;
+    }
+
     const fetchRecipes = async () => {
       try {
-        // Adicionar prioridade alta à solicitação da API
+        // Usar AbortController para limitar o tempo da solicitação
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+
         const response = await fetch("/api/recipes", {
-          priority: "high",
+          signal: controller.signal,
         });
+
+        clearTimeout(timeoutId);
+
         if (!response.ok) throw new Error("Failed to fetch recipes");
         const data = await response.json();
-        setLoading(false);
+
+        // Processar os dados fora da atualização de estado
         const shuffledRecipes = [...data]
           .sort(() => Math.random() - 0.5)
           .slice(0, 6);
+
+        // Cache dos resultados
+        sessionStorage.setItem("carousel-recipes", JSON.stringify(shuffledRecipes));
+        sessionStorage.setItem("carousel-timestamp", Date.now().toString());
+
         setRecipes(shuffledRecipes);
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching recipes:", error);
         setLoading(false);
@@ -58,25 +118,15 @@ export default function RecipeCarousel() {
 
     fetchRecipes();
 
-    // Pré-carregar a primeira imagem
-    const img = document.createElement("img");
-    img.src = "/images/default-recipe.jpg";
-
-    // Definição correta do fetchPriority sem criar uma interface personalizada
-    if ("fetchPriority" in HTMLImageElement.prototype || true) {
-      // TypeScript não reconhece fetchPriority no tipo padrão, então usamos uma assertiva de tipo
-      (
-        img as HTMLImageElement & { fetchPriority: "high" | "low" | "auto" }
-      ).fetchPriority = "high";
-    }
-
-    // Adicionar a imagem ao DOM temporariamente para garantir o carregamento
-    document.head.appendChild(img);
-    img.onload = () => {
-      document.head.removeChild(img);
-    };
+    // Pré-renderizar a imagem padrão
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = "/images/default-recipe.jpg";
+    document.head.appendChild(link);
   }, []);
 
+  // Lógica do carrossel e funcionalidades
   const slidesPerView = 3;
 
   const nextSlide = () => {
@@ -99,6 +149,7 @@ export default function RecipeCarousel() {
     });
   };
 
+  // Utilitários
   const translateDifficulty = (difficulty: string) => {
     const translations: { [key: string]: string } = {
       easy: "Fácil",
@@ -108,6 +159,7 @@ export default function RecipeCarousel() {
     return translations[difficulty.toLowerCase()] || difficulty;
   };
 
+  // Manipuladores de toque
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
   };
@@ -124,6 +176,41 @@ export default function RecipeCarousel() {
       prevSlide();
     }
   };
+
+  // Otimizar URL da imagem - versão simplificada usando apenas Supabase
+  const getOptimizedImageUrl = (url: string) => {
+    if (!url || url === "/images/default-recipe.jpg") return url;
+
+    try {
+      // Verificar se a URL já contém o caminho do Supabase
+      if (url.includes('https://faiefzhkyqeeqjdomeje.supabase.co')) {
+        // URL já é completa, usar diretamente
+        return url;
+      }
+      
+      // Caso contrário, construir a URL completa do Supabase
+      return `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
+    } catch (e) {
+      console.error("Error processing image URL:", e);
+      return "/images/default-recipe.jpg";
+    }
+  };
+
+  // Função para pré-carregar próxima imagem - simplificada
+  const preloadNextImage = (index: number) => {
+    if (index >= recipes.length) return;
+    const url = getOptimizedImageUrl(recipes[index].imageUrl);
+    const img = typeof window !== "undefined" ? new window.Image() : null;
+    if (img) img.src = url;
+  };
+
+  // Quando o índice muda, pré-carregar a próxima imagem
+  useEffect(() => {
+    if (!loading) {
+      const nextIndex = (currentIndex + 1) % recipes.length;
+      preloadNextImage(nextIndex);
+    }
+  }, [currentIndex, loading, recipes.length]);
 
   return (
     <>
@@ -201,100 +288,80 @@ export default function RecipeCarousel() {
                 }}
                 role="list"
               >
-                {loading
-                  ? // Estado de carregamento com primeira imagem otimizada para LCP
-                    [...Array(3)].map((_, index) => (
-                      <li
-                        key={index}
-                        className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4"
-                        aria-hidden="true"
-                        ref={index === 0 ? firstSlideRef : null} // Referência ao primeiro slide
+                {recipes.map((recipe, index) => (
+                  <li
+                    key={recipe.id}
+                    className={`w-full md:w-1/3 flex-shrink-0 px-2 md:px-4 ${
+                      loading ? "animate-pulse" : ""
+                    }`}
+                    ref={index === 0 ? firstSlideRef : null}
+                  >
+                    <article className="h-full">
+                      <Link
+                        href={loading ? "#" : `/receita/${recipe.slug}`}
+                        className="block h-full"
+                        aria-label={`Ver receita de ${recipe.title}`}
+                        onClick={(e) => {
+                          if (loading) {
+                            e.preventDefault();
+                          }
+                        }}
+                        prefetch={!loading && index < 3}
                       >
-                        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                          <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
+                        <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
+                          <figure className="relative h-48 md:h-56">
                             <Image
-                              src="/images/logo.png"
-                              alt="Receitas Simples Logo"
-                              width={64}
-                              height={64}
-                              className="opacity-30"
+                              src={
+                                loading
+                                  ? "/images/default-recipe.jpg"
+                                  : getOptimizedImageUrl(
+                                      recipe.imageUrl
+                                    )
+                              }
+                              alt={`Foto da receita: ${recipe.title}`}
+                              fill
+                              className={`object-cover ${
+                                loading ? "opacity-30" : ""
+                              }`}
+                              sizes={
+                                isMobile
+                                  ? "352px"
+                                  : "(max-width: 768px) 352px, (max-width: 1200px) 384px, 416px"
+                              }
                               priority={index === 0}
-                              fetchPriority="high"
-                              loading="eager"
+                              fetchPriority={index === 0 ? "high" : "auto"}
+                              loading={index < 2 ? "eager" : "lazy"}
+                              placeholder="blur"
+                              blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
                             />
-                          </div>
-                          <div className="p-4">
-                            <div className="h-6 bg-gray-200 rounded animate-pulse mb-4" />
-                            <div className="flex justify-between mt-2">
-                              <div className="h-4 w-16 bg-gray-200 rounded animate-pulse" />
-                              <div className="h-4 w-16 bg-gray-200 rounded animate-pulse" />
-                            </div>
+                          </figure>
+                          <div className="p-4 flex flex-col flex-grow">
+                            <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">
+                              {recipe.title}
+                            </h3>
+                            {(!loading || recipe.preparationTime > 0) && (
+                              <dl className="flex justify-between mt-2 text-sm text-gray-600">
+                                <div>
+                                  <dt className="sr-only">Tempo de preparo</dt>
+                                  <dd>
+                                    {recipe.preparationTime + recipe.cookingTime}{" "}
+                                    min
+                                  </dd>
+                                </div>
+                                <div>
+                                  <dt className="sr-only">
+                                    Nível de dificuldade
+                                  </dt>
+                                  <dd>{translateDifficulty(recipe.difficulty)}</dd>
+                                </div>
+                              </dl>
+                            )}
                           </div>
                         </div>
-                      </li>
-                    ))
-                  : recipes.map((recipe, index) => (
-                      <li
-                        key={recipe.id}
-                        className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4"
-                        ref={index === 0 ? firstSlideRef : null} // Referência ao primeiro slide
-                      >
-                        <article className="h-full">
-                          <Link
-                            href={`/receita/${recipe.slug}`}
-                            className="block h-full"
-                            aria-label={`Ver receita de ${recipe.title}`}
-                            prefetch={index < 3} // Pré-carregar links das primeiras receitas
-                          >
-                            <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
-                              <figure className="relative h-48 md:h-56">
-                                <Image
-                                  src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_800/${encodeURIComponent(`https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${recipe.imageUrl}`)}`}
-                                  alt={`Foto da receita: ${recipe.title}`}
-                                  fill
-                                  className="object-cover"
-                                  sizes={
-                                    isMobile
-                                      ? "352px"
-                                      : "(max-width: 768px) 352px, (max-width: 1200px) 384px, 416px"
-                                  }
-                                  priority={index === 0 ? true : undefined}
-                                  fetchPriority={index === 0 ? "high" : "auto"}
-                                  loading={index < 2 ? "eager" : "lazy"}
-                                  placeholder="blur"
-                                  blurDataURL="data:image/svg+xml;base64,PHN2ZyB..."
-                                />
-                              </figure>
-                              <div className="p-4 flex flex-col flex-grow">
-                                <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">
-                                  {recipe.title}
-                                </h3>
-                                <dl className="flex justify-between mt-2 text-sm text-gray-600">
-                                  <div>
-                                    <dt className="sr-only">
-                                      Tempo de preparo
-                                    </dt>
-                                    <dd>
-                                      {recipe.preparationTime +
-                                        recipe.cookingTime}{" "}
-                                      min
-                                    </dd>
-                                  </div>
-                                  <div>
-                                    <dt className="sr-only">
-                                      Nível de dificuldade
-                                    </dt>
-                                    <dd>
-                                      {translateDifficulty(recipe.difficulty)}
-                                    </dd>
-                                  </div>
-                                </dl>
-                              </div>
-                            </div>
-                          </Link>
-                        </article>
-                      </li>
-                    ))}
+                      </Link>
+                    </article>
+                  </li>
+                ))}
               </ul>
             </div>
 

@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    domains: ['res.cloudinary.com', 'faiefzhkyqeeqjdomeje.supabase.co'],
     remotePatterns: [
       {
         protocol: 'https',
