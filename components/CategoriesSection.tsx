@@ -88,17 +88,13 @@ export default function CategoriesSection() {
 											className="relative group block"
 											aria-label={`Ver receitas da categoria ${category.name}: ${category.description}`}
 										>
-											<article className="relative h-32 md:h-48 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+											<article className="relative w-[352px] h-32 md:h-48 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105">
 												<figure className="h-full">
 													<Image
 														src={category.image}
 														alt={`Categoria ${category.name}`}
 														fill
-														sizes={
-  isMobile
-    ? '(max-width: 480px) 100vw, (max-width: 768px) 480px'
-    : '(max-width: 1024px) 300px, 240px'
-}
+														sizes="(max-width: 480px) 100vw, 352px"
 														quality={isMobile ? 50 : 60}
 														className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110"
 														loading="lazy"
