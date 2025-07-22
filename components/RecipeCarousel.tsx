@@ -175,19 +175,24 @@ export default function RecipeCarousel() {
     }
   };
 
-  // Otimizar URL da imagem - versão simplificada usando apenas Supabase
-  const getOptimizedImageUrl = (url: string) => {
+  // Otimizar URL da imagem usando Cloudinary como proxy
+  const getOptimizedImageUrl = (url: string, width: number = 416) => {
     if (!url || url === "/images/default-recipe.jpg") return url;
 
     try {
+      // Obter a URL base do Supabase
+      let imageUrl;
+      
       // Verificar se a URL já contém o caminho do Supabase
       if (url.includes('https://faiefzhkyqeeqjdomeje.supabase.co')) {
-        // URL já é completa, usar diretamente
-        return url;
+        imageUrl = url;
+      } else {
+        // Caso contrário, construir a URL completa do Supabase
+        imageUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
       }
       
-      // Caso contrário, construir a URL completa do Supabase
-      return `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
+      // Usar Cloudinary como proxy inteligente, aplicando otimizações
+      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto:good,w_${width},c_fill/${encodeURIComponent(imageUrl)}`;
     } catch (e) {
       console.error("Error processing image URL:", e);
       return "/images/default-recipe.jpg";
