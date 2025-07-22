@@ -18,26 +18,44 @@ export default function GoogleAd({
   testMode = false,
 }: GoogleAdProps) {
   const adRef = useRef<HTMLDivElement>(null);
+  const isInitialized = useRef(false);
+  const uniqueId = useRef(`ad-${slot}-${Math.random().toString(36).substring(2, 9)}`);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    // Verifica se já foi inicializado para prevenir duplicações
+    if (isInitialized.current) return;
+
+    // Função para inicializar o anúncio apenas uma vez
+    const initAd = () => {
       if (
         adRef.current &&
-        adRef.current.offsetWidth > 0 &&
+        adRef.current.querySelector('.adsbygoogle') && 
         typeof window !== "undefined" &&
-        (window.adsbygoogle = window.adsbygoogle || [])
+        window.adsbygoogle
       ) {
         try {
+          console.log(`Initializing ad slot: ${slot} with ID: ${uniqueId.current}`);
           (window.adsbygoogle = window.adsbygoogle || []).push({});
-          clearInterval(interval);
+          isInitialized.current = true;
         } catch (e) {
           console.error("Adsense Error", e);
         }
       }
-    }, 300);
+    };
 
-    return () => clearInterval(interval);
-  }, []);
+    // Tenta inicializar uma vez imediatamente
+    if (document.readyState === 'complete') {
+      initAd();
+    } else {
+      // Ou aguarda o carregamento completo da página
+      window.addEventListener('load', initAd);
+    }
+
+    // Limpa o evento quando o componente é desmontado
+    return () => {
+      window.removeEventListener('load', initAd);
+    };
+  }, [slot]);
 
   // Se estiver em modo de teste, renderize apenas um placeholder
   if (testMode) {
@@ -50,6 +68,7 @@ export default function GoogleAd({
           padding: "20px",
           textAlign: "center",
           color: "#888",
+          minHeight: "250px",
         }}
       >
         <p>Anúncio (Modo de Teste - Não contabilizado)</p>
@@ -60,10 +79,10 @@ export default function GoogleAd({
 
   // Em produção, renderize o script do Google Adsense
   return (
-    <div style={style}>
+    <div ref={adRef} style={{...style, minHeight: "250px"}} id={uniqueId.current}>
       <ins
         className="adsbygoogle"
-        style={{ display: "block" }}
+        style={{ display: "block", height: "100%", width: "100%" }}
         data-ad-client="ca-pub-7861501292446252"
         data-ad-slot={slot}
         data-ad-format={format}
@@ -72,4 +91,11 @@ export default function GoogleAd({
       />
     </div>
   );
+}
+
+// Adicione isso no arquivo ou crie um arquivo de declarações global
+declare global {
+  interface Window {
+    adsbygoogle: any[];
+  }
 }
