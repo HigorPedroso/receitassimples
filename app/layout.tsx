@@ -84,8 +84,7 @@ export default async function RootLayout({
         />
         <Script
           id="google-adsense"
-          strategy="lazyOnload"
-          async
+          strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"
         />
