@@ -93,9 +93,13 @@ export default function GoogleAd({
   );
 }
 
-// Adicione isso no arquivo ou crie um arquivo de declarações global
+// Tipagem específica para adsbygoogle para evitar uso de 'any'
+interface AdSenseAPI {
+  push(params: Record<string, unknown>): number;
+}
+
 declare global {
   interface Window {
-    adsbygoogle: any[];
+    adsbygoogle: AdSenseAPI[];
   }
 }
