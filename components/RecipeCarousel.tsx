@@ -175,7 +175,7 @@ export default function RecipeCarousel() {
     }
   };
 
-  // Envolver getOptimizedImageUrl em useCallback para memoizá-la
+  // Atualize o getOptimizedImageUrl para usar formatos modernos e dimensões apropriadas
   const getOptimizedImageUrl = useCallback((url: string, width: number = 416) => {
     if (!url || url === "/images/default-recipe.jpg") return "/images/default-recipe.jpg";
 
@@ -191,8 +191,11 @@ export default function RecipeCarousel() {
         imageUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
       }
       
-      // Usar Cloudinary como proxy inteligente com parâmetros otimizados
-      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto:good,w_${width},c_fill,e_sharpen,dpr_auto/${encodeURIComponent(imageUrl)}`;
+      // Calcular altura proporcional (aspect ratio ~1.6)
+      const height = Math.round(width * 0.63);
+      
+      // Usar Cloudinary com formatos modernos, dimensões específicas e alta compressão
+      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto:eco,w_${width},h_${height},c_fill,dpr_auto/${encodeURIComponent(imageUrl)}`;
     } catch (e) {
       console.error("Error processing image URL:", e);
       return "/images/default-recipe.jpg";
@@ -319,11 +322,11 @@ export default function RecipeCarousel() {
                                 loading
                                   ? "/images/default-recipe.jpg"
                                   : getOptimizedImageUrl(
-                                      recipe.imageUrl
+                                      recipe.imageUrl,
+                                      isMobile ? 352 : 416
                                     )
                               }
                               alt={`Foto da receita: ${recipe.title}`}
-                              unoptimized
                               fill
                               className={`object-cover ${
                                 loading ? "opacity-30" : ""
@@ -338,6 +341,7 @@ export default function RecipeCarousel() {
                               loading={index < 2 ? "eager" : "lazy"}
                               placeholder="blur"
                               blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
+                              quality={65} // Adiciona controle de qualidade explícito
                               onError={() => {
                                 console.log(`Image failed to load: ${recipe.title}. Trying direct URL...`);
                                 
