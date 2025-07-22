@@ -258,13 +258,13 @@ export default function RecipeCarousel() {
                                   className="object-cover"
                                   sizes={
                                     isMobile
-                                      ? "95vw"
-                                      : "(max-width: 768px) 95vw, (max-width: 1200px) 50vw, 33vw"
+                                      ? "352px" // Tamanho exato para mobile
+                                      : "(max-width: 768px) 352px, (max-width: 1200px) 384px, 416px" // Tamanhos específicos por breakpoint
                                   }
-                                  priority={index === 0} // Prioridade alta APENAS para primeira imagem
-                                  fetchPriority={index === 0 ? "high" : "auto"} // Fetchpriority alta para LCP
-                                  loading={index < 2 ? "eager" : "lazy"} // Carregamento imediato apenas para primeiras imagens
-                                  quality={index < 3 ? 50 : 50}
+                                  priority={index === 0 ? true : undefined} // Apenas o primeiro com prioridade
+                                  fetchPriority={index === 0 ? "high" : "auto"}
+                                  loading={index < 2 ? "eager" : "lazy"}
+                                  quality={65} // Qualidade levemente aumentada para melhor aparência
                                   placeholder="blur"
                                   blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
                                 />
