@@ -175,25 +175,19 @@ export default function RecipeCarousel() {
     }
   };
 
-  // 1. Função otimizada para gerar URLs Cloudinary compatíveis com o Next.js
-  const getOptimizedImageUrl = useCallback((url: string, width: number = 416) => {
+  // Função simplificada para obter URLs do Supabase diretamente
+  const getImageUrl = useCallback((url: string) => {
     if (!url || url === "/images/default-recipe.jpg") return "/images/default-recipe.jpg";
 
     try {
-      // Obter a URL base do Supabase
-      let imageUrl;
-      
       // Verificar se a URL já contém o caminho do Supabase
       if (url.includes('https://faiefzhkyqeeqjdomeje.supabase.co')) {
-        imageUrl = url;
-      } else {
-        // Caso contrário, construir a URL completa do Supabase
-        imageUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
+        // URL já é completa, usar diretamente
+        return url;
       }
       
-      // Usar Cloudinary com parâmetros mínimos necessários
-      // Este formato é mais compatível com o Next.js Image component
-      return `https://res.cloudinary.com/dxhpovyg1/image/fetch/w_${width},f_webp/${encodeURIComponent(imageUrl)}`;
+      // Caso contrário, construir a URL completa do Supabase
+      return `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${url}`;
     } catch (e) {
       console.error("Error processing image URL:", e);
       return "/images/default-recipe.jpg";
@@ -208,14 +202,14 @@ export default function RecipeCarousel() {
       // Função movida para dentro do useEffect para evitar dependência externa
       const preloadNextImage = (index: number) => {
         if (index >= recipes.length) return;
-        const url = getOptimizedImageUrl(recipes[index].imageUrl);
+        const url = getImageUrl(recipes[index].imageUrl);
         const img = typeof window !== "undefined" ? new window.Image() : null;
         if (img) img.src = url;
       };
       
       preloadNextImage(nextIndex);
     }
-  }, [currentIndex, loading, recipes, getOptimizedImageUrl]);
+  }, [currentIndex, loading, recipes, getImageUrl]);
 
   return (
     <>
@@ -319,13 +313,11 @@ export default function RecipeCarousel() {
                               src={
                                 loading
                                   ? "/images/default-recipe.jpg"
-                                  : getOptimizedImageUrl(
-                                      recipe.imageUrl,
-                                      isMobile ? 352 : 416
-                                    )
+                                  : getImageUrl(recipe.imageUrl)
                               }
                               alt={`Foto da receita: ${recipe.title}`}
                               fill
+                              unoptimized // Mantemos isso para garantir que as imagens carreguem
                               className={`object-cover ${loading ? "opacity-30" : ""}`}
                               sizes={
                                 isMobile
@@ -339,7 +331,7 @@ export default function RecipeCarousel() {
                               blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
                               quality={65}
                               onError={() => {
-                                console.log(`Image failed to load: ${recipe.title}. Trying direct URL...`);
+                                console.log(`Image failed to load: ${recipe.title}. Using default image.`);
                                 
                                 // Encontra a imagem atual
                                 const imgElement = document.querySelector(`img[alt="Foto da receita: ${recipe.title}"]`);
@@ -353,30 +345,8 @@ export default function RecipeCarousel() {
                                   // Marcar que já tentamos recuperar esta imagem
                                   (imgElement as HTMLImageElement).dataset.retryAttempted = "true";
                                   
-                                  // Se a URL for do Cloudinary, tenta a URL direta do Supabase
-                                  const currentSrc = (imgElement as HTMLImageElement).src;
-                                  if (currentSrc.includes('cloudinary')) {
-                                    try {
-                                      // Gerar URL direta do Supabase - abordagem simplificada e mais robusta
-                                      let directUrl;
-                                      if (recipe.imageUrl.includes('https://')) {
-                                        // Se já é uma URL completa
-                                        directUrl = recipe.imageUrl;
-                                      } else {
-                                        // Se é apenas o nome do arquivo
-                                        directUrl = `https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images/${recipe.imageUrl}`;
-                                      }
-                                      
-                                      console.log(`Tentando URL direta: ${directUrl}`);
-                                      (imgElement as HTMLImageElement).src = directUrl;
-                                    } catch (e) {
-                                      console.error(`Erro ao gerar URL direta: ${e}`);
-                                      (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
-                                    }
-                                  } else {
-                                    // Já está usando URL direta ou já tentou, usar fallback final
-                                    (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
-                                  }
+                                  // Usar imagem padrão diretamente
+                                  (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
                                 }
                               }}
                             />
