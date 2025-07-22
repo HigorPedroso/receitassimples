@@ -95,11 +95,11 @@ export default function CategoriesSection() {
 														alt={`Categoria ${category.name}`}
 														fill
 														sizes={
-															isMobile
-																? '(max-width: 480px) 360px, (max-width: 768px) 480px'
-																: '(max-width: 1024px) 240px, 300px'
-														}
-														quality={isMobile ? 65 : 75}
+  isMobile
+    ? '(max-width: 480px) 100vw, (max-width: 768px) 480px'
+    : '(max-width: 1024px) 300px, 240px'
+}
+														quality={isMobile ? 50 : 60}
 														className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110"
 														loading="lazy"
 														placeholder="blur"
