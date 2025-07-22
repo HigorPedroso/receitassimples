@@ -230,7 +230,7 @@ export default function RecipeCarousel() {
                             <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
                               <figure className="relative h-48 md:h-56">
                                 <Image
-                                  src={recipe.imageUrl || '/images/default-recipe.png'}
+                                  src={recipe.imageUrl || '/images/default-recipe.jpg'}
                                   alt={`Foto da receita: ${recipe.title}`}
                                   fill
                                   className="object-cover"
