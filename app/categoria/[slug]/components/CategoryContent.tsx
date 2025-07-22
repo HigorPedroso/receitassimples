@@ -88,8 +88,7 @@ export default function CategoryContent({ params }: { params: { slug: string } }
       <div className="hidden md:flex justify-center my-6">
         <GoogleAd 
           slot="9073337321" 
-          style={{ display: 'inline-block', width: '728px', height: '90px' }} 
-          testMode={true}
+          style={{ display: 'inline-block', width: '728px', height: '90px' }}
         />
       </div>
       
@@ -222,7 +221,6 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                     <GoogleAd 
                       slot="9003170668" 
                       style={{ display: 'inline-block', width: '250px', height: '250px' }} 
-                      testMode={true}
                     />
                   </div>
                   
@@ -230,7 +228,6 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                   <div className="hidden md:block">
                     <GoogleAd 
                       slot="3333925485" 
-                      testMode={true}
                     />
                   </div>
                 </div>

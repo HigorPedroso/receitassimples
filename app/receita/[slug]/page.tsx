@@ -1,105 +1,120 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { Suspense } from 'react';
-import Loading from './loading';
-import { Recipe } from '@/types/recipe';
-import { notFound } from 'next/navigation';
-import RecipeRating from '@/components/RecipeRating';
-import type { Metadata } from 'next';
-import ShareButton from '@/components/ShareButton';
-import GoogleAd from '@/components/GoogleAd';
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import Loading from "./loading";
+import { Recipe } from "@/types/recipe";
+import { notFound } from "next/navigation";
+import RecipeRating from "@/components/RecipeRating";
+import type { Metadata } from "next";
+import ShareButton from "@/components/ShareButton";
+import GoogleAd from "@/components/GoogleAd";
 
 async function getRecipe(slug: string) {
   try {
-    const baseUrl = process.env.NODE_ENV === 'production'
-      ? 'https://www.receitassimplesonline.com.br'
-      : 'http://localhost:3000';
-    
+    const baseUrl =
+      process.env.NODE_ENV === "production"
+        ? "https://www.receitassimplesonline.com.br"
+        : "http://localhost:3000";
+
     const encodedSlug = encodeURIComponent(slug);
     const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
       next: { revalidate: 3600 }, // Cache for 1 hour
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
-    
+
     if (!response.ok) return null;
     return response.json();
   } catch (error) {
-    console.error('Error fetching recipe:', error);
+    console.error("Error fetching recipe:", error);
     return null;
   }
 }
 
 async function recordView(slug: string) {
   try {
-    const baseUrl = process.env.NODE_ENV === 'production'
-      ? 'https://www.receitassimplesonline.com.br'
-      : 'http://localhost:3000';
-    
+    const baseUrl =
+      process.env.NODE_ENV === "production"
+        ? "https://www.receitassimplesonline.com.br"
+        : "http://localhost:3000";
+
     await fetch(`${baseUrl}/api/recipe/${slug}/view`, {
-      method: 'POST',
-      cache: 'no-store',
+      method: "POST",
+      cache: "no-store",
     });
   } catch (error) {
-    console.error('Error recording view:', error);
+    console.error("Error recording view:", error);
   }
 }
 
 async function getRecipeRating(slug: string) {
   try {
-    const baseUrl = process.env.NODE_ENV === 'production'
-      ? 'https://www.receitassimplesonline.com.br'
-      : 'http://localhost:3000';
-    
+    const baseUrl =
+      process.env.NODE_ENV === "production"
+        ? "https://www.receitassimplesonline.com.br"
+        : "http://localhost:3000";
+
     const response = await fetch(`${baseUrl}/api/recipe/${slug}/rating`, {
-      cache: 'no-store'
+      cache: "no-store",
     });
-    
+
     if (!response.ok) return null;
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error('Error fetching recipe rating:', error);
+    console.error("Error fetching recipe rating:", error);
     return null;
   }
 }
 
 // Add generateMetadata function before the RecipePage component
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const recipe = await getRecipe(slug);
-  
+
   if (!recipe) {
     return {
-      title: 'Receita não encontrada - Receitas Simples',
-      description: 'A receita que você procura não foi encontrada.',
+      title: "Receita não encontrada - Receitas Simples",
+      description: "A receita que você procura não foi encontrada.",
     };
   }
 
   const fullTitle = `${recipe.title} - Receita Fácil | Receitas Simples`;
   const description =
-  `Aprenda a fazer ${recipe.title.split(':')[0]} de forma simples e prática! ` +
-  `Receita ${recipe.difficulty === 'easy' ? 'fácil' : recipe.difficulty === 'medium' ? 'média' : 'elaborada'} ` +
-  `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
+    `Aprenda a fazer ${
+      recipe.title.split(":")[0]
+    } de forma simples e prática! ` +
+    `Receita ${
+      recipe.difficulty === "easy"
+        ? "fácil"
+        : recipe.difficulty === "medium"
+        ? "média"
+        : "elaborada"
+    } ` +
+    `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
 
   return {
     title: fullTitle,
     description,
     keywords: [
       recipe.title.toLowerCase(),
-      'receita',
-      'culinária brasileira',
+      "receita",
+      "culinária brasileira",
       recipe.category?.name,
-      'receitas simples',
-      'como fazer',
-      'passo a passo',
-      recipe.ingredients.slice(0, 3).join(', ').toLowerCase(),
+      "receitas simples",
+      "como fazer",
+      "passo a passo",
+      recipe.ingredients.slice(0, 3).join(", ").toLowerCase(),
     ].filter(Boolean),
     openGraph: {
       title: fullTitle,
       description,
-      type: 'article',
+      type: "article",
       publishedTime: recipe.createdAt,
       modifiedTime: recipe.updatedAt,
       authors: [recipe.author?.name],
@@ -113,7 +128,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: fullTitle,
       description,
       images: [recipe.imageUrl],
@@ -121,10 +136,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function RecipePage({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
+export default async function RecipePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
   const recipe = await getRecipe(slug);
@@ -138,7 +153,10 @@ export default async function RecipePage({
 
   return (
     <Suspense fallback={<Loading />}>
-      <article className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4" itemType="https://schema.org/Recipe">
+      <article
+        className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4"
+        itemType="https://schema.org/Recipe"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -146,64 +164,81 @@ export default async function RecipePage({
               "@context": "https://schema.org",
               "@type": "Recipe",
               "@id": `https://www.receitassimplesonline.com.br/receita/${recipe.slug}`,
-              "mainEntityOfPage": {
+              mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": `https://www.receitassimplesonline.com.br/receita/${recipe.slug}`
+                "@id": `https://www.receitassimplesonline.com.br/receita/${recipe.slug}`,
               },
-              "name": recipe.title,
-              "image": [recipe.imageUrl],
-              "description": recipe.description,
-              "datePublished": recipe.createdAt,
-              "dateModified": recipe.updatedAt,
-              "keywords": [
+              name: recipe.title,
+              image: [recipe.imageUrl],
+              description: recipe.description,
+              datePublished: recipe.createdAt,
+              dateModified: recipe.updatedAt,
+              keywords: [
                 "receita",
                 "culinária brasileira",
                 recipe.category?.name,
                 "receitas simples",
-                recipe.title.toLowerCase()
+                recipe.title.toLowerCase(),
               ].filter(Boolean),
-              "author": {
+              author: {
                 "@type": "Person",
-                "name": recipe.author?.name
+                name: recipe.author?.name,
               },
-              "prepTime": `PT${recipe.preparationTime}M`,
-              "totalTime": `PT${recipe.preparationTime + recipe.cookingTime}M`,
-              "recipeCuisine": "Brasileira",
-              "recipeYield": `${recipe.servings} porções`,
-              "recipeIngredient": recipe.ingredients,
-              "recipeInstructions": recipe.steps.map((step: string, index: number) => ({
-                "@type": "HowToStep",
-                "name": `Passo ${index + 1}`,
-                "position": index + 1,
-                "text": step,
-                "image": recipe.imageUrl,
-                "url": `${process.env.NODE_ENV === 'production' ? 'https://www.receitassimplesonline.com.br' : 'http://localhost:3000'}/receita/${recipe.slug}#step-${index + 1}`
-              })),
-              "recipeCategory": recipe.category?.name,
-              "aggregateRating": ratingData && ratingData.total > 0 && ratingData.average >= 1 && ratingData.average <= 5 ? {
-                "@type": "AggregateRating",
-                "ratingValue": Math.min(Math.max(ratingData.average, 1), 5).toFixed(1),
-                "ratingCount": ratingData.total,
-                "bestRating": "5",
-                "worstRating": "1"
-              } : undefined,
-              "nutrition": recipe.nutrition ? {
-                "@type": "NutritionInformation",
-                "calories": `${recipe.nutrition.calories} calories`,
-                "fatContent": `${recipe.nutrition.fat} g`,
-                "proteinContent": `${recipe.nutrition.protein} g`,
-                "carbohydrateContent": `${recipe.nutrition.carbohydrates} g`,
-                "servingSize": `${recipe.servings} porção`
-              } : { undefined,
-                "calories": "350 calories",
-                "fatContent": "12 g",
-                "proteinContent": "8 g",
-                "carbohydrateContent": "45 g",
-                "servingSize": "1 porção"
-              }
+              prepTime: `PT${recipe.preparationTime}M`,
+              totalTime: `PT${recipe.preparationTime + recipe.cookingTime}M`,
+              recipeCuisine: "Brasileira",
+              recipeYield: `${recipe.servings} porções`,
+              recipeIngredient: recipe.ingredients,
+              recipeInstructions: recipe.steps.map(
+                (step: string, index: number) => ({
+                  "@type": "HowToStep",
+                  name: `Passo ${index + 1}`,
+                  position: index + 1,
+                  text: step,
+                  image: recipe.imageUrl,
+                  url: `${
+                    process.env.NODE_ENV === "production"
+                      ? "https://www.receitassimplesonline.com.br"
+                      : "http://localhost:3000"
+                  }/receita/${recipe.slug}#step-${index + 1}`,
+                })
+              ),
+              recipeCategory: recipe.category?.name,
+              aggregateRating:
+                ratingData &&
+                ratingData.total > 0 &&
+                ratingData.average >= 1 &&
+                ratingData.average <= 5
+                  ? {
+                      "@type": "AggregateRating",
+                      ratingValue: Math.min(
+                        Math.max(ratingData.average, 1),
+                        5
+                      ).toFixed(1),
+                      ratingCount: ratingData.total,
+                      bestRating: "5",
+                      worstRating: "1",
+                    }
+                  : undefined,
+              nutrition: recipe.nutrition
+                ? {
+                    "@type": "NutritionInformation",
+                    calories: `${recipe.nutrition.calories} calories`,
+                    fatContent: `${recipe.nutrition.fat} g`,
+                    proteinContent: `${recipe.nutrition.protein} g`,
+                    carbohydrateContent: `${recipe.nutrition.carbohydrates} g`,
+                    servingSize: `${recipe.servings} porção`,
+                  }
+                : {
+                    undefined,
+                    calories: "350 calories",
+                    fatContent: "12 g",
+                    proteinContent: "8 g",
+                    carbohydrateContent: "45 g",
+                    servingSize: "1 porção",
+                  },
             }),
           }}
-
         />
         <figure className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
           <Image
@@ -221,9 +256,11 @@ export default async function RecipePage({
 
         <header className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
           <div className="max-w-2xl">
-            <h1 className="text-xl md:text-4xl font-bold mb-2 md:mb-4">{recipe.title}</h1>
+            <h1 className="text-xl md:text-4xl font-bold mb-2 md:mb-4">
+              {recipe.title}
+            </h1>
             <p className="text-sm md:text-base text-gray-600 whitespace-pre-line">
-              {recipe.description?.split('<br>').join('\n')}
+              {recipe.description?.split("<br>").join("\n")}
             </p>
           </div>
           <aside className="flex flex-col md:block gap-3 md:gap-0">
@@ -241,10 +278,14 @@ export default async function RecipePage({
                     />
                   )}
                 </div>
-                <div className='w-30'>
-                  <p className="text-sm md:text-base font-semibold">{recipe.author?.name}</p>
+                <div className="w-30">
+                  <p className="text-sm md:text-base font-semibold">
+                    {recipe.author?.name}
+                  </p>
                   <p className="text-sm md:text-sm text-gray-600">
-                    {recipe.author?.role === 'author' ? 'Autor' : recipe.author?.role || 'Chef'}
+                    {recipe.author?.role === "author"
+                      ? "Autor"
+                      : recipe.author?.role || "Chef"}
                   </p>
                 </div>
               </div>
@@ -252,45 +293,58 @@ export default async function RecipePage({
             {/* Mobile */}
             <div className="flex items-center text-center justify-between">
               <p className="text-sm text-gray-500 md:text-right">
-                {new Date(recipe.createdAt).toLocaleDateString('pt-BR', {
-                  day: '2-digit',
-                  month: 'long',
-                  year: 'numeric'
+                {new Date(recipe.createdAt).toLocaleDateString("pt-BR", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
                 })}
               </p>
 
-              <ShareButton 
-                title={recipe.title} 
+              <ShareButton
+                title={recipe.title}
                 description={recipe.description}
                 className="block md:hidden mt-[-5]"
               />
             </div>
-            <ShareButton 
-                title={recipe.title} 
-                description={recipe.description}
-                className="hidden md:block"
-              />
+            <ShareButton
+              title={recipe.title}
+              description={recipe.description}
+              className="hidden md:block"
+            />
           </aside>
         </header>
 
-        <GoogleAd slot="4365851849" style={{ margin: '10px 0' }} testMode={true}/>
+        <GoogleAd
+          slot="4365851849"
+          style={{ margin: "10px 0" }}
+        />
 
-        <section className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 " aria-label="Informações da receita">
+        <section
+          className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 "
+          aria-label="Informações da receita"
+        >
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Preparo</p>
-            <p className="text-lg md:text-xl font-semibold">{recipe.preparationTime}min</p>
+            <p className="text-lg md:text-xl font-semibold">
+              {recipe.preparationTime}min
+            </p>
           </div>
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Porções</p>
-            <p className="text-lg md:text-xl font-semibold">{recipe.servings}</p>
+            <p className="text-lg md:text-xl font-semibold">
+              {recipe.servings}
+            </p>
           </div>
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
             <p className="text-sm md:text-base text-gray-600">Dificuldade</p>
             <p className="text-lg md:text-xl font-semibold">
-              {recipe.difficulty === 'easy' ? 'Fácil' :
-               recipe.difficulty === 'medium' ? 'Médio' :
-               recipe.difficulty === 'hard' ? 'Difícil' : 
-               'Não especificado'}
+              {recipe.difficulty === "easy"
+                ? "Fácil"
+                : recipe.difficulty === "medium"
+                ? "Médio"
+                : recipe.difficulty === "hard"
+                ? "Difícil"
+                : "Não especificado"}
             </p>
           </div>
         </section>
@@ -298,8 +352,18 @@ export default async function RecipePage({
         <div className="grid md:grid-cols-2 gap-8">
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h2 className="text-2xl font-bold mb-6 flex items-center">
-              <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              <svg
+                className="w-6 h-6 mr-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                />
               </svg>
               Ingredientes
               <span className="text-sm font-normal ml-auto text-gray-500">
@@ -308,17 +372,20 @@ export default async function RecipePage({
             </h2>
             <ul className="space-y-3">
               {recipe.ingredients.map((ingredient: string, index: number) => (
-                <li key={index} className="flex items-center p-2 hover:bg-gray-50 rounded-md group">
+                <li
+                  key={index}
+                  className="flex items-center p-2 hover:bg-gray-50 rounded-md group"
+                >
                   <input
                     type="checkbox"
                     className="w-5 h-5 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                   />
                   <span className="group-has-[input:checked]:line-through group-has-[input:checked]:text-gray-400">
-                    {ingredient.includes(':') ? (
+                    {ingredient.includes(":") ? (
                       <>
-                        <strong>{ingredient.split(':')[0]}</strong>
+                        <strong>{ingredient.split(":")[0]}</strong>
                         <br />
-                        {ingredient.split(':')[1]}
+                        {ingredient.split(":")[1]}
                       </>
                     ) : (
                       ingredient
@@ -343,17 +410,20 @@ export default async function RecipePage({
                 {(() => {
                   // Filtra para remover a receita atual e garantir que recomendamos algo diferente
                   const otherRecipes = recipe.category.recipes.filter(
-                    (relatedRecipe: Recipe) => relatedRecipe.slug !== recipe.slug
+                    (relatedRecipe: Recipe) =>
+                      relatedRecipe.slug !== recipe.slug
                   );
-                  
+
                   if (otherRecipes.length === 0) return null;
-                  
+
                   // Seleciona uma receita aleatória da lista filtrada
-                  const randomIndex = Math.floor(Math.random() * otherRecipes.length);
+                  const randomIndex = Math.floor(
+                    Math.random() * otherRecipes.length
+                  );
                   const randomRecipe = otherRecipes[randomIndex];
-                  
+
                   return (
-                    <Link 
+                    <Link
                       href={`/receita/${randomRecipe.slug}`}
                       className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
                     >
@@ -366,8 +436,12 @@ export default async function RecipePage({
                         />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">{randomRecipe.title}</p>
-                        <p className="text-sm text-gray-600">Ver receita completa</p>
+                        <p className="font-medium text-gray-900">
+                          {randomRecipe.title}
+                        </p>
+                        <p className="text-sm text-gray-600">
+                          Ver receita completa
+                        </p>
                       </div>
                     </Link>
                   );
@@ -376,15 +450,18 @@ export default async function RecipePage({
             )}
 
             <div className="flex justify-center my-6">
-          <GoogleAd 
-            slot="9003170668" 
-            style={{ display: 'inline-block', width: '250px', height: '250px' }} 
-            testMode={true}
-          />
-        </div>
+              <GoogleAd
+                slot="9003170668"
+                style={{
+                  display: "inline-block",
+                  width: "250px",
+                  height: "250px",
+                }}
+              />
+            </div>
 
             {recipe.keywords?.slice(0, 1).map((keyword: string) => (
-              <Link 
+              <Link
                 href={`/busca?q=${encodeURIComponent(keyword)}`}
                 key={keyword}
                 className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
@@ -399,7 +476,9 @@ export default async function RecipePage({
                 </div>
                 <div>
                   <p className="font-medium text-gray-900">{keyword}</p>
-                  <p className="text-sm text-gray-600">Ver mais receitas similares</p>
+                  <p className="text-sm text-gray-600">
+                    Ver mais receitas similares
+                  </p>
                 </div>
               </Link>
             ))}
@@ -407,8 +486,18 @@ export default async function RecipePage({
 
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h2 className="text-2xl font-bold mb-6 flex items-center">
-              <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+              <svg
+                className="w-6 h-6 mr-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"
+                />
               </svg>
               Modo de Preparo
               <span className="text-sm font-normal ml-auto text-gray-500">
@@ -435,32 +524,57 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <GoogleAd slot="4912646754" style={{ margin: '10px 0' }} testMode={true}/> 
+        <GoogleAd
+          slot="4912646754"
+          style={{ margin: "10px 0" }}
+        />
 
         {recipe.tips && (
           <div className="mt-8">
             <div className="bg-white p-6 rounded-lg shadow-md">
               <h2 className="text-2xl font-bold mb-6 flex items-center">
-                <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                <svg
+                  className="w-6 h-6 mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  />
                 </svg>
                 Dicas extras
               </h2>
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-6">
                 <div className="p-4 bg-gray-50 rounded-lg text-gray-700 whitespace-pre-line flex-1 md:max-w-[80%] order-2 md:order-1">
-                  {recipe.tips?.split('<br>').join('\n').split('\n').map((tip: string, index: number) => {
-                    if (tip.includes('<b>') && tip.includes('</b>')) {
-                      const parts = tip.split(/<b>|<\/b>/);
+                  {recipe.tips
+                    ?.split("<br>")
+                    .join("\n")
+                    .split("\n")
+                    .map((tip: string, index: number) => {
+                      if (tip.includes("<b>") && tip.includes("</b>")) {
+                        const parts = tip.split(/<b>|<\/b>/);
+                        return (
+                          <p key={index} className="mb-2">
+                            {parts.map((part: string, i: number) =>
+                              i % 2 === 1 ? (
+                                <strong key={i}>{part}</strong>
+                              ) : (
+                                part
+                              )
+                            )}
+                          </p>
+                        );
+                      }
                       return (
                         <p key={index} className="mb-2">
-                          {parts.map((part: string, i: number) => (
-                            i % 2 === 1 ? <strong key={i}>{part}</strong> : part
-                          ))}
+                          {tip}
                         </p>
                       );
-                    }
-                    return <p key={index} className="mb-2">{tip}</p>;
-                  })}
+                    })}
                 </div>
                 <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
                   <Image
@@ -477,70 +591,100 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-        <GoogleAd slot="2679071946" style={{ margin: '10px 0' }} testMode={true} />
+        <GoogleAd
+          slot="2679071946"
+          style={{ margin: "10px 0" }}
+        />
 
         <div className="mt-4 md:mt-12">
-          <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">Receitas Relacionadas</h2>
+          <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
+            Receitas Relacionadas
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {(() => {
               // Filtra para remover a receita atual
-              const otherRecipes = recipe.category.recipes?.filter(
-                (relatedRecipe: Recipe) => relatedRecipe.slug !== recipe.slug
-              ) || [];
-              
+              const otherRecipes =
+                recipe.category.recipes?.filter(
+                  (relatedRecipe: Recipe) => relatedRecipe.slug !== recipe.slug
+                ) || [];
+
               // Embaralha as receitas (algoritmo Fisher-Yates shuffle)
               const shuffledRecipes = [...otherRecipes];
               for (let i = shuffledRecipes.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                [shuffledRecipes[i], shuffledRecipes[j]] = [shuffledRecipes[j], shuffledRecipes[i]];
+                [shuffledRecipes[i], shuffledRecipes[j]] = [
+                  shuffledRecipes[j],
+                  shuffledRecipes[i],
+                ];
               }
-              
+
               // Pega apenas 6 receitas
-              return shuffledRecipes.slice(0, 6).map((relatedRecipe: Recipe) => (
-                <Link 
-                  href={`/receita/${relatedRecipe.slug}`} 
-                  key={relatedRecipe.id}
-                  className="group bg-white rounded-lg shadow-md overflow-hidden"
-                >
-                  <div className="relative h-40 md:h-48">
-                    <Image
-                      src={relatedRecipe.imageUrl}
-                      alt={relatedRecipe.title || 'Imagem da receita relacionada'}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    {/* Gradiente mais escuro com transição mais dramática */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <h3 className="text-white font-semibold line-clamp-2 text-lg mb-1 text-shadow">
-                        {relatedRecipe.title}
-                      </h3>
-                      <div className="flex items-center gap-3 text-white/90 text-sm">
-                        <span className="flex items-center gap-1">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
-                          {relatedRecipe.preparationTime + relatedRecipe.cookingTime}min
-                        </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          {relatedRecipe.difficulty === 'easy' ? 'Fácil' :
-                           relatedRecipe.difficulty === 'medium' ? 'Médio' :
-                           relatedRecipe.difficulty === 'hard' ? 'Difícil' : 
-                           'Não especificado'}
-                        </span>
+              return shuffledRecipes
+                .slice(0, 6)
+                .map((relatedRecipe: Recipe) => (
+                  <Link
+                    href={`/receita/${relatedRecipe.slug}`}
+                    key={relatedRecipe.id}
+                    className="group bg-white rounded-lg shadow-md overflow-hidden"
+                  >
+                    <div className="relative h-40 md:h-48">
+                      <Image
+                        src={relatedRecipe.imageUrl}
+                        alt={
+                          relatedRecipe.title || "Imagem da receita relacionada"
+                        }
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      {/* Gradiente mais escuro com transição mais dramática */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3">
+                        <h3 className="text-white font-semibold line-clamp-2 text-lg mb-1 text-shadow">
+                          {relatedRecipe.title}
+                        </h3>
+                        <div className="flex items-center gap-3 text-white/90 text-sm">
+                          <span className="flex items-center gap-1">
+                            <svg
+                              className="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                              />
+                            </svg>
+                            {relatedRecipe.preparationTime +
+                              relatedRecipe.cookingTime}
+                            min
+                          </span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            {relatedRecipe.difficulty === "easy"
+                              ? "Fácil"
+                              : relatedRecipe.difficulty === "medium"
+                              ? "Médio"
+                              : relatedRecipe.difficulty === "hard"
+                              ? "Difícil"
+                              : "Não especificado"}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="absolute top-3 right-3 bg-white/90 px-2 py-1 rounded text-sm">
+                        {relatedRecipe.category?.name === "not"
+                          ? "não sabe cozinhar"
+                          : relatedRecipe.category?.name}
                       </div>
                     </div>
-                    <div className="absolute top-3 right-3 bg-white/90 px-2 py-1 rounded text-sm">
-                      {relatedRecipe.category?.name === "not" 
-                        ? "não sabe cozinhar" 
-                        : relatedRecipe.category?.name}
-                    </div>
-                  </div>
-                </Link>
-              ));
+                  </Link>
+                ));
             })()}
           </div>
         </div>
       </article>
-    </Suspense>  )}
+    </Suspense>
+  );
+}

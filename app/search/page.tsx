@@ -90,7 +90,6 @@ const SearchPage = () => {
         <GoogleAd 
           slot="9073337321" 
           style={{ display: 'inline-block', width: '728px', height: '90px' }} 
-          testMode={true}
         />
       </div>
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6 md:mb-8">
@@ -212,7 +211,6 @@ const SearchPage = () => {
                     <GoogleAd 
                       slot="9003170668" 
                       style={{ display: 'inline-block', width: '250px', height: '250px' }} 
-                      testMode={true}
                     />
                   </div>
                   
@@ -220,7 +218,6 @@ const SearchPage = () => {
                   <div className="hidden md:block">
                     <GoogleAd 
                       slot="3333925485" 
-                      testMode={true}
                     />
                   </div>
                 </div>
