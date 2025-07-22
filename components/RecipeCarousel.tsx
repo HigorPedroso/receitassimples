@@ -23,6 +23,11 @@ export default function RecipeCarousel() {
   const [touchEnd, setTouchEnd] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
 
+  function getCloudinaryImageUrl(supabaseUrl: string) {
+    const encodedUrl = encodeURIComponent(supabaseUrl);
+    return `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_800/${encodedUrl}`;
+  }
+
   // Referência para o primeiro slide visível
   const firstSlideRef = useRef<HTMLLIElement>(null);
 
@@ -250,23 +255,23 @@ export default function RecipeCarousel() {
                               <figure className="relative h-48 md:h-56">
                                 <Image
                                   src={
-                                    recipe.imageUrl ||
-                                    "/images/default-recipe.jpg"
+                                    recipe.imageUrl
+                                      ? getCloudinaryImageUrl(recipe.imageUrl)
+                                      : "/images/default-recipe.jpg"
                                   }
                                   alt={`Foto da receita: ${recipe.title}`}
                                   fill
                                   className="object-cover"
                                   sizes={
                                     isMobile
-                                      ? "352px" // Tamanho exato para mobile
-                                      : "(max-width: 768px) 352px, (max-width: 1200px) 384px, 416px" // Tamanhos específicos por breakpoint
+                                      ? "352px"
+                                      : "(max-width: 768px) 352px, (max-width: 1200px) 384px, 416px"
                                   }
-                                  priority={index === 0 ? true : undefined} // Apenas o primeiro com prioridade
+                                  priority={index === 0 ? true : undefined}
                                   fetchPriority={index === 0 ? "high" : "auto"}
                                   loading={index < 2 ? "eager" : "lazy"}
-                                  quality={65} // Qualidade levemente aumentada para melhor aparência
                                   placeholder="blur"
-                                  blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
+                                  blurDataURL="data:image/svg+xml;base64,PHN2ZyB..."
                                 />
                               </figure>
                               <div className="p-4 flex flex-col flex-grow">
