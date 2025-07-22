@@ -47,7 +47,7 @@ const nextConfig = {
     } : false,
   },
   loader: 'custom',
-  loaderFile: './lib/cloudinaryLoader.js',
+  loaderFile: 'lib/cloudinaryLoader.js',
   poweredByHeader: false,
   compress: true,
   optimizeFonts: true,
