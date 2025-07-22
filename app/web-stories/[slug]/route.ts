@@ -78,8 +78,8 @@ export async function GET(
 
   // Pré-processar os passos em páginas
   const chunkedSteps = [];
-  for (let i = 0; i < stepsList.length; i += 4) {
-    chunkedSteps.push(stepsList.slice(i, i + 4));
+  for (let i = 0; i < stepsList.length; i += 3) {
+    chunkedSteps.push(stepsList.slice(i, i + 3));
   }
 
   // Gerar HTML para as páginas de modo de preparo
@@ -106,7 +106,7 @@ export async function GET(
             
             <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
               <ol class="preparo-lista" style="counter-reset: preparo-counter ${
-                pageIndex * 4
+                pageIndex * 3
               }">
                 ${stepsHTML}
               </ol>
@@ -214,7 +214,7 @@ export async function GET(
       
       .capa-logo {
         position: absolute;
-        bottom: 24px;
+        bottom: 35px;
         right: 24px;
         background: #fff;
         padding: 8px 12px;
