@@ -131,17 +131,40 @@ export default function Navigation() {
                 <span className="hidden md:inline ml-2 font-medium">Menu</span>
               </div>
               
-              <Link href="/" className={`absolute left-1/2 transform -translate-x-1/2 ${isSearchExpanded ? 'hidden md:block' : ''}`}>
-                <Image
-                  src="/images/logo.png"
-                  alt="Receitas Simples"
-                  width={700}
-                  height={175}
-                  className="h-36 w-auto object-contain"
-                  priority
-                  style={{ backgroundColor: 'transparent' }}
-                />
-              </Link>
+              <div className={`absolute left-1/2 transform -translate-x-1/2 ${isSearchExpanded ? 'hidden md:block' : ''}`}>
+                {/* Logo responsivo com versão específica para mobile */}
+                <picture>
+                  {/* Versão WebP para melhor compressão em navegadores modernos */}
+                  <source
+                    media="(max-width: 767px)"
+                    type="image/webp"
+                    srcSet="/images/logo-mobile.webp"
+                  />
+                  {/* Versão PNG fallback para mobile */}
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet="/images/logo-mobile.png"
+                  />
+                  {/* Versão WebP para desktop */}
+                  <source
+                    media="(min-width: 768px)"
+                    type="image/webp"
+                    srcSet="/images/logo.webp"
+                  />
+                  {/* Next.js Image component para carregar a versão adequada */}
+                  <Image
+                    src="/images/logo.png"
+                    alt="Receitas Simples"
+                    width={220}
+                    height={55}
+                    className="h-14 md:h-36 w-auto object-contain"
+                    priority
+                    quality={90}
+                    sizes="(max-width: 768px) 220px, 700px"
+                    style={{ backgroundColor: 'transparent' }}
+                  />
+                </picture>
+              </div>
   
               <div className="flex items-center space-x-4">
                 <form onSubmit={handleSearch} className="relative flex items-center">
