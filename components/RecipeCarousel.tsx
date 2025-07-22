@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import CategoriesSection from './CategoriesSection';
+import ClientCarouselControls from './ClientCarouselControls';
 import Script from 'next/script';
 import GoogleAd from './GoogleAd';
 
@@ -131,141 +131,69 @@ export default function RecipeCarousel() {
       />
       <section 
         aria-label="Receitas em Destaque"
-        className="relative max-w-6xl mx-auto px-2 md:px-4 mt-[-20px] md:mt-[-20] py-4 md:py-8 mb-8 md:mb-12"
+        className="relative max-w-6xl mx-auto px-2 md:px-4 py-4 md:py-8 mb-8 md:mb-12"
         itemScope
         itemType="https://schema.org/ItemList"
       >
-          <div className="relative group">
-            <nav aria-label="Navegação do carrossel">
-              <button 
-                onClick={prevSlide}
-                aria-label="Receita anterior"
-                className="absolute -left-2 md:-left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 md:bg-white shadow-lg hover:bg-primary/10 p-2 md:p-3 rounded-full transition-all duration-200 border border-primary"
+          <div className="relative overflow-hidden">
+            {/* O controle do carrossel será via client component separado */}
+            <ClientCarouselControls totalSlides={recipes.length} />
+            
+            <div className="overflow-hidden px-2">
+              <ul 
+                className="flex md:flex-wrap gap-4 md:gap-6"
+                role="list"
               >
-                <svg className="w-6 h-6 md:w-8 md:h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-  
-              <div 
-                className="overflow-hidden px-2"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-                role="region"
-                aria-label="Carrossel de receitas"
-              >
-                <ul 
-                  className="flex transition-transform duration-300 ease-in-out py-4"
-                  style={{ transform: `translateX(-${currentIndex * (isMobile ? 100 : 33.33)}%)` }}
-                  role="list"
-                >
-                  {loading ? (
-                    [...Array(6)].map((_, index) => (
-                      <li key={index} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4" aria-hidden="true">
-                        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                          <div className="relative h-48 bg-gray-200 animate-pulse flex items-center justify-center">
+                {recipes.map((recipe, index) => (
+                  <li 
+                    key={recipe.id} 
+                    className="w-full md:w-[calc(33.33%-1rem)] shrink-0 flex"
+                  >
+                    <article className="w-full">
+                      <Link 
+                        href={`/receita/${recipe.slug}`}
+                        className="block h-full"
+                        aria-label={`Ver receita de ${recipe.title}`}
+                      >
+                        <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
+                          <figure className="relative h-48 md:h-56">
                             <Image
-                              src="/images/logo.png"
-                              alt="Receitas Simples Logo"
-                              width={64}
-                              height={64}
-                              className="opacity-30"
+                              src={recipe.imageUrl || '/images/default-recipe.jpg'}
+                              alt={`Foto da receita: ${recipe.title}`}
+                              fill
+                              className="object-cover"
+                              sizes="(max-width: 768px) 95vw, (max-width: 1200px) 33vw, 400px"
+                              priority={index === 0} // Apenas a primeira com prioridade alta
+                              loading={index < 3 ? 'eager' : 'lazy'} 
+                              quality={index < 3 ? 85 : 65}
                             />
-                          </div>
-                          <div className="p-4">
-                            <div className="h-6 bg-gray-200 rounded animate-pulse mb-4" />
-                            <div className="flex justify-between mt-2">
-                              <div className="h-4 w-16 bg-gray-200 rounded animate-pulse" />
-                              <div className="h-4 w-16 bg-gray-200 rounded animate-pulse" />
-                            </div>
+                          </figure>
+                          <div className="p-4 flex flex-col flex-grow">
+                            <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">
+                              {recipe.title}
+                            </h3>
+                            <dl className="flex justify-between mt-2 text-sm text-gray-600">
+                              <div>
+                                <dt className="sr-only">Tempo de preparo</dt>
+                                <dd>{recipe.preparationTime + recipe.cookingTime} min</dd>
+                              </div>
+                              <div>
+                                <dt className="sr-only">Nível de dificuldade</dt>
+                                <dd>{translateDifficulty(recipe.difficulty)}</dd>
+                              </div>
+                            </dl>
                           </div>
                         </div>
-                      </li>
-                  ))
-                  ) : (
-                    recipes.map((recipe) => (
-                      <li key={recipe.id} className="w-full md:w-1/3 flex-shrink-0 px-2 md:px-4">
-                        <article className="h-full">
-                          <Link 
-                            href={`/receita/${recipe.slug}`}
-                            className="block h-full"
-                            aria-label={`Ver receita de ${recipe.title}`}
-                          >
-                            <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
-                              <figure className="relative h-48 md:h-56">
-                                <Image
-                                  src={recipe.imageUrl || '/images/default-recipe.jpg'}
-                                  alt={`Foto da receita: ${recipe.title}`}
-                                  fill
-                                  className="object-cover"
-                                  sizes={isMobile 
-                                    ? "(max-width: 768px) 95vw" 
-                                    : "(max-width: 768px) 95vw, (max-width: 1200px) 33vw, 400px"
-                                  }
-                                  priority={recipes.indexOf(recipe) === 0} // Apenas a primeira imagem com prioridade alta
-                                  loading={recipes.indexOf(recipe) < 3 ? 'eager' : 'lazy'}
-                                  quality={recipes.indexOf(recipe) < 3 ? 85 : 65}
-                                />
-                              </figure>
-                              <div className="p-4 flex flex-col flex-grow">
-                                <h3 className="text-lg font-semibold text-primary transition-colors mb-auto">
-                                  {recipe.title}
-                                </h3>
-                                <dl className="flex justify-between mt-2 text-sm text-gray-600">
-                                  <div>
-                                    <dt className="sr-only">Tempo de preparo</dt>
-                                    <dd>{recipe.preparationTime + recipe.cookingTime} min</dd>
-                                  </div>
-                                  <div>
-                                    <dt className="sr-only">Nível de dificuldade</dt>
-                                    <dd>{translateDifficulty(recipe.difficulty)}</dd>
-                                  </div>
-                                </dl>
-                              </div>
-                            </div>
-                          </Link>
-                        </article>
-                      </li>
-                  ))
-                  )}
-                </ul>
-              </div>
-  
-              <button 
-                onClick={nextSlide}
-                aria-label="Próxima receita"
-                className="absolute -right-2 md:-right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 md:bg-white shadow-lg hover:bg-primary/10 p-2 md:p-3 rounded-full transition-all duration-200 border border-primary"
-              >
-                <svg className="w-6 h-6 md:w-8 md:h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </nav>
-  
-            <div 
-              className="flex justify-center space-x-2 mt-4 md:hidden"
-              role="tablist"
-              aria-label="Indicadores do carrossel"
-            >
-              {[...Array(Math.ceil(recipes.length))].map((_, index) => (
-                <button
-                  key={index}
-                  role="tab"
-                  aria-selected={currentIndex === index}
-                  aria-label={`Slide ${index + 1}`}
-                  className={`h-2 rounded-full transition-all duration-200 ${
-                    currentIndex === index ? 'bg-[#ff4800] w-4' : 'bg-gray-600 w-2'
-                  }`}
-                  onClick={() => setCurrentIndex(index)}
-                />
-              ))}
+                      </Link>
+                    </article>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-
-          <GoogleAd slot="5507812628" style={{ margin: '40px 0' }} />
-
-          <CategoriesSection />
+          
+          {/* ⚠️ Importante: Remover anúncios do componente principal */}
+          {/* CategoriesSection também seria melhor mover para fora ou carregá-lo separadamente */}
         </section>
         </>
       );

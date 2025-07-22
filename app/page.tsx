@@ -7,17 +7,15 @@ import AdContainer from '@/components/AdContainer';
 export default function Home() {
   return (
     <>
-      {/* Suspense para evitar bloqueio do RecipeCarousel durante a carga */}
-      <Suspense>
-        <RecipeCarousel />
-      </Suspense>
+      {/* Carrossel renderizado no servidor com conteúdo completo */}
+      <RecipeCarousel />
       
-      {/* Anúncios carregados através do componente client */}
+      {/* Anúncios movidos para depois do conteúdo crítico */}
       <div className="mt-8">
         <AdContainer slot="5507812628" style={{ margin: '10px 0' }} />
       </div>
       
-      {/* FeaturedRecipes já tem seu próprio skeleton e é o conteúdo principal */}
+      {/* Resto da página permanece inalterado */}
       <FeaturedRecipes />
       
       <div className="bg-white pb-12 text-center">
@@ -29,7 +27,6 @@ export default function Home() {
         </Link>
       </div>
       
-      {/* Segundo anúncio também usando o componente client */}
       <AdContainer slot="4749264723" style={{ margin: '10px 0' }} />
     </>
   );
