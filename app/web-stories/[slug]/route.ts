@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
 
 async function fetchReceita(slug: string) {
   return await prisma.recipe.findUnique({
@@ -18,40 +18,50 @@ export async function GET(
   const receita = await fetchReceita(slug);
 
   if (!receita) {
-    return new NextResponse('Receita não encontrada', { status: 404 });
+    return new NextResponse("Receita não encontrada", { status: 404 });
   }
 
   // Processamento dos dados
   const ingredientesList = Array.isArray(receita.ingredients)
     ? receita.ingredients
-    : typeof receita.ingredients === 'string'
-      ? (receita.ingredients as string).split('\n')
-      : [];
+    : typeof receita.ingredients === "string"
+    ? (receita.ingredients as string).split("\n")
+    : [];
 
   const stepsList = Array.isArray(receita.steps)
     ? receita.steps
-    : typeof receita.steps === 'string'
-      ? (receita.steps as string).split('\n')
-      : [];
+    : typeof receita.steps === "string"
+    ? (receita.steps as string).split("\n")
+    : [];
 
   // Pré-processar os ingredientes em páginas
   const chunkedIngredientes = [];
   for (let i = 0; i < ingredientesList.length; i += 6) {
     chunkedIngredientes.push(ingredientesList.slice(i, i + 6));
   }
-  
+
   // Gerar HTML para as páginas de ingredientes
-  const ingredientesHTML = chunkedIngredientes.map((chunk, pageIndex) => {
-    const itensHTML = chunk.map((item, index) => 
-      `<li class="ingrediente-item" animate-in="fly-in-left" animate-in-delay="${0.2 + index * 0.1}s">${item}</li>`
-    ).join('');
-    
-    return `
-      <amp-story-page id="ingredientes-${pageIndex + 1}" auto-advance-after="7s">
+  const ingredientesHTML = chunkedIngredientes
+    .map((chunk, pageIndex) => {
+      const itensHTML = chunk
+        .map(
+          (item, index) =>
+            `<li class="ingrediente-item" animate-in="fly-in-left" animate-in-delay="${
+              0.2 + index * 0.1
+            }s">${item}</li>`
+        )
+        .join("");
+
+      return `
+      <amp-story-page id="ingredientes-${
+        pageIndex + 1
+      }" auto-advance-after="7s">
         <amp-story-grid-layer template="fill">
           <div class="pagina-conteudo">
             <div class="conteudo-header">
-              <h2 class="conteudo-titulo">Ingredientes ${pageIndex + 1}/${chunkedIngredientes.length}</h2>
+              <h2 class="conteudo-titulo">Ingredientes ${pageIndex + 1}/${
+        chunkedIngredientes.length
+      }</h2>
             </div>
             
             <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
@@ -63,30 +73,41 @@ export async function GET(
         </amp-story-grid-layer>
       </amp-story-page>
     `;
-  }).join('');
-  
+    })
+    .join("");
+
   // Pré-processar os passos em páginas
   const chunkedSteps = [];
   for (let i = 0; i < stepsList.length; i += 4) {
     chunkedSteps.push(stepsList.slice(i, i + 4));
   }
-  
+
   // Gerar HTML para as páginas de modo de preparo
-  const preparoHTML = chunkedSteps.map((chunk, pageIndex) => {
-    const stepsHTML = chunk.map((step, index) => 
-      `<li class="preparo-item" animate-in="fly-in-right" animate-in-delay="${0.2 + index * 0.1}s">${step}</li>`
-    ).join('');
-    
-    return `
+  const preparoHTML = chunkedSteps
+    .map((chunk, pageIndex) => {
+      const stepsHTML = chunk
+        .map(
+          (step, index) =>
+            `<li class="preparo-item" animate-in="fly-in-right" animate-in-delay="${
+              0.2 + index * 0.1
+            }s">${step}</li>`
+        )
+        .join("");
+
+      return `
       <amp-story-page id="preparo-${pageIndex + 1}" auto-advance-after="7s">
         <amp-story-grid-layer template="fill">
           <div class="pagina-conteudo">
             <div class="conteudo-header">
-              <h2 class="conteudo-titulo">Modo de Preparo ${pageIndex + 1}/${chunkedSteps.length}</h2>
+              <h2 class="conteudo-titulo">Modo de Preparo ${pageIndex + 1}/${
+        chunkedSteps.length
+      }</h2>
             </div>
             
             <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
-              <ol class="preparo-lista" style="counter-reset: preparo-counter ${pageIndex * 4}">
+              <ol class="preparo-lista" style="counter-reset: preparo-counter ${
+                pageIndex * 4
+              }">
                 ${stepsHTML}
               </ol>
             </div>
@@ -94,14 +115,17 @@ export async function GET(
         </amp-story-grid-layer>
       </amp-story-page>
     `;
-  }).join('');
+    })
+    .join("");
 
   // Montando o HTML final com as partes pré-processadas
   const html = `<!doctype html>
 <html amp lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <title>${receita.title.includes(':') ? receita.title.split(':')[0] : receita.title}</title>
+    <title>${
+      receita.title.includes(":") ? receita.title.split(":")[0] : receita.title
+    }</title>
     <link rel="canonical" href="https://www.receitassimplesonline.com.br/web-stories/${slug}" />
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -109,7 +133,6 @@ export async function GET(
     <!-- AMP runtime script -->
     <script async src="https://cdn.ampproject.org/v0.js"></script>
     <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
-    <script async custom-element="amp-story-page-outlink" src="https://cdn.ampproject.org/v0/amp-story-page-outlink-0.1.js"></script>
     
     <!-- Boilerplate AMP obrigatório -->
     <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style>
@@ -335,9 +358,13 @@ export async function GET(
   <body>
     <amp-story
       standalone
-      title="${receita.title.includes(':') ? receita.title.split(':')[0] : receita.title}"
-      publisher="${receita.author?.name || 'Receitas Simples'}"
-      publisher-logo-src="${receita.author?.avatar || '/logo.png'}"
+      title="${
+        receita.title.includes(":")
+          ? receita.title.split(":")[0]
+          : receita.title
+      }"
+      publisher="${receita.author?.name || "Receitas Simples"}"
+      publisher-logo-src="${receita.author?.avatar || "/logo.png"}"
       poster-portrait-src="${receita.imageUrl}"
     >
       <!-- CAPA IMPACTANTE -->
@@ -345,7 +372,11 @@ export async function GET(
         <amp-story-grid-layer template="fill">
           <div class="capa">
             <div class="capa-titulo-area">
-              <h1 class="capa-titulo">${receita.title.includes(':') ? receita.title.split(':')[0] : receita.title}</h1>
+              <h1 class="capa-titulo">${
+                receita.title.includes(":")
+                  ? receita.title.split(":")[0]
+                  : receita.title
+              }</h1>
               <p class="capa-subtitulo">Veja como preparar a receita!</p>
             </div>
             
@@ -372,11 +403,9 @@ export async function GET(
             </div>
           </div>
         </amp-story-grid-layer>
-        
-        <!-- Botão de fechar (close) que redireciona para a receita - AGORA COMO ÚLTIMO ELEMENTO -->
-        <amp-story-page-outlink layout="nodisplay" theme="dark">
-          <a href="/receita/${slug}">Ver receita completa</a>
-        </amp-story-page-outlink>
+<amp-story-page-attachment layout="nodisplay" href="/receita/${slug}">
+    Ver receita completa
+  </amp-story-page-attachment>
       </amp-story-page>
 
       <!-- DESCRIÇÃO DA RECEITA -->
@@ -389,12 +418,15 @@ export async function GET(
             
             <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
               <p style="font-size: 1.4em; line-height: 1.5; margin-top: 0;">
-                ${receita.description && receita.description.length > 180 ? 
-                  receita.description.substring(0, 180) + '...' : 
-                  receita.description || 'Uma receita deliciosa para você preparar!'}
+                ${
+                  receita.description && receita.description.length > 180
+                    ? receita.description.substring(0, 180) + "..."
+                    : receita.description ||
+                      "Uma receita deliciosa para você preparar!"
+                }
               </p>
               <p style="font-style: italic; opacity: 0.8; text-align: right; margin-bottom: 0;">
-                Tempo de preparo: ${receita.preparationTime || '30 min'}
+                Tempo de preparo: ${receita.preparationTime || "30 min"}
               </p>
             </div>
           </div>
@@ -445,9 +477,9 @@ export async function GET(
   </body>
 </html>`;
 
-return new NextResponse(html, {
-  headers: {
-    "Content-Type": "text/html; charset=utf-8"
-  },
-});
+  return new NextResponse(html, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+    },
+  });
 }
