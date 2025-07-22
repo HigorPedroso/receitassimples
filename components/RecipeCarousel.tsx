@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
@@ -54,7 +54,6 @@ export default function RecipeCarousel() {
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
   const [isMobile, setIsMobile] = useState(true);
-  const router = useRouter();
   const firstSlideRef = useRef<HTMLLIElement>(null);
 
   // Detector de tamanho de tela
