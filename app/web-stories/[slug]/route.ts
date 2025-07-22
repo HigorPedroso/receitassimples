@@ -21,22 +21,83 @@ export async function GET(
     return new NextResponse('Receita não encontrada', { status: 404 });
   }
 
-  const ingredientesList =
-    Array.isArray(receita.ingredients)
-      ? receita.ingredients
-      : typeof receita.ingredients === 'string'
-        ? (receita.ingredients as string).split('\n')
-        : [];
+  // Processamento dos dados
+  const ingredientesList = Array.isArray(receita.ingredients)
+    ? receita.ingredients
+    : typeof receita.ingredients === 'string'
+      ? (receita.ingredients as string).split('\n')
+      : [];
 
-  const stepsList =
-    Array.isArray(receita.steps)
-      ? receita.steps
-      : typeof receita.steps === 'string'
-        ? (receita.steps as string).split('\n')
-        : [];
+  const stepsList = Array.isArray(receita.steps)
+    ? receita.steps
+    : typeof receita.steps === 'string'
+      ? (receita.steps as string).split('\n')
+      : [];
 
-  return new NextResponse(
-    `<!doctype html>
+  // Pré-processar os ingredientes em páginas
+  const chunkedIngredientes = [];
+  for (let i = 0; i < ingredientesList.length; i += 6) {
+    chunkedIngredientes.push(ingredientesList.slice(i, i + 6));
+  }
+  
+  // Gerar HTML para as páginas de ingredientes
+  const ingredientesHTML = chunkedIngredientes.map((chunk, pageIndex) => {
+    const itensHTML = chunk.map((item, index) => 
+      `<li class="ingrediente-item" animate-in="fly-in-left" animate-in-delay="${0.2 + index * 0.1}s">${item}</li>`
+    ).join('');
+    
+    return `
+      <amp-story-page id="ingredientes-${pageIndex + 1}" auto-advance-after="7s">
+        <amp-story-grid-layer template="fill">
+          <div class="pagina-conteudo">
+            <div class="conteudo-header">
+              <h2 class="conteudo-titulo">Ingredientes ${pageIndex + 1}/${chunkedIngredientes.length}</h2>
+            </div>
+            
+            <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
+              <ul class="ingredientes-lista">
+                ${itensHTML}
+              </ul>
+            </div>
+          </div>
+        </amp-story-grid-layer>
+      </amp-story-page>
+    `;
+  }).join('');
+  
+  // Pré-processar os passos em páginas
+  const chunkedSteps = [];
+  for (let i = 0; i < stepsList.length; i += 4) {
+    chunkedSteps.push(stepsList.slice(i, i + 4));
+  }
+  
+  // Gerar HTML para as páginas de modo de preparo
+  const preparoHTML = chunkedSteps.map((chunk, pageIndex) => {
+    const stepsHTML = chunk.map((step, index) => 
+      `<li class="preparo-item" animate-in="fly-in-right" animate-in-delay="${0.2 + index * 0.1}s">${step}</li>`
+    ).join('');
+    
+    return `
+      <amp-story-page id="preparo-${pageIndex + 1}" auto-advance-after="7s">
+        <amp-story-grid-layer template="fill">
+          <div class="pagina-conteudo">
+            <div class="conteudo-header">
+              <h2 class="conteudo-titulo">Modo de Preparo ${pageIndex + 1}/${chunkedSteps.length}</h2>
+            </div>
+            
+            <div class="conteudo-box" animate-in="fade-in" animate-in-duration="0.6s">
+              <ol class="preparo-lista" style="counter-reset: preparo-counter ${pageIndex * 4}">
+                ${stepsHTML}
+              </ol>
+            </div>
+          </div>
+        </amp-story-grid-layer>
+      </amp-story-page>
+    `;
+  }).join('');
+
+  // Montando o HTML final com as partes pré-processadas
+  const html = `<!doctype html>
 <html amp lang="pt-BR">
   <head>
     <meta charset="utf-8">
@@ -45,10 +106,8 @@ export async function GET(
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- AMP runtime script - DEVE SER O PRIMEIRO -->
+    <!-- AMP runtime script -->
     <script async src="https://cdn.ampproject.org/v0.js"></script>
-
-    <!-- AMP components - NA ORDEM CORRETA -->
     <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
     <script async custom-element="amp-story-page-outlink" src="https://cdn.ampproject.org/v0/amp-story-page-outlink-0.1.js"></script>
     
@@ -76,19 +135,19 @@ export async function GET(
       
       .capa-titulo-area {
         width: 100%;
-        padding: 30px 24px 16px; /* Reduzido o padding */
+        padding: 30px 24px 16px;
         text-align: center;
         z-index: 3;
       }
       
       .capa-titulo {
-        font-size: 2.0em;  /* Reduzido de 2.5em para 2.0em */
+        font-size: 2.0em;
         font-weight: 800;
-        line-height: 1.15; /* Ajustado para melhor leitura */
+        line-height: 1.15;
         color: white;
         margin: 0 0 12px;
         text-shadow: 0 2px 6px rgba(0,0,0,0.15);
-        max-width: 90%;   /* Garante que o título não fique muito largo */
+        max-width: 90%;
         margin-left: auto;
         margin-right: auto;
       }
@@ -112,8 +171,8 @@ export async function GET(
       .capa-imagem {
         width: 100%;
         height: auto;
-        object-fit: contain; /* Alterado de 'cover' para 'contain' para evitar zoom excessivo */
-        object-position: center 30%; /* Posiciona a imagem um pouco acima do centro */
+        object-fit: contain;
+        object-position: center 30%;
         border-top-left-radius: 32px;
         border-top-right-radius: 32px;
       }
@@ -133,7 +192,7 @@ export async function GET(
         bottom: 24px;
         right: 24px;
         background: #fff;
-        padding: 8px 12px; /* Reduzido ainda mais para o logo menor */
+        padding: 8px 12px;
         border-radius: 24px;
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         z-index: 3;
@@ -169,13 +228,13 @@ export async function GET(
       }
       
       .conteudo-box {
-        background: rgba(255, 120, 0, 0.15); /* Mudança de branco para laranja translúcido */
-        backdrop-filter: blur(8px); /* Reduzido levemente para dar um efeito mais suave */
+        background: rgba(255, 120, 0, 0.15);
+        backdrop-filter: blur(8px);
         border-radius: 24px;
         padding: 24px;
         margin: 0 16px;
         box-shadow: 0 4px 24px rgba(0,0,0,0.2);
-        border: 1px solid rgba(255, 140, 0, 0.25); /* Borda mais laranja */
+        border: 1px solid rgba(255, 140, 0, 0.25);
       }
       
       /* ===== INGREDIENTES ===== */
@@ -205,10 +264,10 @@ export async function GET(
       
       /* ===== MODO DE PREPARO ===== */
       .preparo-lista {
-        list-style-type: none; /* Removemos o estilo padrão da lista */
+        list-style-type: none;
         padding: 0;
         margin: 0;
-        counter-reset: preparo-counter; /* Nosso próprio contador */
+        counter-reset: preparo-counter;
       }
       
       .preparo-item {
@@ -217,11 +276,11 @@ export async function GET(
         padding-left: 2.2em;
         position: relative;
         color: #fff;
-        counter-increment: preparo-counter; /* Incrementa nosso contador personalizado */
+        counter-increment: preparo-counter;
       }
       
       .preparo-item:before {
-        content: counter(preparo-counter); /* Usa nosso contador personalizado */
+        content: counter(preparo-counter);
         position: absolute;
         left: 0;
         top: -2px;
@@ -436,11 +495,11 @@ export async function GET(
 
     </amp-story>
   </body>
-</html>`,
-    {
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-      },
-    }
-  );
+</html>`;
+
+return new NextResponse(html, {
+  headers: {
+    "Content-Type": "text/html; charset=utf-8"
+  },
+});
 }
