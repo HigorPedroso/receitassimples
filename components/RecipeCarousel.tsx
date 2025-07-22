@@ -328,6 +328,7 @@ export default function RecipeCarousel() {
                               }
                               alt={`Foto da receita: ${recipe.title}`}
                               fill
+                              unoptimized
                               className={`object-cover ${
                                 loading ? "opacity-30" : ""
                               }`}
