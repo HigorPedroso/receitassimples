@@ -58,10 +58,21 @@ export default function RecipeCarousel() {
 
     fetchRecipes();
     
-    // Pré-carregar a primeira imagem (placeholder) para melhorar LCP
+    // Pré-carregar a primeira imagem
     const img = document.createElement('img');
     img.src = '/images/default-recipe.jpg';
-    (img as any).fetchPriority = 'high';
+    
+    // Definição correta do fetchPriority sem criar uma interface personalizada
+    if ('fetchPriority' in HTMLImageElement.prototype || true) {
+      // TypeScript não reconhece fetchPriority no tipo padrão, então usamos uma assertiva de tipo
+      (img as HTMLImageElement & { fetchPriority: 'high' | 'low' | 'auto' }).fetchPriority = 'high';
+    }
+    
+    // Adicionar a imagem ao DOM temporariamente para garantir o carregamento
+    document.head.appendChild(img);
+    img.onload = () => {
+      document.head.removeChild(img);
+    };
     
   }, []);
 
