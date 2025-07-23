@@ -1,5 +1,3 @@
-/* eslint-disable */
-// filepath: c:\projects\receitassimples\app\receita\[slug]\page.tsx
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -70,14 +68,13 @@ async function getRecipeRating(slug: string) {
   }
 }
 
-// Solução que prioriza SEO
+// Modifique a função generateMetadata para garantir que está funcionando corretamente
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  // Usando tipo correto para SEO
-  const slug = params.slug;
+  const { slug } = await params;
   const recipe = await getRecipe(slug);
 
   if (!recipe) {
@@ -142,9 +139,9 @@ export async function generateMetadata({
 export default async function RecipePage({
   params,
 }: {
-  params: { slug: string }; 
+  params: Promise<{ slug: string }>;
 }) {
-  const slug = params.slug;
+  const { slug } = await params;
   const recipe = await getRecipe(slug);
   const ratingData = await getRecipeRating(slug);
 
