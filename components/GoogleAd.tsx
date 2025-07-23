@@ -115,7 +115,6 @@ export default function GoogleAd({
           data-ad-client="ca-pub-7861501292446252"
           data-ad-slot={slot}
           data-full-width-responsive={responsive ? "true" : "false"}
-          data-adtest="on"
         />
       )}
     </div>
