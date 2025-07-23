@@ -50,14 +50,27 @@ export default function Home() {
           />
         </div>
         <CategoriesSection />
-
-        {/* <div className="hidden md:flex justify-center my-6">
-          <GoogleAd slot="4749264723" style={{ display: "inline-block", height: "90px", width: "728px" }} />
+        <div className="hidden md:block justify-center my-6">
+          <GoogleAd
+            slot="4749264723"
+            style={{
+              margin: "0 auto",
+              width: "728px",
+              height: "90px",
+            }}
+          />
         </div>
 
-        <div className="flex md:hidden justify-center my-6">
-          <GoogleAd slot="5507812628" style={{ display: "inline-block", height: "250px", width: "250px" }} />
-        </div> */}
+        <div className="block md:hidden justify-center my-6">
+          <GoogleAd
+            slot="5507812628"
+            style={{
+              margin: "0 auto",
+              width: "300px",
+              height: "250px",
+            }}
+          />
+        </div>
 
         {/* Receitas em destaque */}
         <Suspense>
@@ -73,13 +86,27 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* <div className="hidden md:flex justify-center my-6">
-          <GoogleAd slot="4749264723" style={{ display: "inline-block", height: "90px", width: "728px" }} />
+        <div className="hidden md:block justify-center my-6">
+          <GoogleAd
+            slot="4749264723"
+            style={{
+              margin: "0 auto",
+              width: "728px",
+              height: "90px",
+            }}
+          />
         </div>
 
-        <div className="flex md:hidden justify-center my-6">
-          <GoogleAd slot="5507812628" style={{ display: "inline-block", height: "250px", width: "250px" }} />
-        </div> */}
+        <div className="block md:hidden justify-center my-6">
+          <GoogleAd
+            slot="5507812628"
+            style={{
+              margin: "0 auto",
+              width: "300px",
+              height: "250px",
+            }}
+          />
+        </div>
       </SequentialLoader>
     </>
   );

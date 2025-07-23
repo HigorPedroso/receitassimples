@@ -113,10 +113,9 @@ export default function GoogleAd({
       {canRender && !loadedOnce && (
         <ins
           className="adsbygoogle"
-          style={{ display: "block", width: "100%", height: "100%" }}
           data-ad-client="ca-pub-7861501292446252"
           data-ad-slot={slot}
-          data-ad-format={format}
+          data-ad-format="auto"
           data-full-width-responsive={responsive ? "true" : "false"}
           data-adtest="on"
         />

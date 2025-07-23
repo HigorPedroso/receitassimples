@@ -55,10 +55,10 @@ const RecipesPage = () => {
   return (
     <div className="max-w-7xl mx-auto py-4 md:py-8 px-2 md:px-4">
       <div className="hidden md:flex justify-center my-6">
-              {/* <GoogleAd 
+              <GoogleAd 
                 slot="9073337321" 
                 style={{ display: 'inline-block', width: '728px', height: '90px' }} 
-              /> */}
+              />
             </div>
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6 md:mb-8">
         <div>
@@ -177,9 +177,9 @@ const RecipesPage = () => {
                   
                   {/* Anúncio para desktop */}
                   <div className="hidden md:block">
-                    {/* <GoogleAd 
+                    <GoogleAd 
                       slot="3333925485" 
-                    /> */}
+                    />
                   </div>
                 </div>
               )}
