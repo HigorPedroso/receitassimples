@@ -34,12 +34,9 @@ export default function Home() {
             width={728}
             height={90}
             display="inline-block"
-            style={{
-              margin: "0 auto",
-            }}
+            style={{ margin: "0 auto" }}
           />
         </div>
-
         <div className="block md:hidden justify-center my-6">
           <GoogleAd
             slot="5507812628"
