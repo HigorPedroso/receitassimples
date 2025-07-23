@@ -35,6 +35,7 @@ export default function GoogleAd({
       ) {
         try {
           console.log(`Initializing ad slot: ${slot} with ID: ${uniqueId.current}`);
+          // Usando type assertion para evitar o erro
           (window.adsbygoogle = window.adsbygoogle || []).push({});
           isInitialized.current = true;
         } catch (e) {
@@ -93,13 +94,8 @@ export default function GoogleAd({
   );
 }
 
-// Tipagem específica para adsbygoogle para evitar uso de 'any'
-interface AdSenseAPI {
-  push(params: Record<string, unknown>): number;
-}
-
 declare global {
   interface Window {
-    adsbygoogle: AdSenseAPI[];
+    adsbygoogle: Array<Record<string, unknown>>;
   }
 }
