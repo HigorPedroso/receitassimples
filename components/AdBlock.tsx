@@ -11,6 +11,7 @@ declare global {
 export default function AdBlock() {
   return (
     <>
+    
       {/* Script do AdSense */}
       <Script
         id="adsense-script"
