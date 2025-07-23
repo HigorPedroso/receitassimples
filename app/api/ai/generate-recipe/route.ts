@@ -28,7 +28,7 @@ Título: ${title}
 O formato exato da resposta JSON deve conter os seguintes campos, todos obrigatórios:
 
 - title: o título da receita, focado em SEO e Google Discover.
-- description: um texto com dois parágrafos longos, otimizados para SEO e Google Discover, que descreva a receita de forma detalhada e envolvente.
+- description: otimizados para SEO e Google Discover, que descreva a receita de forma detalhada e envolvente.
 - ingredients: lista com todos os ingredientes usados, em formato de array.
 - steps: lista com todas as etapas do modo de preparo, em formato de array.
 - calories: número total de calorias.
