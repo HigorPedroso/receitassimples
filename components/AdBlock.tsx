@@ -4,7 +4,7 @@ import Script from 'next/script';
 
 declare global {
   interface Window {
-    adsbygoogle: unknown[];
+    adsbygoogle: Array<Record<string, unknown>>;
   }
 }
 

@@ -99,3 +99,9 @@ declare global {
     adsbygoogle: Array<Record<string, unknown>>;
   }
 }
+
+// declare global {
+//   interface Window {
+//     adsbygoogle: unknown[];
+//   }
+// }
