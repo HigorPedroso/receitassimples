@@ -50,27 +50,25 @@ export default function Home() {
           />
         </div>
         <CategoriesSection />
-        <div className="hidden md:block justify-center my-6">
+         {/* Versão desktop - centralizado */}
+        <div className="hidden md:flex justify-center my-6 w-full">
           <GoogleAd
             slot="4749264723"
             width={728}
             height={90}
-            display="inline-block"
-            style={{
-              margin: "0 auto",
-            }}
+            display="block"
+            style={{ margin: "0 auto" }}
           />
         </div>
 
-        <div className="block md:hidden justify-center my-6">
+        {/* Versão mobile - centralizado */}
+        <div className="flex md:hidden justify-center my-6 w-full">
           <GoogleAd
             slot="5507812628"
             width={300}
             height={250}
-            display="inline-block"
-            style={{
-              margin: "0 auto",
-            }}
+            display="block"
+            style={{ margin: "0 auto" }}
           />
         </div>
 
@@ -88,27 +86,25 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="hidden md:block justify-center my-6">
+         {/* Versão desktop - centralizado */}
+        <div className="hidden md:flex justify-center my-6 w-full">
           <GoogleAd
             slot="4749264723"
             width={728}
             height={90}
-            display="inline-block"
-            style={{
-              margin: "0 auto",
-            }}
+            display="block"
+            style={{ margin: "0 auto" }}
           />
         </div>
 
-        <div className="block md:hidden justify-center my-6">
+        {/* Versão mobile - centralizado */}
+        <div className="flex md:hidden justify-center my-6 w-full">
           <GoogleAd
             slot="5507812628"
             width={300}
             height={250}
-            display="inline-block"
-            style={{
-              margin: "0 auto",
-            }}
+            display="block"
+            style={{ margin: "0 auto" }}
           />
         </div>
       </SequentialLoader>

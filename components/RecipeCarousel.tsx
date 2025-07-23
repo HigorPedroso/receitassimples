@@ -249,7 +249,7 @@ export default function RecipeCarousel() {
       />
       <section
         aria-label="Receitas em Destaque"
-        className="relative max-w-6xl mx-auto px-2 md:px-4 py-4 md:py-8 mb-8 md:mb-12"
+        className="relative max-w-6xl mx-auto px-2 md:px-4 py-4 md:py-8 mb-2 md:mb-12"
         itemScope
         itemType="https://schema.org/ItemList"
       >

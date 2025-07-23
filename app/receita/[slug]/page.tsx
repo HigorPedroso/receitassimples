@@ -257,10 +257,10 @@ export default async function RecipePage({
 
         <header className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
           <div className="max-w-2xl">
-            <h1 className="text-xl md:text-4xl font-bold mb-2 md:mb-4">
+            <h1 className="text-2xl md:text-4xl font-bold mb-3 md:mb-4 leading-tight tracking-tight">
               {recipe.title}
             </h1>
-            <p className="text-sm md:text-base text-gray-600 whitespace-pre-line">
+            <p className="text-base md:text-base text-gray-700 whitespace-pre-line leading-relaxed">
               {recipe.description?.split("<br>").join("\n")}
             </p>
           </div>
