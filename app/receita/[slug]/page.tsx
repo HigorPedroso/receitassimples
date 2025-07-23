@@ -455,7 +455,7 @@ export default async function RecipePage({
                 slot="9003170668"
                 style={{
                   display: "inline-block",
-                  width: "250px",
+                  width: "350px",
                   height: "250px",
                 }}
               />

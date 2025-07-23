@@ -219,8 +219,7 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                   {/* Anúncio para dispositivos móveis */}
                   <div className="md:hidden">
                     <GoogleAd 
-                      slot="9003170668" 
-                      style={{ display: 'inline-block', width: '250px', height: '250px' }} 
+                      slot="9003170668"
                     />
                   </div>
                   

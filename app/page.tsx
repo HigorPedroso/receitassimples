@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import RecipeCarousel from "@/components/RecipeCarousel";
-import SequentialLoader from "@/components/SequentialLoader";
 import CategoriesSection from "@/components/CategoriesSection";
 import GoogleAd from "@/components/GoogleAd";
 
@@ -24,9 +23,6 @@ export default function Home() {
       >
         <RecipeCarousel />
       </Suspense>
-
-      {/* Conteúdo posterior só carrega depois do carrossel */}
-      <SequentialLoader>
         {/* Anúncios movidos para depois do conteúdo crítico */}
         {/* Versão desktop - centralizado */}
         <div className="hidden md:flex justify-center my-6 w-full">
@@ -107,7 +103,6 @@ export default function Home() {
             style={{ margin: "0 auto" }}
           />
         </div>
-      </SequentialLoader>
     </>
   );
 }
