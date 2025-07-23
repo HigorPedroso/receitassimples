@@ -18,7 +18,7 @@ async function getRecipe(slug: string) {
 
     const encodedSlug = encodeURIComponent(slug);
     const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
-      next: { revalidate: 3600 }, // Cache for 1 hour
+      next: { revalidate: 3600 },
       headers: {
         "Content-Type": "application/json",
       },
@@ -72,10 +72,10 @@ async function getRecipeRating(slug: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   // Observe que params não é mais uma Promise
-  const { slug } = params;
+  const { slug } = await params;
   const recipe = await getRecipe(slug);
 
   if (!recipe) {
