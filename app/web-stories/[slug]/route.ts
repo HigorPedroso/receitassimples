@@ -545,7 +545,8 @@ export async function GET(
               "data-ad-client": "ca-pub-7861501292446252",
               "data-ad-slot": "7212109670",
               "data-ad-format":"auto",
-              "data-full-width-responsive": "true"
+              "data-full-width-responsive": "true",
+              "data-adtest":"on"
             }
           }
         </script>
