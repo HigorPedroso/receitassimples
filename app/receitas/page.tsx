@@ -168,16 +168,9 @@ const RecipesPage = () => {
               {(index + 1) % 8 === 0 && index < currentRecipes.length - 1 && (
                 <div className="col-span-2 lg:col-span-4 flex justify-center my-6">
                   {/* Anúncio para dispositivos móveis */}
-                  <div className="md:hidden">
+                  <div>
                     <GoogleAd 
                       slot="9003170668" 
-                    />
-                  </div>
-                  
-                  {/* Anúncio para desktop */}
-                  <div className="hidden md:block">
-                    <GoogleAd 
-                      slot="3333925485" 
                     />
                   </div>
                 </div>

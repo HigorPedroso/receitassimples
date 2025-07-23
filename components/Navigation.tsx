@@ -140,12 +140,12 @@ export default function Navigation() {
                     <source
                       media="(max-width: 767px)"
                       type="image/webp"
-                      srcSet="/images/logo.webp"
+                      srcSet="/images/logo-mobile.webp"
                     />
                     {/* Versão PNG fallback para mobile */}
                     <source
                       media="(max-width: 767px)"
-                      srcSet="/images/logo.png"
+                      srcSet="/images/logo-mobile.png"
                     />
                     {/* Versão WebP para desktop */}
                     <source
