@@ -126,7 +126,6 @@ export default function GoogleAd({
           width: width ? `${width}px` : "100%",
           height: height ? `${height}px` : "auto",
         }}
-        data-adtest= "on"
         />
       )}
     </div>
