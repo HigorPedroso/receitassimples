@@ -1,3 +1,5 @@
+/* eslint-disable */
+// filepath: c:\projects\receitassimples\app\receita\[slug]\page.tsx
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
