@@ -68,13 +68,14 @@ async function getRecipeRating(slug: string) {
   }
 }
 
-// Add generateMetadata function before the RecipePage component
+// Modifique a função generateMetadata para garantir que está funcionando corretamente
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 }): Promise<Metadata> {
-  const { slug } = await params;
+  // Observe que params não é mais uma Promise
+  const { slug } = params;
   const recipe = await getRecipe(slug);
 
   if (!recipe) {
@@ -100,7 +101,7 @@ export async function generateMetadata({
 
   return {
     title: fullTitle,
-    description,
+    description, // Metadescrição
     keywords: [
       recipe.title.toLowerCase(),
       "receita",
@@ -151,8 +152,21 @@ export default async function RecipePage({
 
   await recordView(slug);
 
+  const description = `Aprenda a fazer ${
+    recipe.title.split(":")[0]
+  } de forma simples e prática! Receita ${
+    recipe.difficulty === "easy"
+      ? "fácil"
+      : recipe.difficulty === "medium"
+      ? "média"
+      : "elaborada"
+  } pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
+
   return (
     <Suspense fallback={<Loading />}>
+      <head>
+        <meta name="description" content={description} />
+      </head>
       <article
         className="max-w-4xl mx-auto py-4 md:py-8 px-2 md:px-4"
         itemType="https://schema.org/Recipe"
