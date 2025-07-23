@@ -68,14 +68,14 @@ async function getRecipeRating(slug: string) {
   }
 }
 
-// Tipagem corrigida para params
+// Solução que prioriza SEO
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string }; // ✅ Tipagem correta para params
+  params: { slug: string };
 }): Promise<Metadata> {
-  // Não precisa mais de await para params
-  const { slug } = params;
+  // Usando tipo correto para SEO
+  const { slug } = params as { slug: string };
   const recipe = await getRecipe(slug);
 
   if (!recipe) {
@@ -140,9 +140,9 @@ export async function generateMetadata({
 export default async function RecipePage({
   params,
 }: {
-  params: { slug: string }; // ✅ Deve ser igual à tipagem em generateMetadata
+  params: { slug: string }; 
 }) {
-  const { slug } = params; // ✅ Sem await aqui
+  const { slug } = params as { slug: string };
   const recipe = await getRecipe(slug);
   const ratingData = await getRecipeRating(slug);
 
