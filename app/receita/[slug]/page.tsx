@@ -156,7 +156,7 @@ export default async function RecipePage({
         ? "média"
         : "elaborada"
     } ` +
-    `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
+    `pronta em ${recipe.preparationTime} minutos.`;
 
   if (!recipe) {
     notFound();
@@ -233,23 +233,15 @@ export default async function RecipePage({
                       worstRating: "1",
                     }
                   : undefined,
-              nutrition: recipe.nutrition
-                ? {
-                    "@type": "NutritionInformation",
-                    calories: `${recipe.nutrition.calories} calories`,
-                    fatContent: `${recipe.nutrition.fat} g`,
-                    proteinContent: `${recipe.nutrition.protein} g`,
-                    carbohydrateContent: `${recipe.nutrition.carbohydrates} g`,
-                    servingSize: `${recipe.servings} porção`,
-                  }
-                : {
-                    undefined,
-                    calories: "350 calories",
-                    fatContent: "12 g",
-                    proteinContent: "8 g",
-                    carbohydrateContent: "45 g",
-                    servingSize: "1 porção",
-                  },
+              nutrition: {
+                "@type": "NutritionInformation",
+                calories: `${recipe.calories || 0} calories`,
+                proteinContent: `${recipe.proteins || 0} g`,
+                carbohydrateContent: `${recipe.carbohydrates || 0} g`,
+                // Como não há campo "fat" no schema, podemos omiti-lo ou usar um valor padrão
+                fatContent: "0 g",
+                servingSize: `${recipe.servings} porção`,
+              },
             }),
           }}
         />
