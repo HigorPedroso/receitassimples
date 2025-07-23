@@ -75,7 +75,7 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   // Usando tipo correto para SEO
-  const { slug } = params as { slug: string };
+  const slug = params.slug;
   const recipe = await getRecipe(slug);
 
   if (!recipe) {
@@ -142,7 +142,7 @@ export default async function RecipePage({
 }: {
   params: { slug: string }; 
 }) {
-  const { slug } = params as { slug: string };
+  const slug = params.slug;
   const recipe = await getRecipe(slug);
   const ratingData = await getRecipeRating(slug);
 
