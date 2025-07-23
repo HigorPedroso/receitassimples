@@ -98,15 +98,6 @@ export default async function RootLayout({
           {children}
         </ClientLayout>
 
-        {/* Script de inicialização do AdSense */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (adsbygoogle = window.adsbygoogle || []).push({});
-            `
-          }}
-        ></script>
-
         {/* Skip to main content link for accessibility */}
         <a
           href="#main-content"

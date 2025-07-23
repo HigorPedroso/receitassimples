@@ -328,10 +328,10 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        <GoogleAd
+        {/* <GoogleAd
           slot="4365851849"
           style={{ margin: "10px 0" }}
-        />
+        /> */}
 
         <section
           className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 "
@@ -463,7 +463,7 @@ export default async function RecipePage({
               </div>
             )}
 
-            <div className="flex justify-center my-6">
+            {/* <div className="flex justify-center my-6">
               <GoogleAd
                 slot="9003170668"
                 style={{
@@ -472,7 +472,7 @@ export default async function RecipePage({
                   height: "250px",
                 }}
               />
-            </div>
+            </div> */}
 
             {recipe.keywords?.slice(0, 1).map((keyword: string) => (
               <Link
@@ -538,10 +538,10 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <GoogleAd
+        {/* <GoogleAd
           slot="4912646754"
           style={{ margin: "10px 0" }}
-        />
+        /> */}
 
         {recipe.tips && (
           <div className="mt-8">
@@ -605,10 +605,10 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-        <GoogleAd
+        {/* <GoogleAd
           slot="2679071946"
           style={{ margin: "10px 0" }}
-        />
+        /> */}
 
         <div className="mt-4 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">

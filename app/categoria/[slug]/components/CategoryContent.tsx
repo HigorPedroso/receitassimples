@@ -86,10 +86,10 @@ export default function CategoryContent({ params }: { params: { slug: string } }
     <div className="max-w-7xl mx-auto py-4 md:py-8 px-2 md:px-4">
       {/* Anúncio apenas para desktop no topo da página */}
       <div className="hidden md:flex justify-center my-6">
-        <GoogleAd 
+        {/* <GoogleAd 
           slot="9073337321" 
           style={{ display: 'inline-block', width: '728px', height: '90px' }}
-        />
+        /> */}
       </div>
       
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
@@ -218,17 +218,17 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                 <div className="col-span-2 lg:col-span-4 flex justify-center my-6">
                   {/* Anúncio para dispositivos móveis */}
                   <div className="md:hidden">
-                    <GoogleAd 
+                    {/* <GoogleAd 
                       slot="9003170668" 
                       style={{ display: 'inline-block', width: '250px', height: '250px' }} 
-                    />
+                    /> */}
                   </div>
                   
                   {/* Anúncio para desktop */}
                   <div className="hidden md:block">
-                    <GoogleAd 
+                    {/* <GoogleAd 
                       slot="3333925485" 
-                    />
+                    /> */}
                   </div>
                 </div>
               )}

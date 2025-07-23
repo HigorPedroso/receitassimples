@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface GoogleAdProps {
   slot: string;
@@ -18,47 +18,77 @@ export default function GoogleAd({
   testMode = false,
 }: GoogleAdProps) {
   const adRef = useRef<HTMLDivElement>(null);
-  const isInitialized = useRef(false);
+  const [canRender, setCanRender] = useState(false);
+  const [loadedOnce, setLoadedOnce] = useState(false);
   const uniqueId = useRef(`ad-${slot}-${Math.random().toString(36).substring(2, 9)}`);
 
+  // Aguarda o componente estar visível
   useEffect(() => {
-    // Verifica se já foi inicializado para prevenir duplicações
-    if (isInitialized.current) return;
+    if (!adRef.current) return;
 
-    // Função para inicializar o anúncio apenas uma vez
-    const initAd = () => {
-      if (
-        adRef.current &&
-        adRef.current.querySelector('.adsbygoogle') && 
-        typeof window !== "undefined" &&
-        window.adsbygoogle
-      ) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !loadedOnce) {
+          setCanRender(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(adRef.current);
+
+    return () => observer.disconnect();
+  }, [loadedOnce]);
+
+  // Executa adsbygoogle.push() apenas uma vez
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!canRender || loadedOnce) return;
+
+    const tryInjectAd = () => {
+      // Verificar se já existe um atributo data-adsbygoogle-status
+      const ins = adRef.current?.querySelector("ins.adsbygoogle") as HTMLElement;
+
+      if (ins && !ins.getAttribute("data-adsbygoogle-status")) {
         try {
           console.log(`Initializing ad slot: ${slot} with ID: ${uniqueId.current}`);
-          // Usando type assertion para evitar o erro
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-          isInitialized.current = true;
+          // Adicionar um pequeno atraso para garantir que o DOM esteja completamente pronto
+          setTimeout(() => {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+            setLoadedOnce(true);
+          }, 100);
         } catch (e) {
           console.error("Adsense Error", e);
         }
       }
     };
 
-    // Tenta inicializar uma vez imediatamente
-    if (document.readyState === 'complete') {
-      initAd();
-    } else {
-      // Ou aguarda o carregamento completo da página
-      window.addEventListener('load', initAd);
-    }
-
-    // Limpa o evento quando o componente é desmontado
-    return () => {
-      window.removeEventListener('load', initAd);
+    // Verificar se o elemento tem dimensões válidas
+    const checkDimensions = () => {
+      if (adRef.current) {
+        const rect = adRef.current.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          tryInjectAd();
+        } else {
+          // Se o elemento não tiver dimensões, tente novamente em 200ms
+          setTimeout(checkDimensions, 200);
+        }
+      }
     };
-  }, [slot]);
 
-  // Se estiver em modo de teste, renderize apenas um placeholder
+    // Aguardar que a página esteja totalmente carregada
+    if (document.readyState === "complete") {
+      checkDimensions();
+    } else {
+      const onLoad = () => {
+        checkDimensions();
+        window.removeEventListener("load", onLoad);
+      };
+      window.addEventListener("load", onLoad);
+    }
+  }, [canRender, loadedOnce, slot]);
+
   if (testMode) {
     return (
       <div
@@ -72,23 +102,25 @@ export default function GoogleAd({
           minHeight: "250px",
         }}
       >
-        <p>Anúncio (Modo de Teste - Não contabilizado)</p>
+        <p>Anúncio (Modo de Teste)</p>
         <p>Slot: {slot}</p>
       </div>
     );
   }
 
-  // Em produção, renderize o script do Google Adsense
   return (
-    <div ref={adRef} style={{...style, minHeight: "250px"}} id={uniqueId.current}>
-      <ins
-        className="adsbygoogle"
-        data-ad-client="ca-pub-7861501292446252"
-        data-ad-slot={slot}
-        data-ad-format={format}
-        data-full-width-responsive={responsive ? "true" : "false"}
-        data-adtest="on"
-      />
+    <div ref={adRef} style={{ ...style, minHeight: "250px" }} id={uniqueId.current}>
+      {canRender && !loadedOnce && (
+        <ins
+          className="adsbygoogle"
+          style={{ display: "block", width: "100%", height: "100%" }}
+          data-ad-client="ca-pub-7861501292446252"
+          data-ad-slot={slot}
+          data-ad-format={format}
+          data-full-width-responsive={responsive ? "true" : "false"}
+          data-adtest="on"
+        />
+      )}
     </div>
   );
 }
@@ -98,9 +130,3 @@ declare global {
     adsbygoogle: Array<Record<string, unknown>>;
   }
 }
-
-// declare global {
-//   interface Window {
-//     adsbygoogle: unknown[];
-//   }
-// }
