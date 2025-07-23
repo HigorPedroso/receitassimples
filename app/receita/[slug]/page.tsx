@@ -68,14 +68,14 @@ async function getRecipeRating(slug: string) {
   }
 }
 
-// Modifique a função generateMetadata para garantir que está funcionando corretamente
+// Tipagem corrigida para params
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string }; // ✅ Tipagem correta para params
 }): Promise<Metadata> {
-  // Observe que params não é mais uma Promise
-  const { slug } = await params;
+  // Não precisa mais de await para params
+  const { slug } = params;
   const recipe = await getRecipe(slug);
 
   if (!recipe) {
@@ -140,11 +140,24 @@ export async function generateMetadata({
 export default async function RecipePage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string }; // ✅ Deve ser igual à tipagem em generateMetadata
 }) {
-  const { slug } = await params;
+  const { slug } = params; // ✅ Sem await aqui
   const recipe = await getRecipe(slug);
   const ratingData = await getRecipeRating(slug);
+
+  const description =
+    `Aprenda a fazer ${
+      recipe.title.split(":")[0]
+    } de forma simples e prática! ` +
+    `Receita ${
+      recipe.difficulty === "easy"
+        ? "fácil"
+        : recipe.difficulty === "medium"
+        ? "média"
+        : "elaborada"
+    } ` +
+    `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
 
   if (!recipe) {
     notFound();
@@ -171,7 +184,7 @@ export default async function RecipePage({
               },
               name: recipe.title,
               image: [recipe.imageUrl],
-              description: recipe.description,
+              description: description,
               datePublished: recipe.createdAt,
               dateModified: recipe.updatedAt,
               keywords: [
