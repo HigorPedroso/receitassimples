@@ -97,6 +97,7 @@ export default function GoogleAd({
             height: height ? `${height}px` : "auto",
             ...style,
           }}
+          data-adtest="on"
         />
       )}
     </div>
