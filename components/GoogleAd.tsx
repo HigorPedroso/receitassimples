@@ -83,7 +83,6 @@ export default function GoogleAd({
     <div ref={adRef} style={{...style, minHeight: "250px"}} id={uniqueId.current}>
       <ins
         className="adsbygoogle"
-        style={{ display: "block", height: "100%", width: "100%" }}
         data-ad-client="ca-pub-7861501292446252"
         data-ad-slot={slot}
         data-ad-format={format}
