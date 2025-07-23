@@ -169,10 +169,10 @@ const RecipesPage = () => {
                 <div className="col-span-2 lg:col-span-4 flex justify-center my-6">
                   {/* Anúncio para dispositivos móveis */}
                   <div className="md:hidden">
-                    {/* <GoogleAd 
+                    <GoogleAd 
                       slot="9003170668" 
                       style={{ display: 'inline-block', width: '250px', height: '250px' }} 
-                    /> */}
+                    />
                   </div>
                   
                   {/* Anúncio para desktop */}

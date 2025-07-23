@@ -216,9 +216,9 @@ const SearchPage = () => {
                   
                   {/* Anúncio para desktop */}
                   <div className="hidden md:block">
-                    {/* <GoogleAd 
+                    <GoogleAd 
                       slot="3333925485" 
-                    /> */}
+                    />
                   </div>
                 </div>
               )}
