@@ -109,7 +109,7 @@ export default function GoogleAd({
   }
 
   return (
-    <div ref={adRef} style={{ ...style, minHeight: "250px" }} id={uniqueId.current}>
+    <div ref={adRef} id={uniqueId.current}>
       {canRender && !loadedOnce && (
         <ins
           className="adsbygoogle"
