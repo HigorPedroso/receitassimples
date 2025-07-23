@@ -328,10 +328,10 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        {/* <GoogleAd
+        <GoogleAd
           slot="4365851849"
           style={{ margin: "10px 0" }}
-        /> */}
+        />
 
         <section
           className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 "
