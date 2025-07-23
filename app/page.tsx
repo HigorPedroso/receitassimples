@@ -31,10 +31,11 @@ export default function Home() {
         <div className="hidden md:block justify-center my-6">
           <GoogleAd
             slot="4749264723"
+            width={728}
+            height={90}
+            display="inline-block"
             style={{
               margin: "0 auto",
-              width: "728px",
-              height: "90px",
             }}
           />
         </div>
@@ -42,10 +43,11 @@ export default function Home() {
         <div className="block md:hidden justify-center my-6">
           <GoogleAd
             slot="5507812628"
+            width={300}
+            height={250}
+            display="inline-block"
             style={{
               margin: "0 auto",
-              width: "300px",
-              height: "250px",
             }}
           />
         </div>
@@ -53,10 +55,11 @@ export default function Home() {
         <div className="hidden md:block justify-center my-6">
           <GoogleAd
             slot="4749264723"
+            width={728}
+            height={90}
+            display="inline-block"
             style={{
               margin: "0 auto",
-              width: "728px",
-              height: "90px",
             }}
           />
         </div>
@@ -64,10 +67,11 @@ export default function Home() {
         <div className="block md:hidden justify-center my-6">
           <GoogleAd
             slot="5507812628"
+            width={300}
+            height={250}
+            display="inline-block"
             style={{
               margin: "0 auto",
-              width: "300px",
-              height: "250px",
             }}
           />
         </div>
@@ -89,10 +93,11 @@ export default function Home() {
         <div className="hidden md:block justify-center my-6">
           <GoogleAd
             slot="4749264723"
+            width={728}
+            height={90}
+            display="inline-block"
             style={{
               margin: "0 auto",
-              width: "728px",
-              height: "90px",
             }}
           />
         </div>
@@ -100,10 +105,11 @@ export default function Home() {
         <div className="block md:hidden justify-center my-6">
           <GoogleAd
             slot="5507812628"
+            width={300}
+            height={250}
+            display="inline-block"
             style={{
               margin: "0 auto",
-              width: "300px",
-              height: "250px",
             }}
           />
         </div>

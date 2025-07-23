@@ -8,6 +8,9 @@ interface GoogleAdProps {
   style?: React.CSSProperties;
   responsive?: boolean;
   testMode?: boolean;
+  width?: number;
+  height?: number;
+  display?: string;
 }
 
 export default function GoogleAd({
@@ -15,6 +18,9 @@ export default function GoogleAd({
   style = {},
   responsive = true,
   testMode = false,
+  width,
+  height,
+  display
 }: GoogleAdProps) {
   const adRef = useRef<HTMLDivElement>(null);
   const [canRender, setCanRender] = useState(false);
@@ -115,6 +121,12 @@ export default function GoogleAd({
           data-ad-client="ca-pub-7861501292446252"
           data-ad-slot={slot}
           data-full-width-responsive={responsive ? "true" : "false"}
+          style={{
+          display: display ? display: "block",
+          width: width ? `${width}px` : "100%",
+          height: height ? `${height}px` : "auto",
+        }}
+        data-adtest= "on"
         />
       )}
     </div>
