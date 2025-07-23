@@ -152,16 +152,6 @@ export default async function RecipePage({
 
   await recordView(slug);
 
-  const description = `Aprenda a fazer ${
-    recipe.title.split(":")[0]
-  } de forma simples e prática! Receita ${
-    recipe.difficulty === "easy"
-      ? "fácil"
-      : recipe.difficulty === "medium"
-      ? "média"
-      : "elaborada"
-  } pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
-
   return (
     <Suspense fallback={<Loading />}>
       <article

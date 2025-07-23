@@ -115,7 +115,7 @@ export default function GoogleAd({
           className="adsbygoogle"
           data-ad-client="ca-pub-7861501292446252"
           data-ad-slot={slot}
-          data-ad-format="auto"
+          data-ad-format={format}
           data-full-width-responsive={responsive ? "true" : "false"}
           data-adtest="on"
         />
