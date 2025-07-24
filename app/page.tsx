@@ -51,6 +51,7 @@ export default function Home() {
           <GoogleAd
             slot="7147782061"
             dynamicSize={true}
+            width={728}
           />
         </div>
 
