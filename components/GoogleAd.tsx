@@ -93,11 +93,11 @@ export default function GoogleAd({
           className="adsbygoogle"
           data-ad-client="ca-pub-7861501292446252"
           data-ad-slot={slot}
-          data-full-width-responsive={responsive ? "true" : "false"}
-          data-ad-format={dynamicSize ? format || "auto" : undefined}
+          data-full-width-responsive={dynamicSize ? "true" : responsive ? "true" : "false"}
+          data-ad-format={dynamicSize ? "auto" : format}
           style={{
-            display: display ?? "inline-block",
-            // Se dynamicSize=true, usa dimensões automáticas, caso contrário usa as dimensões fornecidas
+            display: dynamicSize ? "block" : display ?? "inline-block",
+            // Se dynamicSize=true, usa configurações para anúncios responsivos automáticos
             width: dynamicSize ? "100%" : width ? `${width}px` : "100%",
             height: dynamicSize ? "auto" : height ? `${height}px` : "auto",
             ...style,
