@@ -21,6 +21,7 @@ export default function GoogleAd({
   width,
   height,
   display,
+  format
 }: GoogleAdProps) {
   const adRef = useRef<HTMLDivElement>(null);
   const [canRender, setCanRender] = useState(false);
@@ -98,6 +99,7 @@ export default function GoogleAd({
             ...style,
           }}
           data-adtest="on"
+          data-ad-format={format ? format : ""}
         />
       )}
     </div>

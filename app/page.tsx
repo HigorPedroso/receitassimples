@@ -49,10 +49,10 @@ export default function Home() {
          {/* Versão desktop - centralizado */}
         <div className="hidden md:flex justify-center my-6 w-full">
           <GoogleAd
-            slot="4749264723"
-            width={728}
-            height={90}
+            slot="7147782061"
             display="block"
+            format="auto"
+            responsive={true}
             style={{ margin: "0 auto" }}
           />
         </div>
