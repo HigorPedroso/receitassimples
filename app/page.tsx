@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import RecipeCarousel from "@/components/RecipeCarousel";
 import CategoriesSection from "@/components/CategoriesSection";
 import GoogleAd from "@/components/GoogleAd";
+import AdBlock from "@/components/AdBlock";
 
 // Carregamento lazy para componentes não críticos
 const FeaturedRecipes = dynamic(() => import("@/components/FeaturedRecipes"), {
@@ -48,12 +49,8 @@ export default function Home() {
         <CategoriesSection />
          {/* Versão desktop - centralizado */}
         <div className="hidden md:flex justify-center my-6 w-full">
-          <GoogleAd
+          <AdBlock
             slot="7147782061"
-            display="block"
-            format="auto"
-            responsive={true}
-            style={{ margin: "0 auto" }}
           />
         </div>
 

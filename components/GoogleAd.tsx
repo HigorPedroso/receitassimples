@@ -99,7 +99,6 @@ export default function GoogleAd({
             ...style,
           }}
           data-adtest="on"
-          data-ad-format={format ? format : ""}
         />
       )}
     </div>
