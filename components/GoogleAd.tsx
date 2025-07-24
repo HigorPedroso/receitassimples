@@ -102,7 +102,7 @@ export default function GoogleAd({
             height: dynamicSize ? "auto" : height ? `${height}px` : "auto",
             ...style,
           }}
-          data-adtest="on"
+          //data-adtest="on"
         />
       )}
     </div>
