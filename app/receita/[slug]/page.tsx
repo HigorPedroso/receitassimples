@@ -319,7 +319,7 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        <div className="my-6">
+        <div>
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -539,7 +539,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-         <div className="my-6">
+         <div >
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -616,7 +616,7 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-         <div className="my-6">
+         <div>
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
