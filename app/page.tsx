@@ -47,13 +47,12 @@ export default function Home() {
         </div>
         <CategoriesSection />
          {/* Versão desktop - centralizado */}
-        <div className="hidden md:flex justify-center my-6 w-full">
-          <GoogleAd
-            slot="7147782061"
-            dynamicSize={true}
-            width={728}
-          />
-        </div>
+        <div className="hidden md:flex justify-center my-6 w-full min-h-[250px]">
+  <GoogleAd
+    slot="7147782061"
+    dynamicSize={true}
+  />
+</div>
 
         {/* Versão mobile - centralizado */}
         <div className="flex md:hidden justify-center my-6 w-full">
