@@ -319,7 +319,7 @@ export default async function RecipePage({
           </aside>
         </header>
 
-        <div>
+        <div className="my-6">
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -335,7 +335,7 @@ export default async function RecipePage({
         <GoogleAd slot="4365851849" style={{ margin: "10px 0" }} />
 
         <section
-          className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 "
+          className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-2 "
           aria-label="Informações da receita"
         >
           <div className="bg-white p-3 md:p-4 rounded-lg shadow text-center">
@@ -539,7 +539,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-         <div >
+         <div className="my-6">
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -555,7 +555,7 @@ export default async function RecipePage({
         <GoogleAd slot="4912646754" style={{ margin: "10px 0" }} />
 
         {recipe.tips && (
-          <div className="mt-8">
+          <div className="mt-8 md:mt-2">
             <div className="bg-white p-6 rounded-lg shadow-md">
               <h2 className="text-2xl font-bold mb-6 flex items-center">
                 <svg
@@ -616,7 +616,7 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-         <div>
+         <div className="my-6">
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -631,7 +631,7 @@ export default async function RecipePage({
 
         <GoogleAd slot="2679071946" style={{ margin: "10px 0" }} />
 
-        <div className="mt-4 md:mt-12">
+        <div className="mt-4 md:mt-2">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
             Receitas Relacionadas
           </h2>
