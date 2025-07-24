@@ -11,6 +11,7 @@ interface GoogleAdProps {
   width?: number;
   height?: number;
   display?: string;
+  dynamicSize?: boolean; // Nova propriedade para controlar o comportamento de dimensionamento
 }
 
 export default function GoogleAd({
@@ -21,7 +22,8 @@ export default function GoogleAd({
   width,
   height,
   display,
-  format
+  format,
+  dynamicSize = false // Por padrão, usará width e height quando fornecidos
 }: GoogleAdProps) {
   const adRef = useRef<HTMLDivElement>(null);
   const [canRender, setCanRender] = useState(false);
@@ -92,10 +94,12 @@ export default function GoogleAd({
           data-ad-client="ca-pub-7861501292446252"
           data-ad-slot={slot}
           data-full-width-responsive={responsive ? "true" : "false"}
+          data-ad-format={dynamicSize ? format || "auto" : undefined}
           style={{
             display: display ?? "inline-block",
-            width: width ? `${width}px` : "100%",
-            height: height ? `${height}px` : "auto",
+            // Se dynamicSize=true, usa dimensões automáticas, caso contrário usa as dimensões fornecidas
+            width: dynamicSize ? "100%" : width ? `${width}px` : "100%",
+            height: dynamicSize ? "auto" : height ? `${height}px` : "auto",
             ...style,
           }}
           data-adtest="on"

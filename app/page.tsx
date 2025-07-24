@@ -49,8 +49,9 @@ export default function Home() {
         <CategoriesSection />
          {/* Versão desktop - centralizado */}
         <div className="hidden md:flex justify-center my-6 w-full">
-          <AdBlock
+          <GoogleAd
             slot="7147782061"
+            dynamicSize={true}
           />
         </div>
 
