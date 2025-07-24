@@ -1,18 +1,22 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import Pagination from '@/components/Pagination';
-import { Category } from '@/types/recipe';
-import GoogleAd from '@/components/GoogleAd';
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import Pagination from "@/components/Pagination";
+import { Category } from "@/types/recipe";
+import GoogleAd from "@/components/GoogleAd";
 
-export default function CategoryContent({ params }: { params: { slug: string } }) {
+export default function CategoryContent({
+  params,
+}: {
+  params: { slug: string };
+}) {
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [category, setCategory] = useState<Category | null>(null);
-  const [sortBy, setSortBy] = useState('newest');
+  const [sortBy, setSortBy] = useState("newest");
   const recipesPerPage = 20;
 
   interface Recipe {
@@ -26,14 +30,14 @@ export default function CategoryContent({ params }: { params: { slug: string } }
   }
 
   const createSlug = (text: string) => {
-      return text
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-    };
-  
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  };
+
   useEffect(() => {
     async function fetchData() {
       try {
@@ -43,18 +47,23 @@ export default function CategoryContent({ params }: { params: { slug: string } }
           const categoryData = data[0].category;
           setCategory({
             ...categoryData,
-            name: categoryData.name === 'not' ? 'Não sabe cozinhar' : categoryData.name
+            name:
+              categoryData.name === "not"
+                ? "Não sabe cozinhar"
+                : categoryData.name,
           });
           const recipesWithFormatting = data.map((recipe: Recipe) => ({
             ...recipe,
-            slug: createSlug(recipe.title)
+            slug: createSlug(recipe.title),
           }));
-          const sortedData = [...recipesWithFormatting].sort((a, b) => b.id - a.id);
+          const sortedData = [...recipesWithFormatting].sort(
+            (a, b) => b.id - a.id
+          );
           setRecipes(sortedData);
         }
         setIsLoading(false);
       } catch (error) {
-        console.error('Error:', error);
+        console.error("Error:", error);
         setIsLoading(false);
       }
     }
@@ -64,13 +73,13 @@ export default function CategoryContent({ params }: { params: { slug: string } }
 
   const sortRecipes = (recipes: Recipe[]) => {
     switch (sortBy) {
-      case 'newest':
+      case "newest":
         return [...recipes].sort((a, b) => Number(b.id) - Number(a.id));
-      case 'oldest':
+      case "oldest":
         return [...recipes].sort((a, b) => Number(a.id) - Number(b.id));
-      case 'a-z':
+      case "a-z":
         return [...recipes].sort((a, b) => a.title.localeCompare(b.title));
-      case 'z-a':
+      case "z-a":
         return [...recipes].sort((a, b) => b.title.localeCompare(a.title));
       default:
         return recipes;
@@ -80,18 +89,21 @@ export default function CategoryContent({ params }: { params: { slug: string } }
   const sortedRecipes = sortRecipes(recipes);
   const totalPages = Math.ceil(sortedRecipes.length / recipesPerPage);
   const startIndex = (currentPage - 1) * recipesPerPage;
-  const currentRecipes = sortedRecipes.slice(startIndex, startIndex + recipesPerPage);
+  const currentRecipes = sortedRecipes.slice(
+    startIndex,
+    startIndex + recipesPerPage
+  );
 
   return (
     <div className="max-w-7xl mx-auto py-4 md:py-8 px-2 md:px-4">
       {/* Anúncio apenas para desktop no topo da página */}
       <div className="hidden md:flex justify-center my-6">
-        <GoogleAd 
-          slot="9073337321" 
-          style={{ display: 'inline-block', width: '728px', height: '90px' }}
+        <GoogleAd
+          slot="9073337321"
+          style={{ display: "inline-block", width: "728px", height: "90px" }}
         />
       </div>
-      
+
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
         <div>
           {isLoading || !category ? (
@@ -102,18 +114,26 @@ export default function CategoryContent({ params }: { params: { slug: string } }
           ) : (
             <>
               <div className="flex items-center gap-2 text-xs md:text-sm text-gray-500 mb-2">
-                <Link href="/" className="hover:text-[#ff4800]">Home</Link>
+                <Link href="/" className="hover:text-[#ff4800]">
+                  Home
+                </Link>
                 <span>/</span>
-                <Link href="/categories" className="hover:text-[#ff4800]">Categorias</Link>
+                <Link href="/categories" className="hover:text-[#ff4800]">
+                  Categorias
+                </Link>
                 <span>/</span>
                 <span className="text-[#ff4800]">{category.name}</span>
               </div>
-              <h1 className="text-2xl md:text-4xl font-bold text-primary mb-2">{category.name}</h1>
-              <p className="text-sm md:text-base text-gray-600">Receitas da categoria</p>
+              <h1 className="text-2xl md:text-4xl font-bold text-primary mb-2">
+                {category.name}
+              </h1>
+              <p className="text-sm md:text-base text-gray-600">
+                Receitas da categoria
+              </p>
             </>
           )}
         </div>
-        
+
         <div className="grid grid-cols-2 md:flex gap-2 w-full md:w-auto">
           {isLoading ? (
             <>
@@ -125,33 +145,41 @@ export default function CategoryContent({ params }: { params: { slug: string } }
           ) : (
             <>
               <button
-                onClick={() => setSortBy('newest')}
+                onClick={() => setSortBy("newest")}
                 className={`px-3 md:px-4 py-2 rounded-lg border-2 border-[#ff4800] text-sm md:text-base ${
-                  sortBy === 'newest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                  sortBy === "newest"
+                    ? "bg-[#ff4800] text-white"
+                    : "bg-white text-[#ff4800]"
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
                 Mais recentes ↓
               </button>
               <button
-                onClick={() => setSortBy('oldest')}
+                onClick={() => setSortBy("oldest")}
                 className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
-                  sortBy === 'oldest' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                  sortBy === "oldest"
+                    ? "bg-[#ff4800] text-white"
+                    : "bg-white text-[#ff4800]"
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
                 Mais antigos ↑
               </button>
               <button
-                onClick={() => setSortBy('a-z')}
+                onClick={() => setSortBy("a-z")}
                 className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
-                  sortBy === 'a-z' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                  sortBy === "a-z"
+                    ? "bg-[#ff4800] text-white"
+                    : "bg-white text-[#ff4800]"
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
                 A-Z
               </button>
               <button
-                onClick={() => setSortBy('z-a')}
+                onClick={() => setSortBy("z-a")}
                 className={`px-4 py-2 rounded-lg border-2 border-[#ff4800] ${
-                  sortBy === 'z-a' ? 'bg-[#ff4800] text-white' : 'bg-white text-[#ff4800]'
+                  sortBy === "z-a"
+                    ? "bg-[#ff4800] text-white"
+                    : "bg-white text-[#ff4800]"
                 } hover:bg-[#ff4800] hover:text-white transition-colors`}
               >
                 Z-A
@@ -164,7 +192,10 @@ export default function CategoryContent({ params }: { params: { slug: string } }
       <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         {isLoading ? (
           [...Array(8)].map((_, i) => (
-            <div key={i} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse min-h-[320px] md:h-[380px] flex flex-col">
+            <div
+              key={i}
+              className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse min-h-[320px] md:h-[380px] flex flex-col"
+            >
               <div className="h-32 md:h-48 bg-gray-200 flex items-center justify-center">
                 <Image
                   src="/images/logo.png"
@@ -191,19 +222,23 @@ export default function CategoryContent({ params }: { params: { slug: string } }
               <Link href={`/receita/${recipe.slug}`}>
                 <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group cursor-pointer min-h-[320px] md:h-[420px] flex flex-col">
                   <div className="relative h-32 md:h-48 flex-shrink-0">
-                    <Image src={recipe.imageUrl} alt={recipe.title} fill className="object-cover" />
+                    <Image
+                      src={recipe.imageUrl}
+                      alt={recipe.title}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
                   <div className="p-3 md:p-4 flex flex-col flex-grow">
                     <h3 className="text-base md:text-lg font-semibold text-primary group-hover:text-white transition-colors md:line-clamp-2">
                       {recipe.title}
                     </h3>
                     <p className="hidden md:block text-sm text-gray-600 group-hover:text-white/90 mb-2 line-clamp-2 flex-grow">
-                      {recipe.description 
-                        ? recipe.description.length > 120 
-                          ? `${recipe.description.substring(0, 120).trim()}...` 
+                      {recipe.description
+                        ? recipe.description.length > 120
+                          ? `${recipe.description.substring(0, 120).trim()}...`
                           : recipe.description
-                        : "Descubra esta deliciosa receita!"
-                      }
+                        : "Descubra esta deliciosa receita!"}
                     </p>
                     <div className="flex justify-between text-xs md:text-sm text-gray-500 group-hover:text-white/90 mt-auto">
                       <span>{recipe.time}</span>
@@ -212,13 +247,13 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                   </div>
                 </div>
               </Link>
-              
+
               {/* Inserir anúncio após cada grupo de 8 receitas */}
               {(index + 1) % 8 === 0 && index < currentRecipes.length - 1 && (
-                <div className="col-span-2 lg:col-span-4 my-6">
-                  {/* Versão desktop - anúncio horizontal largo */}
+                <div className="col-span-2 lg:col-span-4 flex justify-center my-6">
+                  {/* Anúncio para dispositivos móveis */}
                   <div className="hidden md:flex justify-center">
-                    <GoogleAd 
+                    <GoogleAd
                       slot="9003170668"
                       width={728}
                       height={90}
@@ -226,11 +261,8 @@ export default function CategoryContent({ params }: { params: { slug: string } }
                     />
                   </div>
 
-                  {/* Versão mobile - anúncio retangular */}
-                  <div className="flex md:hidden justify-center">
-                    <GoogleAd 
-                      slot="9003170668"
-                    />
+                  <div>
+                    <GoogleAd slot="9003170668" />
                   </div>
                 </div>
               )}
@@ -250,9 +282,10 @@ export default function CategoryContent({ params }: { params: { slug: string } }
               Nenhuma receita encontrada
             </h3>
             <p className="text-gray-500 text-center mb-6 max-w-md">
-              Não encontramos nenhuma receita nesta categoria no momento. Tente novamente mais tarde ou explore outras categorias.
+              Não encontramos nenhuma receita nesta categoria no momento. Tente
+              novamente mais tarde ou explore outras categorias.
             </p>
-            <Link 
+            <Link
               href="/"
               className="px-6 py-3 bg-[#ff4800] text-white rounded-full hover:bg-[#ff4800]/90 transition-colors"
             >
