@@ -215,9 +215,19 @@ export default function CategoryContent({ params }: { params: { slug: string } }
               
               {/* Inserir anúncio após cada grupo de 8 receitas */}
               {(index + 1) % 8 === 0 && index < currentRecipes.length - 1 && (
-                <div className="col-span-2 lg:col-span-4 flex justify-center my-6">
-                  {/* Anúncio para dispositivos móveis */}
-                  <div>
+                <div className="col-span-2 lg:col-span-4 my-6">
+                  {/* Versão desktop - anúncio horizontal largo */}
+                  <div className="hidden md:flex justify-center">
+                    <GoogleAd 
+                      slot="9003170668"
+                      width={728}
+                      height={90}
+                      display="block"
+                    />
+                  </div>
+
+                  {/* Versão mobile - anúncio retangular */}
+                  <div className="flex md:hidden justify-center">
                     <GoogleAd 
                       slot="9003170668"
                     />
