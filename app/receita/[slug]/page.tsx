@@ -320,22 +320,19 @@ export default async function RecipePage({
         </header>
 
         <div className="my-6">
-  {/* Versão desktop - tamanho específico para desktop */}
-  <div className="hidden md:block">
-    <GoogleAd
-      slot="4365851849"
-      width={728}
-      height={90}
-      display="block"
-      style={{ margin: "0 auto" }}
-    />
-  </div>
-  </div>
+          {/* Versão desktop - tamanho específico para desktop */}
+          <div className="hidden md:block">
+            <GoogleAd
+              slot="4365851849"
+              width={728}
+              height={90}
+              display="block"
+              style={{ margin: "0 auto" }}
+            />
+          </div>
+        </div>
 
-        <GoogleAd
-          slot="4365851849"
-          style={{ margin: "10px 0" }}
-        />
+        <GoogleAd slot="4365851849" style={{ margin: "10px 0" }} />
 
         <section
           className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mb-6 md:mb-8 "
@@ -542,10 +539,20 @@ export default async function RecipePage({
           </div>
         </div>
 
-        <GoogleAd
-          slot="4912646754"
-          style={{ margin: "10px 0" }}
-        />
+         <div className="my-6">
+          {/* Versão desktop - tamanho específico para desktop */}
+          <div className="hidden md:block">
+            <GoogleAd
+              slot="4365851849"
+              width={728}
+              height={90}
+              display="block"
+              style={{ margin: "0 auto" }}
+            />
+          </div>
+        </div>
+
+        <GoogleAd slot="4912646754" style={{ margin: "10px 0" }} />
 
         {recipe.tips && (
           <div className="mt-8">
@@ -609,10 +616,20 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-        <GoogleAd
-          slot="2679071946"
-          style={{ margin: "10px 0" }}
-        />
+         <div className="my-6">
+          {/* Versão desktop - tamanho específico para desktop */}
+          <div className="hidden md:block">
+            <GoogleAd
+              slot="4365851849"
+              width={728}
+              height={90}
+              display="block"
+              style={{ margin: "0 auto" }}
+            />
+          </div>
+        </div>
+
+        <GoogleAd slot="2679071946" style={{ margin: "10px 0" }} />
 
         <div className="mt-4 md:mt-12">
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
