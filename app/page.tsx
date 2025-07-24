@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import RecipeCarousel from "@/components/RecipeCarousel";
 import CategoriesSection from "@/components/CategoriesSection";
 import GoogleAd from "@/components/GoogleAd";
-import AdBlock from "@/components/AdBlock";
 
 // Carregamento lazy para componentes não críticos
 const FeaturedRecipes = dynamic(() => import("@/components/FeaturedRecipes"), {
