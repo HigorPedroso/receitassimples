@@ -23,83 +23,92 @@ export default function Home() {
       >
         <RecipeCarousel />
       </Suspense>
-        {/* Anúncios movidos para depois do conteúdo crítico */}
-        {/* Versão desktop - centralizado */}
-        <div className="hidden md:flex justify-center my-6 w-full">
-          <GoogleAd
-            slot="4749264723"
-            width={728}
-            height={90}
-            display="block"
-            style={{ margin: "0 auto" }}
-          />
-        </div>
+      {/* Anúncios movidos para depois do conteúdo crítico */}
+      {/* Versão desktop - centralizado */}
+      <div className="hidden md:flex justify-center my-6 w-full">
+        <GoogleAd
+          slot="4749264723"
+          width={728}
+          height={90}
+          display="block"
+          style={{ margin: "0 auto" }}
+        />
+      </div>
 
-        {/* Versão mobile - centralizado */}
-        <div className="flex md:hidden justify-center my-6 w-full">
-          <GoogleAd
-            slot="5507812628"
-            width={300}
-            height={250}
-            display="block"
-            style={{ margin: "0 auto" }}
-          />
-        </div>
-        <CategoriesSection />
-         {/* Versão desktop - centralizado */}
-        <div className="hidden md:flex justify-center my-6 w-full min-h-[250px]">
-  <GoogleAd
-    slot="7147782061"
-    dynamicSize={true}
-  />
-</div>
+      {/* Versão mobile - centralizado */}
+      <div className="flex md:hidden justify-center my-6 w-full">
+        <GoogleAd
+          slot="5507812628"
+          width={300}
+          height={250}
+          display="block"
+          style={{ margin: "0 auto" }}
+        />
+      </div>
+      <CategoriesSection />
+      {/* Versão desktop - anúncios lado a lado com gap */}
+      <div className="hidden md:flex justify-center gap-4 my-6 w-full">
+        <GoogleAd
+          slot="5507812628"
+          width={300}
+          height={250}
+          display="block"
+        />
 
-        {/* Versão mobile - centralizado */}
-        <div className="flex md:hidden justify-center my-6 w-full">
-          <GoogleAd
-            slot="5507812628"
-            width={300}
-            height={250}
-            display="block"
-            style={{ margin: "0 auto" }}
-          />
-        </div>
+        <GoogleAd
+          slot="5507812628"
+          width={300}
+          height={250}
+          display="block"
+        />
+      </div>
 
-        {/* Receitas em destaque */}
-        <Suspense>
-          <FeaturedRecipes />
-        </Suspense>
+      {/* Versão mobile - centralizado */}
+      <div className="flex md:hidden justify-center my-6 w-full">
+        <GoogleAd
+          slot="5507812628"
+          width={300}
+          height={250}
+          display="block"
+          style={{ margin: "0 auto" }}
+        />
+      </div>
 
-        <div className="bg-white pb-12 text-center mt-8">
-          <Link
-            href="/receitas"
-            className="inline-block px-8 py-3 bg-[#ff4800] text-white font-semibold rounded-full hover:bg-[#e63f00] transform hover:scale-105 transition-all duration-300 shadow-md"
-          >
-            Ver todas as receitas
-          </Link>
-        </div>
+      {/* Receitas em destaque */}
+      <Suspense>
+        <FeaturedRecipes />
+      </Suspense>
 
-         {/* Versão desktop - centralizado */}
-        <div className="hidden md:flex justify-center my-6 w-full">
-          <GoogleAd
-            slot="4749264723"
-            width={728}
-            height={90}
-            display="block"
-            style={{ margin: "0 auto" }}
-          />
-        </div>
+      <div className="bg-white pb-12 text-center mt-8">
+        <Link
+          href="/receitas"
+          className="inline-block px-8 py-3 bg-[#ff4800] text-white font-semibold rounded-full hover:bg-[#e63f00] transform hover:scale-105 transition-all duration-300 shadow-md"
+        >
+          Ver todas as receitas
+        </Link>
+      </div>
 
-        {/* Versão mobile - centralizado */}
-        <div className="flex md:hidden justify-center my-6 w-full">
-          <GoogleAd
-            slot="5507812628"
-            width={300}
-            height={250}
-            display="block"
-            style={{ margin: "0 auto" }}
-          />
-        </div>
+      {/* Versão desktop - centralizado */}
+      <div className="hidden md:flex justify-center my-6 w-full">
+        <GoogleAd
+          slot="4749264723"
+          width={728}
+          height={90}
+          display="block"
+          style={{ margin: "0 auto" }}
+        />
+      </div>
+
+      {/* Versão mobile - centralizado */}
+      <div className="flex md:hidden justify-center my-6 w-full">
+        <GoogleAd
+          slot="5507812628"
+          width={300}
+          height={250}
+          display="block"
+          style={{ margin: "0 auto" }}
+        />
+      </div>
     </>
   );
 }
