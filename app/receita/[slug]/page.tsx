@@ -319,6 +319,19 @@ export default async function RecipePage({
           </aside>
         </header>
 
+        <div className="my-6">
+  {/* Versão desktop - tamanho específico para desktop */}
+  <div className="hidden md:block">
+    <GoogleAd
+      slot="4365851849"
+      width={728}
+      height={90}
+      display="block"
+      style={{ margin: "0 auto" }}
+    />
+  </div>
+  </div>
+
         <GoogleAd
           slot="4365851849"
           style={{ margin: "10px 0" }}

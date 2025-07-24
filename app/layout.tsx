@@ -91,7 +91,7 @@ export default async function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7861501292446252"
           crossOrigin="anonymous"
         ></script>
-        
+
       </head>
       <body className={`${inter.className} bg-site min-h-screen flex flex-col`}>
         <ClientLayout isAdminRoute={isAdminRoute}>
