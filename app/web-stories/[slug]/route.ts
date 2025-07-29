@@ -69,7 +69,6 @@ export async function GET(
         )
         .join("");
 
-        
       return `
       <amp-story-page id="ingredientes-${
         pageIndex + 1
