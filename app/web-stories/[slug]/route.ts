@@ -183,9 +183,12 @@ export async function GET(
       "totalTime": "${receita.preparationTime ? `PT${String(receita.preparationTime).replace(/\D/g, '')}M` : 'PT50M'}",
       "recipeYield": "${receita.servings || '4 porções'}",
       "recipeIngredient": ${JSON.stringify(ingredientesList)},
-      "recipeInstructions": ${JSON.stringify(stepsList.map(step => ({
+      "recipeInstructions": ${JSON.stringify(stepsList.map((step, index) => ({
         "@type": "HowToStep",
-        "text": step
+        "name": `Passo ${index + 1}`,
+        "text": step,
+        "image": receita.imageUrl,
+        "url": `https://www.receitassimplesonline.com.br/receita/${slug}#step-${index + 1}`
       })))},
       "recipeCategory": "${receita.category?.name || 'Fit'}",
       "recipeCuisine": "${'Brasileira'}",
@@ -544,8 +547,8 @@ export async function GET(
               "type": "adsense",
               "data-ad-client": "ca-pub-7861501292446252",
               "data-ad-slot": "7212109670",
-              "data-ad-format":"auto",
-              "data-full-width-responsive": "true",
+              "data-ad-format": "auto",
+              "data-full-width-responsive": "true"
             }
           }
         </script>
