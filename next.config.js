@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    unoptimized: true,
     domains: ['res.cloudinary.com', 'faiefzhkyqeeqjdomeje.supabase.co'],
     remotePatterns: [
       {
@@ -26,17 +27,6 @@ const nextConfig = {
       }
     ]
   },
-  // webpack: (config, { dev, isServer }) => {
-  //   // Produção apenas
-  //   if (!dev && !isServer) {
-  //     // Substitua o React por Preact em produção para reduzir tamanho
-  //     Object.assign(config.resolve.alias, {
-  //       'react': 'preact/compat',
-  //       'react-dom': 'preact/compat'
-  //     });
-  //   }
-  //   return config;
-  // },
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['@mui/icons-material'],
@@ -46,8 +36,6 @@ const nextConfig = {
       exclude: ['error', 'warn'],
     } : false,
   },
-  loader: 'custom',
-  loaderFile: 'lib/cloudinaryLoader.js',
   poweredByHeader: false,
   compress: true,
   optimizeFonts: true,
