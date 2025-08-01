@@ -1,7 +1,6 @@
 'use client';
 
-import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 
 const categories = [
@@ -33,21 +32,21 @@ const categories = [
 
 export default function CategoriesSection() {
     const [loading, setLoading] = useState(true);
-    const [isMobile, setIsMobile] = useState(false);
+    // const [isMobile, setIsMobile] = useState(false);
 
-    useEffect(() => {
-        // Detectar se é dispositivo móvel
-        setIsMobile(window.innerWidth < 768);
-        const handleResize = () => setIsMobile(window.innerWidth < 768);
-        window.addEventListener('resize', handleResize);
+    // useEffect(() => {
+    //     // Detectar se é dispositivo móvel
+    //     setIsMobile(window.innerWidth < 768);
+    //     const handleResize = () => setIsMobile(window.innerWidth < 768);
+    //     window.addEventListener('resize', handleResize);
 
-        // Reduzido o tempo de carregamento
-        setTimeout(() => {
-            setLoading(false);
-        }, 800);
+    //     // Reduzido o tempo de carregamento
+    //     setTimeout(() => {
+    //         setLoading(false);
+    //     }, 800);
 
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+    //     return () => window.removeEventListener('resize', handleResize);
+    // }, []);
 
     return (
         // Envolvemos a seção em uma div que controla o espaçamento vertical
@@ -99,16 +98,14 @@ export default function CategoriesSection() {
                                         >
                                             <article className="relative h-32 md:h-48 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105">
                                                 <figure className="h-full w-full">
-                                                    <Image
-                                                        src={category.image}
-                                                        alt={`Categoria ${category.name}`}
-                                                        fill
-                                                        sizes="(max-width: 640px) 90vw, (max-width: 768px) 45vw, 23vw"
-                                                        quality={isMobile ? 50 : 60}
-                                                        className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110"
-                                                        loading="lazy"
-                                                        placeholder="blur"
-                                                        blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmZjQ4MDAzMCIvPjwvc3ZnPg=="
+                                                    <img
+                                                      src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_600,h_288,c_fill,g_auto/${encodeURIComponent(category.image)}`}
+                                                      alt={`Categoria ${category.name}`}
+                                                      className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110 w-full h-full absolute inset-0"
+                                                      width={600}
+                                                      height={288}
+                                                      loading="lazy"
+                                                      decoding="async"
                                                     />
                                                 </figure>
 
