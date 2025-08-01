@@ -135,6 +135,12 @@ export async function generateMetadata({
   };
 }
 
+function getImageBaseName(imageUrl: string) {
+  // Remove a URL base, se houver, e a extensão
+  const fileName = imageUrl.split('/').pop() || imageUrl;
+  return fileName.replace(/\.(jpg|jpeg|png|webp|avif)$/i, '');
+}
+
 export default async function RecipePage({
   params,
 }: {
@@ -162,6 +168,11 @@ export default async function RecipePage({
   }
 
   await recordView(slug);
+
+  const cloudName = "dxhpovyg1";
+  const supabaseBase =
+    "https://faiefzhkyqeeqjdomeje.supabase.co/storage/v1/object/public/recipe-images";
+  const imageBase = getImageBaseName(recipe.imageUrl); // sem extensão
 
   return (
     <Suspense fallback={<Loading />}>
@@ -249,31 +260,31 @@ export default async function RecipePage({
             <source
               type="image/avif"
               srcSet={`
-        /images/receitas/${recipe.slug}-320.avif 320w,
-        /images/receitas/${recipe.slug}-640.avif 640w,
-        /images/receitas/${recipe.slug}-960.avif 960w,
-        /images/receitas/${recipe.slug}-1280.avif 1280w
-      `}
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_avif,q_auto,w_320/${supabaseBase}/${imageBase}.jpg 320w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_avif,q_auto,w_640/${supabaseBase}/${imageBase}.jpg 640w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_avif,q_auto,w_960/${supabaseBase}/${imageBase}.jpg 960w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_avif,q_auto,w_1280/${supabaseBase}/${imageBase}.jpg 1280w
+    `}
               sizes="(max-width: 768px) 100vw, 800px"
             />
             <source
               type="image/webp"
               srcSet={`
-        /images/receitas/${recipe.slug}-320.webp 320w,
-        /images/receitas/${recipe.slug}-640.webp 640w,
-        /images/receitas/${recipe.slug}-960.webp 960w,
-        /images/receitas/${recipe.slug}-1280.webp 1280w
-      `}
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_webp,q_auto,w_320/${supabaseBase}/${imageBase}.jpg 320w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_webp,q_auto,w_640/${supabaseBase}/${imageBase}.jpg 640w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_webp,q_auto,w_960/${supabaseBase}/${imageBase}.jpg 960w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_webp,q_auto,w_1280/${supabaseBase}/${imageBase}.jpg 1280w
+    `}
               sizes="(max-width: 768px) 100vw, 800px"
             />
             <img
-              src={`/images/receitas/${recipe.slug}-640.jpg`}
+              src={`https://res.cloudinary.com/${cloudName}/image/fetch/f_auto,q_auto,w_640/${supabaseBase}/${imageBase}.jpg`}
               srcSet={`
-        /images/receitas/${recipe.slug}-320.jpg 320w,
-        /images/receitas/${recipe.slug}-640.jpg 640w,
-        /images/receitas/${recipe.slug}-960.jpg 960w,
-        /images/receitas/${recipe.slug}-1280.jpg 1280w
-      `}
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_auto,q_auto,w_320/${supabaseBase}/${imageBase}.jpg 320w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_auto,q_auto,w_640/${supabaseBase}/${imageBase}.jpg 640w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_auto,q_auto,w_960/${supabaseBase}/${imageBase}.jpg 960w,
+      https://res.cloudinary.com/${cloudName}/image/fetch/f_auto,q_auto,w_1280/${supabaseBase}/${imageBase}.jpg 1280w
+    `}
               sizes="(max-width: 768px) 100vw, 800px"
               alt={`${recipe.title} - Foto da receita pronta`}
               className="object-cover w-full h-full absolute inset-0"

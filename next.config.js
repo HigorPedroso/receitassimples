@@ -38,7 +38,6 @@ const nextConfig = {
   },
   poweredByHeader: false,
   compress: true,
-  optimizeFonts: true,
 }
 
 module.exports = nextConfig
