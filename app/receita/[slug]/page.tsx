@@ -137,8 +137,8 @@ export async function generateMetadata({
 
 function getImageBaseName(imageUrl: string) {
   // Remove a URL base, se houver, e a extensão
-  const fileName = imageUrl.split('/').pop() || imageUrl;
-  return fileName.replace(/\.(jpg|jpeg|png|webp|avif)$/i, '');
+  const fileName = imageUrl.split("/").pop() || imageUrl;
+  return fileName.replace(/\.(jpg|jpeg|png|webp|avif)$/i, "");
 }
 
 export default async function RecipePage({
@@ -182,7 +182,7 @@ export default async function RecipePage({
         (w) =>
           `https://res.cloudinary.com/${cloudName}/image/fetch/f_${format},q_auto,w_${w}/${supabaseBase}/${imageBase}.jpg ${w}w`
       )
-      .join(', ');
+      .join(", ");
 
   return (
     <Suspense fallback={<Loading />}>
@@ -269,17 +269,17 @@ export default async function RecipePage({
           <picture>
             <source
               type="image/avif"
-              srcSet={makeSrcSet('avif')}
+              srcSet={makeSrcSet("avif")}
               sizes="(max-width: 768px) 100vw, 800px"
             />
             <source
               type="image/webp"
-              srcSet={makeSrcSet('webp')}
+              srcSet={makeSrcSet("webp")}
               sizes="(max-width: 768px) 100vw, 800px"
             />
             <img
               src={`https://res.cloudinary.com/${cloudName}/image/fetch/f_auto,q_auto,w_640/${supabaseBase}/${imageBase}.jpg`}
-              srcSet={makeSrcSet('auto')}
+              srcSet={makeSrcSet("auto")}
               sizes="(max-width: 768px) 100vw, 800px"
               alt={`${recipe.title} - Foto da receita pronta`}
               className="object-cover w-full h-full absolute inset-0"
@@ -304,18 +304,21 @@ export default async function RecipePage({
           <aside className="flex flex-col md:block gap-3 md:gap-0">
             <div className="flex justify-between md:items-start items-center">
               <div className="flex items-center w-full gap-2 md:gap-3">
-                {/* <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
                   {recipe.author?.avatar && (
-                    <Image
-                      src={recipe.author.avatar}
+                    <img
+                      src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_96,h_96,c_fill,g_face/${encodeURIComponent(
+                        recipe.author.avatar
+                      )}`}
                       alt={recipe.author.name}
                       width={48}
                       height={48}
                       className="object-cover w-full h-full"
-                      priority
+                      loading="lazy"
+                      decoding="async"
                     />
                   )}
-                </div> */}
+                </div>
                 <div className="w-30">
                   <p className="text-sm md:text-base font-semibold">
                     {recipe.author?.name}
@@ -442,14 +445,20 @@ export default async function RecipePage({
                 </li>
               ))}
             </ul>
-            {/* <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto mt-6">
-              <Image
-                src="/images/chef_ingredientes.png"
+            <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto mt-6">
+              <img
+                src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_256,h_256,c_pad,b_white/${encodeURIComponent(
+                  "https://www.receitassimplesonline.com.br/images/chef_ingredientes.png"
+                )}`}
                 alt="Chef Ingredientes"
-                fill
-                className="object-contain"
+                className="object-contain w-full h-full"
+                width={128}
+                height={128}
+                loading="lazy"
+                decoding="async"
+                style={{ aspectRatio: "1/1" }}
               />
-            </div> */}
+            </div>
 
             {/* Related Recipe */}
             {recipe.category.recipes && recipe.category.recipes.length > 0 && (
@@ -475,14 +484,19 @@ export default async function RecipePage({
                       href={`/receita/${randomRecipe.slug}`}
                       className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
                     >
-                      {/* <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                        <Image
-                          src={randomRecipe.imageUrl}
+                      <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                        <img
+                          src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_128,h_128,c_fill,g_auto/${encodeURIComponent(
+                            randomRecipe.imageUrl
+                          )}`}
                           alt={randomRecipe.title}
-                          fill
-                          className="object-cover"
+                          width={64}
+                          height={64}
+                          className="object-cover w-full h-full"
+                          loading="lazy"
+                          decoding="async"
                         />
-                      </div> */}
+                      </div>
                       <div>
                         <p className="font-medium text-gray-900">
                           {randomRecipe.title}
@@ -514,14 +528,19 @@ export default async function RecipePage({
                 key={keyword}
                 className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
               >
-                {/* <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                  <Image
-                    src={recipe.imageUrl}
+                <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                  <img
+                    src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_128,h_128,c_fill,g_auto/${encodeURIComponent(
+                      recipe.imageUrl
+                    )}`}
                     alt={keyword}
-                    fill
-                    className="object-cover"
+                    width={64}
+                    height={64}
+                    className="object-cover w-full h-full"
+                    loading="lazy"
+                    decoding="async"
                   />
-                </div> */}
+                </div>
                 <div>
                   <p className="font-medium text-gray-900">{keyword}</p>
                   <p className="text-sm text-gray-600">
@@ -634,14 +653,20 @@ export default async function RecipePage({
                       );
                     })}
                 </div>
-                {/* <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
-                  <Image
-                    src="/images/tips.png"
+                <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
+                  <img
+                    src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_256,h_256,c_pad,b_white/${encodeURIComponent(
+                      "https://www.receitassimplesonline.com.br/images/tips.png"
+                    )}`}
                     alt="Dicas de preparo"
-                    fill
-                    className="object-contain"
+                    className="object-contain w-full h-full"
+                    width={128}
+                    height={128}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ aspectRatio: "1/1" }}
                   />
-                </div> */}
+                </div>
               </div>
             </div>
           </div>
@@ -668,7 +693,7 @@ export default async function RecipePage({
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
             Receitas Relacionadas
           </h2>
-          {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {(() => {
               const otherRecipes =
                 recipe.category.recipes?.filter(
@@ -693,13 +718,19 @@ export default async function RecipePage({
                     className="group bg-white rounded-lg shadow-md overflow-hidden"
                   >
                     <div className="relative h-40 md:h-48">
-                      <Image
-                        src={relatedRecipe.imageUrl}
+                      <img
+                        src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_600,h_192,c_fill,g_auto/${encodeURIComponent(
+                          String(relatedRecipe.imageUrl)
+                        )}`}
                         alt={
                           relatedRecipe.title || "Imagem da receita relacionada"
                         }
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                        width={600}
+                        height={192}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ position: "absolute", inset: 0 }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3">
@@ -746,7 +777,7 @@ export default async function RecipePage({
                   </Link>
                 ));
             })()}
-          </div> */}
+          </div>
         </div>
       </article>
     </Suspense>
