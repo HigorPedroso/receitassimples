@@ -51,15 +51,6 @@ export default function FeaturedRecipes() {
     return translations[difficulty.toLowerCase()] || difficulty;
   };
 
-  // Use uma técnica de carregamento progressivo
-  const optimizeImage = (url: string, index: number) => {
-    // Para as primeiras imagens, mantenha alta qualidade
-    if (index < 2) {
-      return `${url}?quality=85&width=800`;
-    }
-    // Para as demais, use uma versão otimizada
-    return `${url}?quality=70&width=600`;
-  };
 
   return (
     <>
