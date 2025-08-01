@@ -246,16 +246,45 @@ export default async function RecipePage({
           }}
         />
         <figure className="relative h-48 md:h-96 mb-4 md:mb-8 rounded-lg overflow-hidden">
-          <img
-            src={`${recipe.imageUrl}?w=800&q=85`}
-            alt={`${recipe.title} - Foto da receita pronta`}
-            className="object-cover w-full h-full absolute inset-0"
-            loading="eager"
-            decoding="async"
-            width={800}
-            height={384} // ajuste conforme o aspect ratio desejado
-            style={{ maxWidth: "100%", height: "auto" }}
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet={`
+        /images/receitas/${recipe.slug}-320.avif 320w,
+        /images/receitas/${recipe.slug}-640.avif 640w,
+        /images/receitas/${recipe.slug}-960.avif 960w,
+        /images/receitas/${recipe.slug}-1280.avif 1280w
+      `}
+              sizes="(max-width: 768px) 100vw, 800px"
+            />
+            <source
+              type="image/webp"
+              srcSet={`
+        /images/receitas/${recipe.slug}-320.webp 320w,
+        /images/receitas/${recipe.slug}-640.webp 640w,
+        /images/receitas/${recipe.slug}-960.webp 960w,
+        /images/receitas/${recipe.slug}-1280.webp 1280w
+      `}
+              sizes="(max-width: 768px) 100vw, 800px"
+            />
+            <img
+              src={`/images/receitas/${recipe.slug}-640.jpg`}
+              srcSet={`
+        /images/receitas/${recipe.slug}-320.jpg 320w,
+        /images/receitas/${recipe.slug}-640.jpg 640w,
+        /images/receitas/${recipe.slug}-960.jpg 960w,
+        /images/receitas/${recipe.slug}-1280.jpg 1280w
+      `}
+              sizes="(max-width: 768px) 100vw, 800px"
+              alt={`${recipe.title} - Foto da receita pronta`}
+              className="object-cover w-full h-full absolute inset-0"
+              loading="lazy"
+              decoding="async"
+              width={800}
+              height={384}
+              style={{ maxWidth: "100%", height: "auto" }}
+            />
+          </picture>
         </figure>
 
         <header className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 md:mb-8">
