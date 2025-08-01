@@ -9,6 +9,7 @@ import Image from "next/image";
 
 import { createClient } from "@supabase/supabase-js";
 import { Category } from "@/types/recipe";
+import type { Editor } from "@tiptap/react";
 
 // First, update the Recipe interface to include metaDescription
 interface Recipe {
@@ -214,7 +215,7 @@ export default function EditRecipe() {
   }
 
   // Toolbar customizada
-  function TiptapToolbar({ editor }: { editor: any }) {
+  function TiptapToolbar({ editor }: { editor: Editor | null }) {
     if (!editor) return null;
 
     const setLink = () => {
