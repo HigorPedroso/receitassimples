@@ -101,7 +101,7 @@ export default function CategoriesSection() {
                                                   <img
                                                     src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_600,h_288,c_fill,g_auto/${encodeURIComponent(
                                                       category.image.startsWith("/")
-                                                        ? `https://receitassimplesonline.com.br${category.image}`
+                                                        ? `https://receitassimplesonline.com.br/${category.image}`
                                                         : category.image
                                                     )}`}
                                                     alt={`Categoria ${category.name}`}
