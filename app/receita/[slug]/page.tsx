@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import Loading from "./loading";
@@ -299,7 +298,7 @@ export default async function RecipePage({
           <aside className="flex flex-col md:block gap-3 md:gap-0">
             <div className="flex justify-between md:items-start items-center">
               <div className="flex items-center w-full gap-2 md:gap-3">
-                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
+                {/* <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-200 overflow-hidden flex-shrink-0">
                   {recipe.author?.avatar && (
                     <Image
                       src={recipe.author.avatar}
@@ -310,7 +309,7 @@ export default async function RecipePage({
                       priority
                     />
                   )}
-                </div>
+                </div> */}
                 <div className="w-30">
                   <p className="text-sm md:text-base font-semibold">
                     {recipe.author?.name}
@@ -437,14 +436,14 @@ export default async function RecipePage({
                 </li>
               ))}
             </ul>
-            <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto mt-6">
+            {/* <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto mt-6">
               <Image
                 src="/images/chef_ingredientes.png"
                 alt="Chef Ingredientes"
                 fill
                 className="object-contain"
               />
-            </div>
+            </div> */}
 
             {/* Related Recipe */}
             {recipe.category.recipes && recipe.category.recipes.length > 0 && (
@@ -470,14 +469,14 @@ export default async function RecipePage({
                       href={`/receita/${randomRecipe.slug}`}
                       className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
                     >
-                      <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                      {/* <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
                         <Image
                           src={randomRecipe.imageUrl}
                           alt={randomRecipe.title}
                           fill
                           className="object-cover"
                         />
-                      </div>
+                      </div> */}
                       <div>
                         <p className="font-medium text-gray-900">
                           {randomRecipe.title}
@@ -509,14 +508,14 @@ export default async function RecipePage({
                 key={keyword}
                 className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
               >
-                <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                {/* <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
                   <Image
                     src={recipe.imageUrl}
                     alt={keyword}
                     fill
                     className="object-cover"
                   />
-                </div>
+                </div> */}
                 <div>
                   <p className="font-medium text-gray-900">{keyword}</p>
                   <p className="text-sm text-gray-600">
@@ -567,7 +566,7 @@ export default async function RecipePage({
           </div>
         </div>
 
-         <div className="my-6">
+        <div className="my-6">
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -629,14 +628,14 @@ export default async function RecipePage({
                       );
                     })}
                 </div>
-                <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
+                {/* <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto md:mx-0 order-1 md:order-2">
                   <Image
                     src="/images/tips.png"
                     alt="Dicas de preparo"
                     fill
                     className="object-contain"
                   />
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -644,7 +643,7 @@ export default async function RecipePage({
 
         <RecipeRating slug={recipe.slug} />
 
-         <div className="my-6">
+        <div className="my-6">
           {/* Versão desktop - tamanho específico para desktop */}
           <div className="hidden md:block">
             <GoogleAd
@@ -663,15 +662,13 @@ export default async function RecipePage({
           <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
             Receitas Relacionadas
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {(() => {
-              // Filtra para remover a receita atual
               const otherRecipes =
                 recipe.category.recipes?.filter(
                   (relatedRecipe: Recipe) => relatedRecipe.slug !== recipe.slug
                 ) || [];
 
-              // Embaralha as receitas (algoritmo Fisher-Yates shuffle)
               const shuffledRecipes = [...otherRecipes];
               for (let i = shuffledRecipes.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -681,7 +678,6 @@ export default async function RecipePage({
                 ];
               }
 
-              // Pega apenas 6 receitas
               return shuffledRecipes
                 .slice(0, 6)
                 .map((relatedRecipe: Recipe) => (
@@ -699,7 +695,6 @@ export default async function RecipePage({
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      {/* Gradiente mais escuro com transição mais dramática */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
                       <div className="absolute bottom-3 left-3 right-3">
                         <h3 className="text-white font-semibold line-clamp-2 text-lg mb-1 text-shadow">
@@ -745,7 +740,7 @@ export default async function RecipePage({
                   </Link>
                 ));
             })()}
-          </div>
+          </div> */}
         </div>
       </article>
     </Suspense>
