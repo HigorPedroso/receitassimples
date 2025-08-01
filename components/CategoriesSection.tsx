@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 const categories = [
@@ -34,19 +34,19 @@ export default function CategoriesSection() {
     const [loading, setLoading] = useState(true);
     // const [isMobile, setIsMobile] = useState(false);
 
-    // useEffect(() => {
-    //     // Detectar se é dispositivo móvel
-    //     setIsMobile(window.innerWidth < 768);
-    //     const handleResize = () => setIsMobile(window.innerWidth < 768);
-    //     window.addEventListener('resize', handleResize);
+    useEffect(() => {
+        // Detectar se é dispositivo móvel
+        // setIsMobile(window.innerWidth < 768);
+        // const handleResize = () => setIsMobile(window.innerWidth < 768);
+        // window.addEventListener('resize', handleResize);
 
-    //     // Reduzido o tempo de carregamento
-    //     setTimeout(() => {
-    //         setLoading(false);
-    //     }, 800);
+        // Reduzido o tempo de carregamento
+        setTimeout(() => {
+            setLoading(false);
+        }, 800);
 
-    //     return () => window.removeEventListener('resize', handleResize);
-    // }, []);
+        //return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     return (
         // Envolvemos a seção em uma div que controla o espaçamento vertical
