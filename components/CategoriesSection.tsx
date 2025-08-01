@@ -99,11 +99,7 @@ export default function CategoriesSection() {
                                             <article className="relative h-32 md:h-48 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105">
                                                 <figure className="h-full w-full">
                                                   <img
-                                                    src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_600,h_288,c_fill,g_auto/${encodeURIComponent(
-                                                      category.image.startsWith("/")
-                                                        ? `https://receitassimplesonline.com.br/${category.image}`
-                                                        : category.image
-                                                    )}`}
+                                                    src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_600,h_288,c_fill,g_auto/https://receitassimplesonline.com.br${category.image}`}
                                                     alt={`Categoria ${category.name}`}
                                                     className="object-cover opacity-60 transition-all duration-300 group-hover:opacity-75 group-hover:scale-110 w-full h-full absolute inset-0"
                                                     width={600}
