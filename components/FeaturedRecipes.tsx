@@ -138,7 +138,7 @@ export default function FeaturedRecipes() {
                     <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 hover:bg-[#ff4800] transition-all duration-300 group h-full">
                       <figure className="relative h-48 md:h-64">
                         <img
-                          src={optimizeImage(recipe.imageUrl, index)}
+                          src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_${index < 2 ? 800 : 600},h_${index < 2 ? 384 : 288},c_fill,g_auto/${encodeURIComponent(recipe.imageUrl)}`}
                           alt={`Foto da receita: ${recipe.title}`}
                           className="object-cover transition-transform duration-300 group-hover:scale-105 w-full h-full absolute inset-0"
                           loading={index < 2 ? 'eager' : 'lazy'}
