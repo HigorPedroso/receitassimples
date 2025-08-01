@@ -262,6 +262,14 @@ export default async function RecipePage({
                 fatContent: "0 g",
                 servingSize: `${recipe.servings} porção`,
               },
+              isPartOf: recipe.webStorySlug
+                ? {
+                    "@type": "CreativeWork",
+                    "@id": `https://www.receitassimplesonline.com.br/web-stories/${recipe.webStorySlug}`,
+                    url: `https://www.receitassimplesonline.com.br/web-stories/${recipe.webStorySlug}`,
+                    name: `Web Story: ${recipe.title}`,
+                  }
+                : undefined,
             }),
           }}
         />
@@ -297,9 +305,10 @@ export default async function RecipePage({
             <h1 className="text-2xl md:text-4xl font-bold mb-3 md:mb-4 leading-tight tracking-tight">
               {recipe.title}
             </h1>
-            <p className="text-base md:text-base text-gray-700 whitespace-pre-line leading-relaxed">
-              {recipe.description?.split("<br>").join("\n")}
-            </p>
+            <p
+              className="text-base md:text-base text-gray-700 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: recipe.description || "" }}
+            />
           </div>
           <aside className="flex flex-col md:block gap-3 md:gap-0">
             <div className="flex justify-between md:items-start items-center">

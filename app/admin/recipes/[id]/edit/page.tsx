@@ -1,5 +1,8 @@
 "use client";
 
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Link from "@tiptap/extension-link";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
@@ -40,6 +43,7 @@ export default function EditRecipe() {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [steps, setSteps] = useState<string[]>([]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   const generateSlug = (title: string) => {
     return title
@@ -51,6 +55,44 @@ export default function EditRecipe() {
       .replace(/--+/g, "-")
       .trim();
   };
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // Inicialize o editor só quando recipe estiver carregado
+  const descriptionEditor = useEditor({
+    extensions: [
+      StarterKit,
+      Link.configure({
+        openOnClick: true,
+        autolink: false,
+        linkOnPaste: true,
+      }),
+    ],
+    content: recipe?.description || "",
+    onUpdate: ({ editor }) => {
+      setRecipe((prev) =>
+        prev ? { ...prev, description: editor.getHTML() } : prev
+      );
+    },
+    editorProps: {
+      attributes: {
+        class: "min-h-[80px]",
+      },
+    },
+    immediatelyRender: false,
+  });
+
+  // Atualize o conteúdo do editor quando recipe.description mudar
+  useEffect(() => {
+    if (descriptionEditor && recipe?.description) {
+      // Só atualiza se o conteúdo for diferente
+      if (descriptionEditor.getHTML() !== recipe.description) {
+        descriptionEditor.commands.setContent(recipe.description, { emitUpdate: false });
+      }
+    }
+  }, [recipe?.description, descriptionEditor]);
 
   // Update fetch logic to use id
   useEffect(() => {
@@ -171,6 +213,63 @@ export default function EditRecipe() {
     return <div>Recipe not found</div>;
   }
 
+  // Toolbar customizada
+  function TiptapToolbar({ editor }: { editor: any }) {
+    if (!editor) return null;
+
+    const setLink = () => {
+      const url = window.prompt("Insira a URL do link:");
+      if (url) {
+        editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
+      }
+    };
+
+    return (
+      <div className="flex gap-2 mb-2">
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleBold().run()}
+          className={`px-2 py-1 rounded ${editor.isActive('bold') ? 'bg-[#ff4800] text-white' : 'bg-gray-100'}`}
+          aria-label="Negrito"
+        >
+          <b>B</b>
+        </button>
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+          className={`px-2 py-1 rounded ${editor.isActive('italic') ? 'bg-[#ff4800] text-white' : 'bg-gray-100'}`}
+          aria-label="Itálico"
+        >
+          <i>I</i>
+        </button>
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          className={`px-2 py-1 rounded ${editor.isActive('bulletList') ? 'bg-[#ff4800] text-white' : 'bg-gray-100'}`}
+          aria-label="Lista"
+        >
+          • Lista
+        </button>
+        <button
+          type="button"
+          onClick={setLink}
+          className={`px-2 py-1 rounded ${editor.isActive('link') ? 'bg-[#ff4800] text-white' : 'bg-gray-100'}`}
+          aria-label="Link"
+        >
+          🔗 Link
+        </button>
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().unsetLink().run()}
+          className="px-2 py-1 rounded bg-gray-100"
+          aria-label="Remover link"
+        >
+          ❌
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="h-full">
       <div className="flex justify-between items-center mb-6">
@@ -200,15 +299,17 @@ export default function EditRecipe() {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Description
               </label>
-              <textarea
-                value={recipe.description}
-                onChange={(e) =>
-                  setRecipe({ ...recipe, description: e.target.value })
-                }
-                rows={3}
-                className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
-                placeholder="Brief description of the recipe"
-              />
+              <div className="border rounded-lg focus-within:ring-2 focus-within:ring-[#ff4800] px-2 py-1 bg-white">
+                {isClient && descriptionEditor && (
+                  <>
+                    <TiptapToolbar editor={descriptionEditor} />
+                    <EditorContent editor={descriptionEditor} className="min-h-[80px]" />
+                  </>
+                )}
+              </div>
+              <p className="text-xs text-gray-400 mt-1">
+                Você pode formatar o texto (negrito, listas, etc).
+              </p>
             </div>
 
             <div>
