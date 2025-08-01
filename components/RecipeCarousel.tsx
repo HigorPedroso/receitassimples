@@ -315,45 +315,25 @@ export default function RecipeCarousel() {
                       >
                         <div className="bg-white rounded-lg shadow-md overflow-hidden transform transition-all cursor-pointer h-full flex flex-col md:hover:scale-105 md:hover:bg-[#ff4800] md:[&:hover_*]:text-white">
                           <figure className="relative h-48 md:h-56">
-                            <Image
+                            <img
                               src={
                                 loading
                                   ? "/images/default-recipe.jpg"
-                                  : getImageUrl(recipe.imageUrl)
+                                  : `https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_416,h_224,c_fill,g_auto/${encodeURIComponent(getImageUrl(recipe.imageUrl))}`
                               }
                               alt={`Foto da receita: ${recipe.title}`}
-                              fill
-                              unoptimized // Mantemos isso para garantir que as imagens carreguem
-                              className={`object-cover ${loading ? "opacity-30" : ""}`}
-                              sizes={
-                                isMobile
-                                  ? "352px"
-                                  : "(max-width: 768px) 352px, (max-width: 1200px) 384px, 416px"
-                              }
-                              priority={index === 0}
-                              fetchPriority={index === 0 ? "high" : "auto"}
+                              className={`object-cover w-full h-full ${loading ? "opacity-30" : ""}`}
+                              width={416}
+                              height={224}
                               loading={index < 2 ? "eager" : "lazy"}
-                              placeholder="blur"
-                              blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCBmaWxsPSIjZmY0ODAwMjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48L3N2Zz4="
-                              quality={65}
-                              onError={() => {
-                                console.log(`Image failed to load: ${recipe.title}. Using default image.`);
-                                
-                                // Encontra a imagem atual
-                                const imgElement = document.querySelector(`img[alt="Foto da receita: ${recipe.title}"]`);
-                                if (imgElement) {
-                                  // Verificar se já tentamos recuperar esta imagem para evitar loops
-                                  if ((imgElement as HTMLImageElement).dataset.retryAttempted === "true") {
-                                    console.log("Já tentamos recuperar esta imagem. Usando imagem padrão definitiva.");
-                                    return;
-                                  }
-                                  
-                                  // Marcar que já tentamos recuperar esta imagem
-                                  (imgElement as HTMLImageElement).dataset.retryAttempted = "true";
-                                  
-                                  // Usar imagem padrão diretamente
-                                  (imgElement as HTMLImageElement).src = "/images/default-recipe.jpg";
-                                }
+                              decoding="async"
+                              style={{ position: "absolute", inset: 0 }}
+                              onError={(e) => {
+                                const img = e.currentTarget;
+                                // Evita loop infinito de fallback
+                                if (img.dataset.retryAttempted === "true") return;
+                                img.dataset.retryAttempted = "true";
+                                img.src = "/images/default-recipe.jpg";
                               }}
                             />
                           </figure>
