@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import ShareButton from "@/components/ShareButton";
 import GoogleAd from "@/components/GoogleAd";
 import CookingMode from "@/components/CookingMode";
+import IngredientsWithCalculator from "@/components/IngredientsWithCalculator";
 
 async function getRecipe(slug: string) {
   try {
@@ -177,13 +178,11 @@ export default async function RecipePage({
 
   const widths = [320, 640, 960, 1280];
 
-  const makeSrcSet = (format: string) =>
-    widths
-      .map(
-        (w) =>
-          `https://res.cloudinary.com/${cloudName}/image/fetch/f_${format},q_auto,w_${w}/${supabaseBase}/${imageBase}.jpg ${w}w`
-      )
+  function makeSrcSet(format: string) {
+    return widths
+      .map((w) => `https://res.cloudinary.com/${cloudName}/image/fetch/f_${format},q_auto,w_${w}/${supabaseBase}/${imageBase}.jpg ${w}w`)
       .join(", ");
+  }
 
   return (
     <Suspense fallback={<Loading />}>
@@ -411,155 +410,10 @@ export default async function RecipePage({
         </section>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h2 className="text-2xl font-bold mb-6 flex items-center">
-              <svg
-                className="w-6 h-6 mr-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                />
-              </svg>
-              Ingredientes
-              <span className="text-sm font-normal ml-auto text-gray-500">
-                {recipe.servings} porções
-              </span>
-            </h2>
-            <ul className="space-y-3">
-              {recipe.ingredients.map((ingredient: string, index: number) => (
-                <li
-                  key={index}
-                  className="flex items-center p-2 hover:bg-gray-50 rounded-md group"
-                >
-                  <input
-                    type="checkbox"
-                    className="w-5 h-5 mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                  />
-                  <span className="group-has-[input:checked]:line-through group-has-[input:checked]:text-gray-400">
-                    {ingredient.includes(":") ? (
-                      <>
-                        <strong>{ingredient.split(":")[0]}</strong>
-                        <br />
-                        {ingredient.split(":")[1]}
-                      </>
-                    ) : (
-                      ingredient
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 mx-auto mt-6">
-              <img
-                src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_256,h_256,c_pad,b_white/${encodeURIComponent(
-                  "https://www.receitassimplesonline.com.br/images/chef_ingredientes.png"
-                )}`}
-                alt="Chef Ingredientes"
-                className="object-contain w-full h-full"
-                width={128}
-                height={128}
-                loading="lazy"
-                decoding="async"
-                style={{ aspectRatio: "1/1" }}
-              />
-            </div>
-
-            {/* Related Recipe */}
-            {recipe.category.recipes && recipe.category.recipes.length > 0 && (
-              <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-                <h3 className="text-lg font-semibold mb-2">Confira também</h3>
-                {(() => {
-                  // Filtra para remover a receita atual e garantir que recomendamos algo diferente
-                  const otherRecipes = recipe.category.recipes.filter(
-                    (relatedRecipe: Recipe) =>
-                      relatedRecipe.slug !== recipe.slug
-                  );
-
-                  if (otherRecipes.length === 0) return null;
-
-                  // Seleciona uma receita aleatória da lista filtrada
-                  const randomIndex = Math.floor(
-                    Math.random() * otherRecipes.length
-                  );
-                  const randomRecipe = otherRecipes[randomIndex];
-
-                  return (
-                    <Link
-                      href={`/receita/${randomRecipe.slug}`}
-                      className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
-                    >
-                      <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                        <img
-                          src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_128,h_128,c_fill,g_auto/${encodeURIComponent(
-                            randomRecipe.imageUrl
-                          )}`}
-                          alt={randomRecipe.title}
-                          width={64}
-                          height={64}
-                          className="object-cover w-full h-full"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                      <div>
-                        <p className="font-medium text-gray-900">
-                          {randomRecipe.title}
-                        </p>
-                        <p className="text-sm text-gray-600">
-                          Ver receita completa
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })()}
-              </div>
-            )}
-
-            <div className="flex justify-center my-6">
-              <GoogleAd
-                slot="9003170668"
-                style={{
-                  display: "inline-block",
-                  width: "300px",
-                  height: "250px",
-                }}
-              />
-            </div>
-
-            {recipe.keywords?.slice(0, 1).map((keyword: string) => (
-              <Link
-                href={`/busca?q=${encodeURIComponent(keyword)}`}
-                key={keyword}
-                className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
-              >
-                <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                  <img
-                    src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_128,h_128,c_fill,g_auto/${encodeURIComponent(
-                      recipe.imageUrl
-                    )}`}
-                    alt={keyword}
-                    width={64}
-                    height={64}
-                    className="object-cover w-full h-full"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <p className="font-medium text-gray-900">{keyword}</p>
-                  <p className="text-sm text-gray-600">
-                    Ver mais receitas similares
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <IngredientsWithCalculator 
+            originalServings={recipe.servings}
+            originalIngredients={recipe.ingredients}
+          />
 
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h2 className="text-2xl font-bold mb-6 flex items-center">
@@ -605,6 +459,96 @@ export default async function RecipePage({
             </div>
           </div>
         </div>
+
+        {/* Related Recipe */}
+        {recipe.category.recipes && recipe.category.recipes.length > 0 && (
+          <div className="mt-8 p-4 bg-gray-50 rounded-lg">
+            <h3 className="text-lg font-semibold mb-2">Confira também</h3>
+            {(() => {
+              // Filtra para remover a receita atual e garantir que recomendamos algo diferente
+              const otherRecipes = recipe.category.recipes.filter(
+                (relatedRecipe: Recipe) =>
+                  relatedRecipe.slug !== recipe.slug
+              );
+
+              if (otherRecipes.length === 0) return null;
+
+              // Seleciona uma receita aleatória da lista filtrada
+              const randomIndex = Math.floor(
+                Math.random() * otherRecipes.length
+              );
+              const randomRecipe = otherRecipes[randomIndex];
+
+              return (
+                <Link
+                  href={`/receita/${randomRecipe.slug}`}
+                  className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
+                >
+                  <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                    <img
+                      src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_128,h_128,c_fill,g_auto/${encodeURIComponent(
+                        randomRecipe.imageUrl
+                      )}`}
+                      alt={randomRecipe.title}
+                      width={64}
+                      height={64}
+                      className="object-cover w-full h-full"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900">
+                      {randomRecipe.title}
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      Ver receita completa
+                    </p>
+                  </div>
+                </Link>
+              );
+            })()}
+          </div>
+        )}
+
+        <div className="flex justify-center my-6">
+          <GoogleAd
+            slot="9003170668"
+            style={{
+              display: "inline-block",
+              width: "300px",
+              height: "250px",
+            }}
+          />
+        </div>
+
+        {recipe.keywords?.slice(0, 1).map((keyword: string) => (
+          <Link
+            href={`/busca?q=${encodeURIComponent(keyword)}`}
+            key={keyword}
+            className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-lg transition-colors"
+          >
+            <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+              <img
+                src={`https://res.cloudinary.com/dxhpovyg1/image/fetch/f_auto,q_auto,w_128,h_128,c_fill,g_auto/${encodeURIComponent(
+                  recipe.imageUrl
+                )}`}
+                alt={keyword}
+                width={64}
+                height={64}
+                className="object-cover w-full h-full"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <p className="font-medium text-gray-900">{keyword}</p>
+              <p className="text-sm text-gray-600">
+                Ver mais receitas similares
+              </p>
+            </div>
+          </Link>
+        ))}
 
         <div className="my-6">
           {/* Versão desktop - tamanho específico para desktop */}

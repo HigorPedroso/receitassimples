@@ -190,13 +190,12 @@ export default function CookingMode({ recipe }: CookingModeProps) {
             </div>
 
             <button
-              onClick={nextStep}
-              disabled={currentStep === recipe.steps.length - 1}
-              className="flex items-center gap-2 px-6 py-3 bg-orange-500 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-orange-600 transition-colors"
+              onClick={currentStep === recipe.steps.length - 1 ? exitCookMode : nextStep}
+              className="flex items-center gap-2 px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
             >
               {currentStep === recipe.steps.length - 1 ? "Finalizar" : "Próximo"}
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={currentStep === recipe.steps.length - 1 ? "M5 13l4 4L19 7" : "M9 5l7 7-7 7"} />
               </svg>
             </button>
           </div>
