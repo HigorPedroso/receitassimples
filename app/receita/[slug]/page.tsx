@@ -9,6 +9,7 @@ import ShareButton from "@/components/ShareButton";
 import GoogleAd from "@/components/GoogleAd";
 import CookingMode from "@/components/CookingMode";
 import IngredientsWithCalculator from "@/components/IngredientsWithCalculator";
+import StepWithTimer from "@/components/StepWithTimer";
 
 async function getRecipe(slug: string) {
   try {
@@ -446,9 +447,7 @@ export default async function RecipePage({
                       <div className="w-0.5 h-full bg-blue-100 my-2" />
                     )}
                   </div>
-                  <div className="flex-1 p-4 bg-gray-50 rounded-lg group-hover:bg-gray-100 transition-colors">
-                    {step}
-                  </div>
+                  <StepWithTimer step={step} stepIndex={index} />
                 </li>
               ))}
             </ol>

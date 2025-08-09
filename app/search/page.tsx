@@ -196,7 +196,7 @@ const SearchPage = () => {
                       {recipe.description}
                     </p>
                     <div className="flex justify-between text-xs md:text-sm text-gray-500 group-hover:text-white/90">
-                      <span>{recipe.time}</span>
+                      <span>{(recipe.preparationTime || 0) + (recipe.cookingTime || 0)} min</span>
                       <span>{recipe.difficulty}</span>
                     </div>
                   </div>

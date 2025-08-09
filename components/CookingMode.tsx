@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { Recipe } from '@/types/recipe';
+import StepWithTimer from './StepWithTimer';
 
 interface CookingModeProps {
   recipe: Recipe;
@@ -48,14 +49,14 @@ export default function CookingMode({ recipe }: CookingModeProps) {
         case "d":
         case "D":
           e.preventDefault();
-          setDarkMode(!darkMode);
+          setDarkMode((prev) => !prev);
           break;
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [cookMode, darkMode]);
+  }, [cookMode]); // Removido darkMode da dependência já que usamos função de atualização
 
   // Cleanup ao desmontar
   useEffect(() => {
@@ -138,9 +139,9 @@ export default function CookingMode({ recipe }: CookingModeProps) {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl p-8 mb-8 border border-gray-200 dark:border-gray-700">
-              <p className="text-xl md:text-2xl leading-relaxed text-center text-gray-800 dark:text-gray-200">
-                {recipe.steps[currentStep]}
-              </p>
+              <div className="text-xl md:text-2xl leading-relaxed text-center text-gray-800 dark:text-gray-200">
+                <StepWithTimer step={recipe.steps[currentStep]} cookingMode={true} />
+              </div>
             </div>
 
             {/* Barra de Progresso */}

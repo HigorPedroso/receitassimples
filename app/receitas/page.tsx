@@ -158,7 +158,7 @@ const RecipesPage = () => {
                       {recipe.description}
                     </p>
                     <div className="text-xs md:text-sm text-gray-500 group-hover:text-white/90">
-                      <span>{recipe.time}</span>
+                      <span>{recipe.preparationTime + recipe.cookingTime} min</span>
                     </div>
                   </div>
                 </div>

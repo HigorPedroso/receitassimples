@@ -1,34 +1,32 @@
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
-import { ReactNode } from "react";
 
 export interface Recipe {
-  time: ReactNode;
-  difficulty: string;
-  cookingTime: any;
-  preparationTime: any;
-  imageUrl: string | StaticImport;
-  slug: any;
   id: string;
   title: string;
   description: string;
+  slug: string;
+  imageUrl: string;
   category: {
-    name: string
-  },
-  nutrition?: {
-    calories: number;
-    fat: number;
-    protein: number;
-    carbohydrates: number;
-  },
-  prepTime: number;
-  cookTime: number;
+    name: string;
+    recipes?: Recipe[];
+  };
+  difficulty: string;
+  preparationTime: number;
+  cookingTime: number;
   servings: number;
   ingredients: string[];
-  instructions: string[];
   steps: string[];
-  image: string;
-  rating: number;
-  reviews: number;
+  rating?: number;
+  reviews?: number;
+  calories?: number;
+  proteins?: number;
+  carbohydrates?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  author?: {
+    name: string;
+  };
+  webStorySlug?: string;
 }
 
 export interface Category {
