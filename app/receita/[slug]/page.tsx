@@ -10,6 +10,7 @@ import GoogleAd from "@/components/GoogleAd";
 import CookingMode from "@/components/CookingMode";
 import IngredientsWithCalculator from "@/components/IngredientsWithCalculator";
 import StepWithTimer from "@/components/StepWithTimer";
+import WhatsAppShare from "@/components/WhatsAppShare";
 
 async function getRecipe(slug: string) {
   try {
@@ -456,6 +457,11 @@ export default async function RecipePage({
             <div className="mt-8">
               <CookingMode recipe={recipe} />
             </div>
+            
+            {/* Compartilhamento WhatsApp */}
+            <div className="mt-4">
+              <WhatsAppShare recipe={recipe} />
+            </div>
           </div>
         </div>
 
@@ -737,6 +743,9 @@ export default async function RecipePage({
             })()}
           </div>
         </div>
+        
+        {/* Botão WhatsApp Fixo */}
+        <WhatsAppShare recipe={recipe} isFixed={true} />
       </article>
     </Suspense>
   );
