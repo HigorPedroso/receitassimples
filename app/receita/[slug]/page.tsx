@@ -7,6 +7,7 @@ import RecipeRating from "@/components/RecipeRating";
 import type { Metadata } from "next";
 import ShareButton from "@/components/ShareButton";
 import GoogleAd from "@/components/GoogleAd";
+import CookingMode from "@/components/CookingMode";
 
 async function getRecipe(slug: string) {
   try {
@@ -597,6 +598,11 @@ export default async function RecipePage({
                 </li>
               ))}
             </ol>
+            
+            {/* Botão do Modo Cozinhar */}
+            <div className="mt-8">
+              <CookingMode recipe={recipe} />
+            </div>
           </div>
         </div>
 

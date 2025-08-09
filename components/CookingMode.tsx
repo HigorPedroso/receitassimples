@@ -1,0 +1,207 @@
+'use client';
+import { useState, useEffect } from 'react';
+import { Recipe } from '@/types/recipe';
+
+interface CookingModeProps {
+  recipe: Recipe;
+}
+
+export default function CookingMode({ recipe }: CookingModeProps) {
+  const [cookMode, setCookMode] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Funções de navegação do modo cozinhar
+  const nextStep = () => setCurrentStep((s) => Math.min(s + 1, recipe.steps.length - 1));
+  const prevStep = () => setCurrentStep((s) => Math.max(s - 1, 0));
+
+  const enterCookMode = () => {
+    setCookMode(true);
+    setCurrentStep(0);
+    document.body.style.overflow = "hidden";
+  };
+
+  const exitCookMode = () => {
+    setCookMode(false);
+    document.body.style.overflow = "";
+  };
+
+  // Event listeners para teclado
+  useEffect(() => {
+    if (!cookMode) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      switch (e.key) {
+        case "ArrowRight":
+        case " ":
+          e.preventDefault();
+          nextStep();
+          break;
+        case "ArrowLeft":
+          e.preventDefault();
+          prevStep();
+          break;
+        case "Escape":
+          e.preventDefault();
+          exitCookMode();
+          break;
+        case "d":
+        case "D":
+          e.preventDefault();
+          setDarkMode(!darkMode);
+          break;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [cookMode, darkMode]);
+
+  // Cleanup ao desmontar
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  return (
+    <>
+      {/* Botão para ativar o Modo Cozinhar */}
+      <button
+        onClick={enterCookMode}
+        className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition-colors"
+      >
+        <span className="text-xl">🍳</span>
+        Modo Cozinhar (Tela Cheia)
+      </button>
+
+      {/* Overlay do Modo Cozinhar */}
+      {cookMode && (
+        <div
+          className={`fixed inset-0 z-50 flex flex-col ${
+            darkMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"
+          }`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              nextStep();
+            }
+          }}
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={exitCookMode}
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              <h1 className="text-xl font-semibold truncate max-w-md">
+                {recipe.title}
+              </h1>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
+                title="Alternar modo escuro (D)"
+              >
+                {darkMode ? (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                ) : (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                  </svg>
+                )}
+              </button>
+              
+              <div className="text-sm font-medium">
+                {currentStep + 1} de {recipe.steps.length}
+              </div>
+            </div>
+          </div>
+
+          {/* Conteúdo Principal */}
+          <div className="flex-1 flex flex-col justify-center p-6 max-w-4xl mx-auto">
+            <div className="text-center mb-8">
+              <div className="text-6xl font-bold text-orange-500 mb-2">
+                {currentStep + 1}
+              </div>
+              <div className="text-lg text-gray-600 dark:text-gray-400">
+                Passo {currentStep + 1} de {recipe.steps.length}
+              </div>
+            </div>
+
+            <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl p-8 mb-8 border border-gray-200 dark:border-gray-700">
+              <p className="text-xl md:text-2xl leading-relaxed text-center text-gray-800 dark:text-gray-200">
+                {recipe.steps[currentStep]}
+              </p>
+            </div>
+
+            {/* Barra de Progresso */}
+            <div className="mb-8">
+              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div
+                  className="bg-orange-500 h-2 rounded-full transition-all duration-300"
+                  style={{
+                    width: `${((currentStep + 1) / recipe.steps.length) * 100}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Dica de Navegação */}
+            <div className="text-center text-gray-500 dark:text-gray-400 text-sm">
+              <p>Toque na tela ou use as setas → ← para navegar</p>
+              <p>Pressione ESC para sair • D para modo escuro</p>
+            </div>
+          </div>
+
+          {/* Controles de Navegação */}
+          <div className="flex items-center justify-between p-4 border-t border-gray-200 dark:border-gray-700">
+            <button
+              onClick={prevStep}
+              disabled={currentStep === 0}
+              className="flex items-center gap-2 px-6 py-3 bg-gray-200 dark:bg-gray-800 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-200"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              Anterior
+            </button>
+
+            <div className="flex items-center gap-2">
+              {recipe.steps.map((_, index: number) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentStep(index)}
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    index === currentStep
+                      ? "bg-orange-500"
+                      : "bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={nextStep}
+              disabled={currentStep === recipe.steps.length - 1}
+              className="flex items-center gap-2 px-6 py-3 bg-orange-500 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-orange-600 transition-colors"
+            >
+              {currentStep === recipe.steps.length - 1 ? "Finalizar" : "Próximo"}
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

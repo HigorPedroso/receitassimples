@@ -25,6 +25,7 @@ export interface Recipe {
   servings: number;
   ingredients: string[];
   instructions: string[];
+  steps: string[];
   image: string;
   rating: number;
   reviews: number;
