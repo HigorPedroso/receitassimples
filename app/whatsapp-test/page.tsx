@@ -11,7 +11,7 @@ export default function WhatsAppTestPage() {
     category: {
       name: 'Sobremesas',
     },
-    difficulty: 'medium' as const,
+    difficulty: 'medium' as 'easy' | 'medium' | 'hard',
     preparationTime: 20,
     cookingTime: 35,
     servings: 8,

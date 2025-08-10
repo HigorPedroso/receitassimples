@@ -63,7 +63,7 @@ export default function CookingTimer({ timeInMinutes, label }: CookingTimerProps
   };
 
   return (
-    <div className={`inline-flex items-center gap-2 p-2 rounded-lg border transition-colors ${
+    <div className={`flex flex-col sm:flex-row sm:items-center gap-2 p-2 rounded-lg border transition-colors ${
       isFinished 
         ? 'bg-green-50 border-green-200' 
         : isRunning 
@@ -72,7 +72,7 @@ export default function CookingTimer({ timeInMinutes, label }: CookingTimerProps
     }`}>
       {/* Timer Display */}
       <div className="flex items-center gap-2">
-        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+        <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-bold ${
           isFinished
             ? 'bg-green-500 text-white'
             : isRunning
@@ -82,18 +82,18 @@ export default function CookingTimer({ timeInMinutes, label }: CookingTimerProps
           {isFinished ? '✓' : isRunning ? '⏳' : '⏱️'}
         </div>
         
-        <span className={`font-mono text-sm font-semibold ${
+        <span className={`font-mono text-xs sm:text-sm font-semibold ${
           isFinished ? 'text-green-700' : isRunning ? 'text-orange-700' : 'text-blue-700'
         }`}>
           {formatTime(timeLeft)}
         </span>
         
-        <span className="text-xs text-gray-500">({label})</span>
+        <span className="text-xs text-gray-500 hidden sm:inline">({label})</span>
       </div>
 
       {/* Progress Bar */}
       {isRunning || isFinished ? (
-        <div className="w-12 h-1 bg-gray-200 rounded-full overflow-hidden">
+        <div className="w-full sm:w-12 h-1 bg-gray-200 rounded-full overflow-hidden">
           <div 
             className={`h-full transition-all duration-1000 ${
               isFinished ? 'bg-green-500' : 'bg-orange-500'
@@ -104,11 +104,11 @@ export default function CookingTimer({ timeInMinutes, label }: CookingTimerProps
       ) : null}
 
       {/* Controls */}
-      <div className="flex gap-1">
+      <div className="flex gap-1 flex-wrap">
         {!isRunning ? (
           <button
             onClick={startTimer}
-            className={`px-2 py-1 text-xs rounded font-medium transition-colors ${
+            className={`px-2 py-1 text-xs rounded font-medium transition-colors touch-manipulation ${
               isFinished
                 ? 'bg-green-500 hover:bg-green-600 text-white'
                 : 'bg-blue-500 hover:bg-blue-600 text-white'
@@ -119,7 +119,7 @@ export default function CookingTimer({ timeInMinutes, label }: CookingTimerProps
         ) : (
           <button
             onClick={pauseTimer}
-            className="px-2 py-1 text-xs rounded font-medium bg-orange-500 hover:bg-orange-600 text-white transition-colors"
+            className="px-2 py-1 text-xs rounded font-medium bg-orange-500 hover:bg-orange-600 text-white transition-colors touch-manipulation"
           >
             Pausar
           </button>
@@ -127,7 +127,7 @@ export default function CookingTimer({ timeInMinutes, label }: CookingTimerProps
         
         <button
           onClick={resetTimer}
-          className="px-2 py-1 text-xs rounded font-medium bg-gray-300 hover:bg-gray-400 text-gray-700 transition-colors"
+          className="px-2 py-1 text-xs rounded font-medium bg-gray-300 hover:bg-gray-400 text-gray-700 transition-colors touch-manipulation"
         >
           Reset
         </button>
