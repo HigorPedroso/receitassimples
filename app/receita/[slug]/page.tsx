@@ -95,7 +95,7 @@ export async function generateMetadata({
     };
   }
 
-  const fullTitle = `${recipe.title} - Receita Fácil | Receitas Simples`;
+  const fullTitle = `${recipe.title} - Receita Facil | Receitas Simples`;
   
   // Use a descrição rica da receita como base para a metadescrição
   let description = '';
@@ -109,12 +109,12 @@ export async function generateMetadata({
     // Fallback para a descrição padrão se não houver descrição rica
     description = `Aprenda a fazer ${
       recipe.title.split(":")[0]
-    } de forma simples e prática! ` +
+    } de forma simples e pratica! ` +
     `Receita ${
       recipe.difficulty === "easy"
-        ? "fácil"
+        ? "facil"
         : recipe.difficulty === "medium"
-        ? "média"
+        ? "media"
         : "elaborada"
     } ` +
     `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
