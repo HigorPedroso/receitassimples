@@ -101,6 +101,12 @@ export async function POST(request: Request) {
           .replace(/\s+/g, '-')
           .replace(/--+/g, '-')
           .trim(),
+        recipeExtra: {
+          create: {
+            faq: data.faq || '',
+            conteudo: '',
+          }
+        },
       }
     });
 

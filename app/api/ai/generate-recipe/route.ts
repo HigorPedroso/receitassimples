@@ -37,6 +37,7 @@ O formato exato da resposta JSON deve conter os seguintes campos, todos obrigat�
 - preparationTime: tempo total de preparo.
 - servings: número de porções que a receita rende.
 - isAirfryer: true se a receita for feita na Airfryer, senão false.
+- faq: um campo chamado \`faq\` com perguntas frequentes sobre a receita, iniciando com a tag HTML <b>(Emoji) Perguntas Frequentes:</b>
 - tips: um campo chamado \`tips\` com o conteúdo de uma dica especial e prática para melhorar a receita, iniciando com a tag HTML <b>(Emoji)Dica Especial:</b> e sugestão de harmonização ideal, iniciando com a tag HTML <b>(Emoji)Harmonização Ideal:</b>
 O formato da resposta deve seguir exatamente esta estrutura:
 
@@ -52,6 +53,7 @@ O formato da resposta deve seguir exatamente esta estrutura:
   "preparationTime": "00",
   "servings": "2",
   "isAirfryer": false,
+  "faq": "<b>Perguntas Frequentes:</b> Texto aqui em html...",
   "tips": "<b>(Emoji) Dica Especial:</b> Texto aqui..., <b>(Emoji) Harmonização Ideal:</b> Texto aqui...",
 }
 \`\`\`

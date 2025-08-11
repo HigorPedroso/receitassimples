@@ -49,3 +49,77 @@ body {
 .text-shadow {
   text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
+
+/* Tiptap Editor Styles */
+.tiptap {
+  outline: none;
+}
+
+.tiptap h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem 0;
+  color: #1f2937;
+}
+
+.tiptap h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.5rem 0;
+  color: #1f2937;
+}
+
+.tiptap h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.5rem 0;
+  color: #1f2937;
+}
+
+.tiptap h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem 0;
+  color: #1f2937;
+}
+
+.tiptap p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+
+.tiptap ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.tiptap ol {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.tiptap li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+}
+
+.tiptap a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.tiptap a:hover {
+  color: #1d4ed8;
+}
+
+.tiptap strong {
+  font-weight: 600;
+}
+
+.tiptap em {
+  font-style: italic;
+}
+
+.tiptap u {
+  text-decoration: underline;
+}

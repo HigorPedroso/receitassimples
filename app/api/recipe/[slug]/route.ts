@@ -49,7 +49,8 @@ export async function GET(
               avatar: true,
               role: true
             }
-          }
+          },
+          recipeExtra: true
         }
       });
     }, {

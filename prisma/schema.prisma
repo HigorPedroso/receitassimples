@@ -53,30 +53,32 @@ model RecipeView {
 }
 
 model Recipe {
-  id              Int          @id @default(autoincrement())
-  title           String
-  slug            String       @unique
-  description     String
-  ingredients     String[]
-  steps           String[]
-  servings        Int
-  difficulty      String
-  calories        Int
-  proteins        Int
-  carbohydrates   Int
-  createdAt       DateTime     @default(now()) @map("created_at")
-  updatedAt       DateTime     @updatedAt @map("updated_at")
-  categoryId      Int          @map("category_id")
-  cookingTime     Int          @map("cooking_time")
-  imageUrl        String?      @map("image_url")
-  preparationTime Int          @map("preparation_time")
-  authorId        Int          @map("author_id")
-  tips            String?
-  isAirfryer      Boolean      @default(false) @map("is_airfryer")
-  ratings         Rating[]
-  views           RecipeView[]
-  author          Author       @relation(fields: [authorId], references: [id])
-  category        Category     @relation(fields: [categoryId], references: [id])
+  id               Int          @id @default(autoincrement())
+  title            String
+  slug             String       @unique
+  description      String
+  ingredients      String[]
+  steps            String[]
+  servings         Int
+  difficulty       String
+  calories         Int
+  proteins         Int
+  carbohydrates    Int
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+  categoryId       Int          @map("category_id")
+  cookingTime      Int          @map("cooking_time")
+  imageUrl         String?      @map("image_url")
+  preparationTime  Int          @map("preparation_time")
+  authorId         Int          @map("author_id")
+  tips             String?
+  isAirfryer       Boolean      @default(false) @map("is_airfryer")
+  meta_description String       @default("Não fornecido")
+  ratings          Rating[]
+  recipeExtra      RecipeExtra?
+  views            RecipeView[]
+  author           Author       @relation(fields: [authorId], references: [id])
+  category         Category     @relation(fields: [categoryId], references: [id])
 
   @@map("recipes")
 }
@@ -96,4 +98,12 @@ model Post {
   author      Author   @relation(fields: [authorId], references: [id])
 
   @@index([authorId])
+}
+
+model RecipeExtra {
+  id       Int    @id @default(autoincrement())
+  slug     String @unique
+  conteudo String
+  faq      String
+  recipes  Recipe @relation(fields: [slug], references: [slug], onDelete: NoAction, onUpdate: NoAction, map: "fk_recipe_slug")
 }

@@ -27,6 +27,10 @@ export interface Recipe {
     name: string;
   };
   webStorySlug?: string;
+  recipeExtra?: {
+    faq: string;
+    conteudo: string;
+  };
 }
 
 export interface Category {

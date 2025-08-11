@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 import { Author, Category } from "@prisma/client";
 import Image from "next/image";
+import TiptapEditor from "@/components/TiptapEditor";
 
 export default function CreateRecipe() {
   const router = useRouter();
@@ -35,6 +36,7 @@ export default function CreateRecipe() {
     authorId: "",
     tips: "",
     isAirfryer: false,
+    faq: "",
   });
 
   const [isGenerating, setIsGenerating] = useState(false);
@@ -174,6 +176,7 @@ export default function CreateRecipe() {
           steps: steps.filter((s) => s.trim() !== ""),
           imageUrl,
           airfryer: formData.isAirfryer,
+          faq: formData.faq.replace(/\n/g, "<br>"),
         }),
       });
 
@@ -228,6 +231,7 @@ export default function CreateRecipe() {
         carbohydrates: data.carbohydrates || 0,
         tips: data.tips || "",
         isAirfryer: data.isAirfryer || false,
+        faq: data.faq || "",
       }));
 
       setIngredients(data.ingredients || [""]);
@@ -578,9 +582,20 @@ export default function CreateRecipe() {
               placeholder="Add helpful tips for preparing this recipe"
               rows={4}
             />
-          </div>
+            </div>
 
-          {/* Recipe Image */}
+          {/* FAQ */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              FAQ
+            </label>
+            <TiptapEditor
+                key={formData.faq}
+                content={formData.faq}
+                onChange={(content) => setFormData((prev) => ({ ...prev, faq: content }))}
+                placeholder="Perguntas frequentes sobre esta receita. Use headings (H2, H3) para perguntas e parágrafos para respostas."
+            />
+          </div>          {/* Recipe Image */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Recipe Image

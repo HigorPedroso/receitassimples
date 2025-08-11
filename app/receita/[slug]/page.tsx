@@ -21,7 +21,7 @@ async function getRecipe(slug: string) {
 
     const encodedSlug = encodeURIComponent(slug);
     const response = await fetch(`${baseUrl}/api/recipe/${encodedSlug}`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store', // Remove cache for development
       headers: {
         "Content-Type": "application/json",
       },
@@ -632,6 +632,18 @@ export default async function RecipePage({
                   />
                 </div>
               </div>
+              {/* FAQ após dicas extras */}
+              {recipe.recipeExtra?.faq && (
+                <div className="mt-8">
+                  <h2 className="text-xl font-bold mb-4 flex items-center">
+                    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 14h.01M16 10h.01M12 10h.01M12 18h.01" />
+                    </svg>
+                    Perguntas Frequentes
+                  </h2>
+                  <div className="bg-gray-50 rounded-lg p-4 text-gray-700 prose max-w-none" dangerouslySetInnerHTML={{ __html: recipe.recipeExtra.faq }} />
+                </div>
+              )}
             </div>
           </div>
         )}
