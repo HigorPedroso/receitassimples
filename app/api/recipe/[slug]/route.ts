@@ -150,11 +150,16 @@ export async function DELETE(
       );
     }
     
+    // Deletar o RecipeExtra relacionado, se existir
+    await prisma.recipeExtra.deleteMany({
+      where: { slug }
+    });
+
     // Deletar a receita
     await prisma.recipe.delete({
       where: { slug }
     });
-    
+
     return NextResponse.json({ 
       message: 'Recipe deleted successfully',
       deletedRecipe: { id: recipe.id, title: recipe.title, slug: recipe.slug }

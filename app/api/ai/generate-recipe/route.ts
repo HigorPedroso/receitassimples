@@ -28,7 +28,7 @@ Título: ${title}
 O formato exato da resposta JSON deve conter os seguintes campos, todos obrigatórios:
 
 - title: o título da receita, focado em SEO e Google Discover.
-- description: otimizados para SEO e Google Discover, que descreva a receita de forma detalhada e envolvente.
+- description: texto otimizado para SEO e Google Discover, que apresente a receita com uma introdução envolvente e criativa, conte curiosidades, histórias, origem ou fatos surpreendentes sobre o prato, utilize linguagem persuasiva e emocional, destaque benefícios,  contexto cultural e motivos para preparar a receita hoje. Separe o texto em títulos h2, h3, h4, h5 e listas HTML sempre que possível para facilitar a leitura e escaneabilidade. Use HTML para destacar trechos importantes e garanta que o texto seja único, original e cativante
 - ingredients: lista com todos os ingredientes usados, em formato de array.
 - steps: lista com todas as etapas do modo de preparo, em formato de array.
 - calories: número total de calorias.
@@ -44,7 +44,7 @@ O formato da resposta deve seguir exatamente esta estrutura:
 \`\`\`json
 {
   "title": "Título aqui..."
-  "description": "Texto aqui...",
+  "description": "Texto aqui em html...",
   "ingredients": ["item 1", "item 2"],
   "steps": ["passo 1", "passo 2"],
   "calories": "000",
@@ -73,9 +73,32 @@ O formato da resposta deve seguir exatamente esta estrutura:
 
     const recipeData = JSON.parse(sanitizedText);
 
-    console.log(recipeData)
+    // Converte \n para <br> apenas fora de listas HTML
+    function convertNewlinesSmart(str: string) {
+      // Se não tem lista, substitui tudo normalmente
+      if (!str.includes('<ul') && !str.includes('<ol')) {
+        return str.replace(/\\n/g, '<br>');
+      }
+      // Se tem lista, processa por blocos
+      return str.replace(/(<ul[\s\S]*?<\/ul>|<ol[\s\S]*?<\/ol>)/g, (listBlock) => {
+        // Mantém bloco de lista sem alteração
+        return listBlock.replace(/\\n/g, '');
+      }).replace(/\\n/g, '<br>');
+    }
 
-    return NextResponse.json(recipeData);
+    function convertFields(obj: any) {
+      for (const key in obj) {
+        if (typeof obj[key] === "string") {
+          obj[key] = convertNewlinesSmart(obj[key]);
+        }
+      }
+      return obj;
+    }
+    const recipeDataBr = convertFields(recipeData);
+
+    console.log(recipeDataBr)
+
+    return NextResponse.json(recipeDataBr);
   } catch (err) {
     console.error("Erro ao gerar com IA:", err);
     return NextResponse.json(
