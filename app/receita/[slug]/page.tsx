@@ -654,7 +654,22 @@ export default async function RecipePage({
                     </svg>
                     Perguntas Frequentes
                   </h2>
-                  <div className="bg-gray-50 rounded-lg p-4 text-gray-700 prose max-w-none" dangerouslySetInnerHTML={{ __html: recipe.recipeExtra.faq }} />
+                  <div 
+                    className="bg-gray-50 rounded-lg p-4 max-w-none text-gray-700 leading-relaxed space-y-4
+                      [&>h2]:text-xl [&>h2]:text-orange-600 [&>h2]:font-semibold [&>h2]:border-l-4 [&>h2]:border-orange-500 [&>h2]:pl-3 [&>h2]:mb-3 [&>h2]:mt-4
+                      [&>h3]:text-lg [&>h3]:text-gray-800 [&>h3]:font-semibold [&>h3]:mb-3 [&>h3]:mt-4 [&>h3]:border-b [&>h3]:border-gray-200 [&>h3]:pb-1
+                      [&>h4]:text-base [&>h4]:text-orange-700 [&>h4]:font-semibold [&>h4]:mb-2 [&>h4]:mt-3 [&>h4]:bg-orange-50 [&>h4]:px-3 [&>h4]:py-2 [&>h4]:rounded-md
+                      [&>h5]:text-sm [&>h5]:text-gray-600 [&>h5]:font-medium [&>h5]:mb-2 [&>h5]:mt-2
+                      [&>p]:mb-3 [&>p]:text-base [&>p]:leading-relaxed
+                      [&>ul]:my-4 [&>ul]:pl-6 [&>ul]:space-y-2
+                      [&>ol]:my-4 [&>ol]:pl-6 [&>ol]:space-y-2
+                      [&>li]:text-gray-700 [&>li]:leading-relaxed
+                      [&>strong]:text-gray-900 [&>strong]:font-semibold
+                      [&>em]:text-gray-600 [&>em]:italic
+                      [&>a]:text-orange-600 [&>a]:underline hover:[&>a]:text-orange-700
+                      [&>blockquote]:border-l-4 [&>blockquote]:border-orange-300 [&>blockquote]:bg-orange-50 [&>blockquote]:p-4 [&>blockquote]:italic [&>blockquote]:my-4" 
+                    dangerouslySetInnerHTML={{ __html: recipe.recipeExtra.faq }}
+                  />
                 </div>
               )}
             </div>

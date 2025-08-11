@@ -10,6 +10,7 @@ import Image from "next/image";
 import { createClient } from "@supabase/supabase-js";
 import { Category } from "@/types/recipe";
 import type { Editor } from "@tiptap/react";
+import TiptapEditor from "@/components/TiptapEditor";
 
 // First, update the Recipe interface to include metaDescription
 interface Recipe {
@@ -30,7 +31,12 @@ interface Recipe {
   tips?: string;
   slug: string;
   isAirfryer: boolean;
-  metaDescription?: string; // Add this line
+  metaDescription?: string;
+  faq?: string;
+  recipeExtra?: {
+    faq: string;
+    conteudo: string;
+  };
 }
 
 export default function EditRecipe() {
@@ -178,7 +184,8 @@ export default function EditRecipe() {
           steps: steps.filter((s) => s.trim() !== ""),
           tips: recipe.tips || null,
           is_airfryer: recipe.isAirfryer,
-          metaDescription: recipe.metaDescription || null, // Add this line
+          metaDescription: recipe.metaDescription || null,
+          faq: recipe.recipeExtra?.faq || '',
         }),
       });
 
@@ -530,6 +537,29 @@ export default function EditRecipe() {
               className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff4800] whitespace-pre-line"
               placeholder="Add helpful tips for preparing this recipe"
               rows={4}
+            />
+          </div>
+
+          {/* FAQ */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              FAQ
+            </label>
+            <TiptapEditor
+              key={recipe.recipeExtra?.faq || ''}
+              content={recipe.recipeExtra?.faq || ''}
+              onChange={(content) => {
+                if (recipe) {
+                  setRecipe({ 
+                    ...recipe, 
+                    recipeExtra: { 
+                      faq: content,
+                      conteudo: recipe.recipeExtra?.conteudo || ''
+                    } 
+                  });
+                }
+              }}
+              placeholder="Perguntas frequentes sobre esta receita. Use headings (H2, H3) para perguntas e parágrafos para respostas."
             />
           </div>
 

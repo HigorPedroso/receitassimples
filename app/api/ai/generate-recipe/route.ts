@@ -86,10 +86,10 @@ O formato da resposta deve seguir exatamente esta estrutura:
       }).replace(/\\n/g, '<br>');
     }
 
-    function convertFields(obj: any) {
+    function convertFields(obj: Record<string, unknown>) {
       for (const key in obj) {
         if (typeof obj[key] === "string") {
-          obj[key] = convertNewlinesSmart(obj[key]);
+          obj[key] = convertNewlinesSmart(obj[key] as string);
         }
       }
       return obj;

@@ -114,6 +114,19 @@ export async function PUT(
       },
     });
 
+    // Update or create RecipeExtra if FAQ is provided
+    if (data.faq !== undefined) {
+      await prisma.recipeExtra.upsert({
+        where: { slug: slug },
+        update: { faq: data.faq },
+        create: { 
+          slug: slug, 
+          faq: data.faq,
+          conteudo: ''
+        }
+      });
+    }
+
     return NextResponse.json(recipe);
   } catch (error) {
     console.error('Error updating recipe:', error);
