@@ -71,6 +71,14 @@ async function getRecipeRating(slug: string) {
   }
 }
 
+// Função para extrair texto limpo do HTML
+function extractTextFromHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, ' ') // Remove todas as tags HTML
+    .replace(/\s+/g, ' ') // Substitui múltiplos espaços por um único espaço
+    .trim(); // Remove espaços no início e fim
+}
+
 // Modifique a função generateMetadata para garantir que está funcionando corretamente
 export async function generateMetadata({
   params,
@@ -88,8 +96,18 @@ export async function generateMetadata({
   }
 
   const fullTitle = `${recipe.title} - Receita Fácil | Receitas Simples`;
-  const description =
-    `Aprenda a fazer ${
+  
+  // Use a descrição rica da receita como base para a metadescrição
+  let description = '';
+  if (recipe.description) {
+    // Extrai texto limpo da descrição HTML e limita a 155-160 caracteres
+    const cleanDescription = extractTextFromHtml(recipe.description);
+    description = cleanDescription.length > 155 
+      ? cleanDescription.substring(0, 152) + '...' 
+      : cleanDescription;
+  } else {
+    // Fallback para a descrição padrão se não houver descrição rica
+    description = `Aprenda a fazer ${
       recipe.title.split(":")[0]
     } de forma simples e prática! ` +
     `Receita ${
@@ -100,6 +118,7 @@ export async function generateMetadata({
         : "elaborada"
     } ` +
     `pronta em ${recipe.preparationTime + recipe.cookingTime} minutos.`;
+  }
 
   return {
     title: fullTitle,
