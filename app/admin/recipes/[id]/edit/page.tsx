@@ -179,7 +179,7 @@ export default function EditRecipe() {
         body: JSON.stringify({
           ...recipe,
           imageUrl,
-          description: recipe.description.replace(/\n/g, "<br>"),
+          description: recipe.description, // Não converter quebras de linha para HTML puro
           ingredients: ingredients.filter((i) => i.trim() !== ""),
           steps: steps.filter((s) => s.trim() !== ""),
           tips: recipe.tips || null,

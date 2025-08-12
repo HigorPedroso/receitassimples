@@ -169,14 +169,14 @@ export default function CreateRecipe() {
         },
         body: JSON.stringify({
           ...formData,
-          description: formData.description.replace(/\n/g, "<br>"),
+          description: formData.description, // Não converter quebras de linha para HTML puro
           tips: formData.tips.replace(/\n/g, "<br>"),
           slug: formData.slug,
           ingredients: ingredients.filter((i) => i.trim() !== ""),
           steps: steps.filter((s) => s.trim() !== ""),
           imageUrl,
           airfryer: formData.isAirfryer,
-          faq: formData.faq.replace(/\n/g, "<br>"),
+          faq: formData.faq, // Não converter quebras de linha para HTML puro
         }),
       });
 

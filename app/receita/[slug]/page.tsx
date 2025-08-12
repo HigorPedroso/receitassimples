@@ -333,9 +333,9 @@ export default async function RecipePage({
                 [&>h4]:text-base [&>h4]:text-orange-700 [&>h4]:font-semibold [&>h4]:mb-2 [&>h4]:mt-3 [&>h4]:bg-orange-50 [&>h4]:px-3 [&>h4]:py-2 [&>h4]:rounded-md
                 [&>h5]:text-sm [&>h5]:text-gray-600 [&>h5]:font-medium [&>h5]:mb-2 [&>h5]:mt-2
                 [&>p]:mb-3 [&>p]:text-base [&>p]:leading-relaxed
-                [&>ul]:my-4 [&>ul]:pl-6 [&>ul]:space-y-2
-                [&>ol]:my-4 [&>ol]:pl-6 [&>ol]:space-y-2
-                [&>li]:text-gray-700 [&>li]:leading-relaxed
+                [&>ul]:my-4 [&>ul]:pl-6 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:list-outside
+                [&>ol]:my-4 [&>ol]:pl-6 [&>ol]:space-y-2 [&>ol]:list-decimal [&>ol]:list-outside
+                [&>li]:text-gray-700 [&>li]:leading-relaxed [&>li]:ml-0
                 [&>strong]:text-gray-900 [&>strong]:font-semibold
                 [&>em]:text-gray-600 [&>em]:italic
                 [&>a]:text-orange-600 [&>a]:underline hover:[&>a]:text-orange-700
@@ -680,9 +680,9 @@ export default async function RecipePage({
                       [&>h4]:text-base [&>h4]:text-orange-700 [&>h4]:font-semibold [&>h4]:mb-2 [&>h4]:mt-3 [&>h4]:bg-orange-50 [&>h4]:px-3 [&>h4]:py-2 [&>h4]:rounded-md
                       [&>h5]:text-sm [&>h5]:text-gray-600 [&>h5]:font-medium [&>h5]:mb-2 [&>h5]:mt-2
                       [&>p]:mb-3 [&>p]:text-base [&>p]:leading-relaxed
-                      [&>ul]:my-4 [&>ul]:pl-6 [&>ul]:space-y-2
-                      [&>ol]:my-4 [&>ol]:pl-6 [&>ol]:space-y-2
-                      [&>li]:text-gray-700 [&>li]:leading-relaxed
+                      [&>ul]:my-4 [&>ul]:pl-6 [&>ul]:space-y-2 [&>ul]:list-disc [&>ul]:list-outside
+                      [&>ol]:my-4 [&>ol]:pl-6 [&>ol]:space-y-2 [&>ol]:list-decimal [&>ol]:list-outside
+                      [&>li]:text-gray-700 [&>li]:leading-relaxed [&>li]:ml-0
                       [&>strong]:text-gray-900 [&>strong]:font-semibold
                       [&>em]:text-gray-600 [&>em]:italic
                       [&>a]:text-orange-600 [&>a]:underline hover:[&>a]:text-orange-700

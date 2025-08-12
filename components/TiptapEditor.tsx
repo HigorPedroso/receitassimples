@@ -42,12 +42,12 @@ export default function TiptapEditor({ content, onChange, placeholder }: TiptapE
       Underline,
       BulletList.configure({
         HTMLAttributes: {
-          class: 'list-disc list-inside',
+          class: 'tiptap-ul',
         },
       }),
       OrderedList.configure({
         HTMLAttributes: {
-          class: 'list-decimal list-inside',
+          class: 'tiptap-ol',
         },
       }),
       ListItem,
@@ -90,6 +90,64 @@ export default function TiptapEditor({ content, onChange, placeholder }: TiptapE
 
   return (
     <div className="border border-gray-300 rounded-lg overflow-hidden">
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          .ProseMirror ul {
+            list-style-type: disc !important;
+            list-style-position: outside !important;
+            margin-left: 1.5rem !important;
+            padding-left: 0 !important;
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+          }
+          
+          .ProseMirror ol {
+            list-style-type: decimal !important;
+            list-style-position: outside !important;
+            margin-left: 1.5rem !important;
+            padding-left: 0 !important;
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+          }
+          
+          .ProseMirror li {
+            margin: 0.25rem 0 !important;
+            padding-left: 0.25rem !important;
+            display: list-item !important;
+          }
+          
+          .ProseMirror li p {
+            margin: 0 !important;
+            display: inline !important;
+          }
+          
+          .ProseMirror p {
+            margin: 0.5rem 0 !important;
+          }
+          
+          .ProseMirror h2, .ProseMirror h3, .ProseMirror h4, .ProseMirror h5 {
+            margin-top: 1rem !important;
+            margin-bottom: 0.5rem !important;
+            font-weight: bold !important;
+          }
+          
+          .ProseMirror h2 {
+            font-size: 1.5rem !important;
+          }
+          
+          .ProseMirror h3 {
+            font-size: 1.25rem !important;
+          }
+          
+          .ProseMirror h4 {
+            font-size: 1.125rem !important;
+          }
+          
+          .ProseMirror h5 {
+            font-size: 1rem !important;
+          }
+        `
+      }} />
       {/* Toolbar */}
       <div className="border-b border-gray-200 bg-gray-50 p-2 flex flex-wrap gap-1">
         {/* Headings */}
@@ -195,7 +253,7 @@ export default function TiptapEditor({ content, onChange, placeholder }: TiptapE
       <div className="min-h-[200px]">
         <EditorContent 
           editor={editor} 
-          className="prose prose-sm max-w-none"
+          className="focus:outline-none p-4"
           placeholder={placeholder}
         />
       </div>
